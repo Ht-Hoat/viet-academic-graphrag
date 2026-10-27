@@ -1,0 +1,122 @@
+[
+  {
+    "id": "s01",
+    "question": "BERT được tiền huấn luyện với những tác vụ nào?",
+    "ground_truth": "BERT được tiền huấn luyện với hai tác vụ: Masked Language Model (che khoảng 15% số từ và đoán lại) và Next Sentence Prediction (dự đoán câu tiếp theo).",
+    "type": "single-hop",
+    "sources": ["01_transformer_bert_roberta.txt"],
+    "evidence": ["Masked Language Model", "Next Sentence Prediction"]
+  },
+  {
+    "id": "s02",
+    "question": "RoBERTa thay đổi gì so với BERT?",
+    "ground_truth": "RoBERTa giữ kiến trúc BERT nhưng bỏ tác vụ Next Sentence Prediction, huấn luyện lâu hơn với lô lớn hơn, dùng nhiều dữ liệu hơn và che từ động (dynamic masking).",
+    "type": "single-hop",
+    "sources": ["01_transformer_bert_roberta.txt"],
+    "evidence": ["Next Sentence Prediction", "dynamic masking"]
+  },
+  {
+    "id": "s03",
+    "question": "PhoBERT được tiền huấn luyện trên dữ liệu gì?",
+    "ground_truth": "PhoBERT được tiền huấn luyện trên khoảng 20GB văn bản tiếng Việt, gồm Wikipedia tiếng Việt và một kho tin tức lớn.",
+    "type": "single-hop",
+    "sources": ["02_phobert.txt"],
+    "evidence": ["20GB", "Wikipedia"]
+  },
+  {
+    "id": "s04",
+    "question": "Vì sao tách từ tiếng Việt khó hơn tiếng Anh?",
+    "ground_truth": "Vì trong tiếng Việt khoảng trắng chỉ phân tách các âm tiết, một từ có thể gồm nhiều âm tiết, nên phải xác định ranh giới từ; còn tiếng Anh các từ đã được phân tách bằng khoảng trắng.",
+    "type": "single-hop",
+    "sources": ["03_tach_tu_vncorenlp.txt"],
+    "evidence": ["âm tiết"]
+  },
+  {
+    "id": "s05",
+    "question": "UIT-ViQuAD gồm bao nhiêu câu hỏi và được xây dựng từ nguồn nào?",
+    "ground_truth": "UIT-ViQuAD gồm hơn 23.000 câu hỏi do con người đặt ra dựa trên các bài viết Wikipedia tiếng Việt.",
+    "type": "single-hop",
+    "sources": ["05_hoi_dap_viquad.txt"],
+    "evidence": ["23.000", "Wikipedia"]
+  },
+  {
+    "id": "s06",
+    "question": "Độ đo nào thường dùng cho bài toán tóm tắt văn bản?",
+    "ground_truth": "Độ đo thường dùng cho tóm tắt văn bản là ROUGE, đo mức trùng lặp n-gram giữa bản tóm tắt sinh ra và bản tham chiếu.",
+    "type": "single-hop",
+    "sources": ["06_tom_tat_vit5_bartpho.txt"],
+    "evidence": ["ROUGE"]
+  },
+  {
+    "id": "s07",
+    "question": "RAGAS cung cấp những độ đo nào?",
+    "ground_truth": "RAGAS cung cấp faithfulness, answer relevancy, context precision và context recall.",
+    "type": "single-hop",
+    "sources": ["07_rag_graphrag_ragas.txt"],
+    "evidence": ["faithfulness", "context recall"]
+  },
+  {
+    "id": "m01",
+    "question": "Tổ chức nào phát triển mô hình mà PhoBERT dựa trên?",
+    "ground_truth": "PhoBERT dựa trên RoBERTa, và RoBERTa do Liu và cộng sự tại Facebook AI công bố, nên tổ chức đó là Facebook AI.",
+    "type": "multi-hop",
+    "sources": ["02_phobert.txt", "01_transformer_bert_roberta.txt"],
+    "evidence": ["RoBERTa", "Facebook AI"]
+  },
+  {
+    "id": "m02",
+    "question": "Công cụ tách từ mà PhoBERT sử dụng thuộc bộ công cụ nào, và bộ công cụ đó do ai công bố?",
+    "ground_truth": "PhoBERT dùng RDRSegmenter để tách từ; RDRSegmenter thuộc bộ công cụ VnCoreNLP, do Vũ Thanh và cộng sự công bố năm 2018.",
+    "type": "multi-hop",
+    "sources": ["02_phobert.txt", "03_tach_tu_vncorenlp.txt"],
+    "evidence": ["RDRSegmenter", "VnCoreNLP", "Vũ Thanh"]
+  },
+  {
+    "id": "m03",
+    "question": "ViT5 và BARTpho dựa trên những mô hình nào, và các mô hình đó do tổ chức nào đề xuất?",
+    "ground_truth": "ViT5 dựa trên T5 của Google; BARTpho dựa trên BART của Facebook AI.",
+    "type": "multi-hop",
+    "sources": ["06_tom_tat_vit5_bartpho.txt"],
+    "evidence": ["T5", "Google", "BART", "Facebook AI"]
+  },
+  {
+    "id": "m04",
+    "question": "Mô hình đa ngữ mà PhoBERT được so sánh được huấn luyện trên dữ liệu gì?",
+    "ground_truth": "PhoBERT được so sánh với XLM-R; XLM-R được huấn luyện trên dữ liệu CommonCrawl của khoảng 100 ngôn ngữ.",
+    "type": "multi-hop",
+    "sources": ["02_phobert.txt", "01_transformer_bert_roberta.txt"],
+    "evidence": ["XLM-R", "CommonCrawl"]
+  },
+  {
+    "id": "m05",
+    "question": "VinAI Research đã công bố những mô hình và bộ dữ liệu nào trong kho tài liệu?",
+    "ground_truth": "VinAI Research công bố mô hình PhoBERT (2020), bộ dữ liệu PhoNER_COVID19 (2021) và mô hình BARTpho (2022).",
+    "type": "multi-hop",
+    "sources": ["02_phobert.txt", "04_nhan_dang_thuc_the.txt", "06_tom_tat_vit5_bartpho.txt"],
+    "evidence": ["PhoBERT", "PhoNER_COVID19", "BARTpho"]
+  },
+  {
+    "id": "m06",
+    "question": "Nhóm tác giả của UIT-ViQuAD thuộc trường nào, và trường đó thuộc đại học nào?",
+    "ground_truth": "Nhóm của Nguyễn Văn Kiệt thuộc Trường Đại học Công nghệ Thông tin, trường thuộc Đại học Quốc gia TP. Hồ Chí Minh.",
+    "type": "multi-hop",
+    "sources": ["05_hoi_dap_viquad.txt"],
+    "evidence": ["Trường Đại học Công nghệ Thông tin", "Đại học Quốc gia TP. Hồ Chí Minh"]
+  },
+  {
+    "id": "g01",
+    "question": "Tổng quan các chủ đề chính trong kho tài liệu là gì?",
+    "ground_truth": "Kho tài liệu xoay quanh: kiến trúc Transformer và các mô hình tiền huấn luyện (BERT, RoBERTa, XLM-R); mô hình cho tiếng Việt như PhoBERT, ViT5, BARTpho; công cụ tiền xử lý như tách từ với VnCoreNLP; các bài toán nhận dạng thực thể, đọc hiểu máy, tóm tắt văn bản; và RAG, GraphRAG cùng đánh giá bằng RAGAS.",
+    "type": "global",
+    "sources": [],
+    "evidence": []
+  },
+  {
+    "id": "g02",
+    "question": "Nhìn chung, xu hướng của các mô hình xử lý ngôn ngữ tiếng Việt trong kho tài liệu là gì?",
+    "ground_truth": "Xu hướng chung là tiền huấn luyện các mô hình dựa trên Transformer (từ BERT, RoBERTa, T5, BART) riêng cho tiếng Việt như PhoBERT, ViT5, BARTpho, rồi tinh chỉnh cho từng bài toán; các mô hình đơn ngữ này thường tốt hơn mô hình đa ngữ như XLM-R.",
+    "type": "global",
+    "sources": [],
+    "evidence": []
+  }
+]

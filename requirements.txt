@@ -1,0 +1,35 @@
+# Cài: pip install -r requirements.txt   (Python 3.10 – 3.12)
+
+# ===== Lõi =====
+python-dotenv>=1.0
+numpy>=1.26
+tqdm>=4.66
+langchain-core>=0.3
+
+# ===== LLM — chỉ cần gói của nhà cung cấp bạn chọn trong .env (LLM_PROVIDER) =====
+langchain-groq>=0.2          # LLM_PROVIDER=groq
+langchain-openai>=0.2        # LLM_PROVIDER=openai (cả dịch vụ tương thích OpenAI qua LLM_BASE_URL)
+langchain-google-genai>=2.0  # LLM_PROVIDER=gemini
+
+# ===== Đọc PDF =====
+pymupdf>=1.24,<2.0           # bản 2.x kéo theo onnxruntime rất nặng, không cần cho việc đọc chữ
+
+# ===== Embedding + re-ranking (chạy trên máy; lần đầu tải bge-m3 ~2 GB và bge-reranker-v2-m3 ~2 GB) =====
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+
+# ===== Đồ thị tri thức =====
+networkx>=3.2
+igraph>=0.11
+leidenalg>=0.10
+neo4j>=5.20                  # chỉ cần khi GRAPH_BACKEND=neo4j
+
+# ===== Đánh giá =====
+ragas>=0.2,<0.4
+pandas>=2.0
+
+# ===== Giao diện demo =====
+streamlit>=1.35
+
+# ===== Test =====
+pytest>=8.0

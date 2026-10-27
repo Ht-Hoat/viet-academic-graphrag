@@ -1,0 +1,9 @@
+Kiến trúc Transformer, BERT và RoBERTa
+
+Kiến trúc Transformer được đề xuất trong bài báo "Attention Is All You Need" của Vaswani và cộng sự năm 2017, nhóm tác giả làm việc tại Google. Transformer bỏ hẳn cơ chế hồi quy của mạng LSTM và dùng cơ chế tự chú ý (self-attention) để xử lý mọi vị trí trong chuỗi cùng lúc. Nhờ đó Transformer huấn luyện song song hiệu quả hơn và nắm bắt quan hệ xa giữa các từ tốt hơn LSTM. Một Transformer đầy đủ gồm bộ mã hoá (encoder) và bộ giải mã (decoder).
+
+BERT (Bidirectional Encoder Representations from Transformers) được đề xuất bởi Devlin và cộng sự năm 2018 tại Google AI Language. BERT chỉ dùng phần encoder của Transformer và đọc câu theo hai chiều. BERT được tiền huấn luyện với hai tác vụ: mô hình ngôn ngữ có che (Masked Language Model), trong đó khoảng 15% số từ bị che và mô hình phải đoán lại, và dự đoán câu tiếp theo (Next Sentence Prediction). Sau tiền huấn luyện, BERT được tinh chỉnh (fine-tuning) cho từng bài toán cụ thể.
+
+RoBERTa là phiên bản cải tiến của BERT do Liu và cộng sự tại Facebook AI công bố năm 2019. RoBERTa giữ nguyên kiến trúc của BERT nhưng thay đổi cách tiền huấn luyện: bỏ tác vụ Next Sentence Prediction, huấn luyện lâu hơn với lô dữ liệu lớn hơn, dùng nhiều dữ liệu hơn và che từ động (dynamic masking). RoBERTa đạt kết quả tốt hơn BERT trên nhiều bộ đánh giá tiếng Anh như GLUE.
+
+XLM-R (XLM-RoBERTa) do Conneau và cộng sự tại Facebook AI đề xuất năm 2020 là mô hình đa ngữ dựa trên RoBERTa, được huấn luyện trên dữ liệu CommonCrawl của khoảng 100 ngôn ngữ, trong đó có tiếng Việt. Mô hình BERT đa ngữ (mBERT) do Google phát hành cũng hỗ trợ tiếng Việt nhưng được huấn luyện chủ yếu trên Wikipedia.

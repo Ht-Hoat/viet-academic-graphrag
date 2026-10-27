@@ -1,0 +1,9 @@
+PhoBERT — mô hình ngôn ngữ tiền huấn luyện cho tiếng Việt
+
+PhoBERT là mô hình ngôn ngữ tiền huấn luyện đơn ngữ quy mô lớn đầu tiên dành cho tiếng Việt, do Nguyễn Quốc Đạt và Nguyễn Tuấn Anh tại VinAI Research công bố năm 2020. PhoBERT có hai phiên bản là PhoBERT-base và PhoBERT-large.
+
+PhoBERT dựa trên RoBERTa: mô hình dùng lại kiến trúc và cách tiền huấn luyện của RoBERTa để tối ưu cho tiếng Việt. Dữ liệu tiền huấn luyện của PhoBERT là khoảng 20GB văn bản tiếng Việt, gồm Wikipedia tiếng Việt và một kho tin tức lớn.
+
+Điểm khác biệt quan trọng là PhoBERT làm việc ở mức từ chứ không ở mức âm tiết. Trong tiếng Việt, một từ có thể gồm nhiều âm tiết, ví dụ "học sinh" hay "ngôn ngữ". Vì vậy văn bản phải được tách từ trước khi đưa vào PhoBERT; nhóm tác giả dùng công cụ RDRSegmenter trong bộ VnCoreNLP để tách từ cho dữ liệu huấn luyện.
+
+PhoBERT được đánh giá trên bốn bài toán: gán nhãn từ loại, phân tích cú pháp phụ thuộc, nhận dạng thực thể và suy luận ngôn ngữ tự nhiên. Trên các bài toán này PhoBERT cho kết quả tốt hơn mô hình đa ngữ XLM-R. Bài toán suy luận ngôn ngữ tự nhiên được đánh giá trên phần tiếng Việt của bộ dữ liệu XNLI.

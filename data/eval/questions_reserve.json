@@ -1,0 +1,323 @@
+[
+  {
+    "id": "r001",
+    "question": "Phân tích sơ bộ (shallow parsing) khác phân tích đầy đủ (fully parsing) ở điểm nào, và mỗi loại phù hợp với bài toán gì?",
+    "ground_truth": "Phân tích sơ bộ chỉ đi từ tầng ngữ âm đến tầng ngữ pháp; phân tích đầy đủ đi thêm tầng ngữ nghĩa. Dịch tự động cần phân tích đầy đủ, còn tìm kiếm thông tin, phân tích văn bản cho tổng hợp tiếng nói hay mô hình ngôn ngữ trong nhận dạng tiếng nói có thể chỉ cần phân tích sơ bộ.",
+    "type": "single-hop",
+    "sources": [
+      "tq01_xu_ly_tieng_viet_cntt.pdf#8"
+    ],
+    "evidence": [
+      "phân tích sơ bộ",
+      "phân tích đầy đủ"
+    ]
+  },
+  {
+    "id": "r002",
+    "question": "Theo đánh giá của công ty Oracle được trích dẫn trong bài viết về xử lý tiếng Việt, bao nhiêu phần trăm dữ liệu của loài người là dữ liệu không cấu trúc?",
+    "ground_truth": "Khoảng 80% dữ liệu của loài người là dữ liệu không cấu trúc.",
+    "type": "single-hop",
+    "sources": [
+      "tq01_xu_ly_tieng_viet_cntt.pdf#2"
+    ],
+    "evidence": [
+      "80%"
+    ]
+  },
+  {
+    "id": "r003",
+    "question": "Bài viết về xử lý tiếng Việt trong CNTT phân biệt trích chọn thông tin với tìm kiếm thông tin như thế nào?",
+    "ground_truth": "Tìm kiếm thông tin tìm ra những tệp văn bản có nội dung liên quan đến câu hỏi (như Google), còn trích chọn thông tin đi vào bên trong từng tệp liên quan để trích ra những đoạn thông tin cần thiết, tóm gọn là \"find things but not pages\".",
+    "type": "single-hop",
+    "sources": [
+      "tq01_xu_ly_tieng_viet_cntt.pdf#5",
+      "tq01_xu_ly_tieng_viet_cntt.pdf#4"
+    ],
+    "evidence": [
+      "find things but not pages"
+    ]
+  },
+  {
+    "id": "r004",
+    "question": "Văn phạm phi ngữ cảnh kết hợp xác suất (PCFG) có nhược điểm gì khiến Nguyễn Quốc Thể và Lê Thanh Hương phải đưa thêm thông tin từ vựng vào luật?",
+    "ground_truth": "PCFG chỉ dựa trên xác suất kết hợp giữa các từ loại/ngữ loại nên không giải quyết được nhập nhằng phụ thuộc vào tính chất của từ cụ thể. Ví dụ với danh ngữ \"vấn đề trong phần trước và phần này\", hai cây cú pháp có xác suất ngang nhau nhưng chỉ một cây đúng; vì vậy cần văn phạm từ vựng hoá kết hợp xác suất (LPCFG).",
+    "type": "single-hop",
+    "sources": [
+      "tt02_phan_tich_cu_phap_xac_suat.pdf#3",
+      "tt02_phan_tich_cu_phap_xac_suat.pdf#4"
+    ],
+    "evidence": [
+      "PCFG",
+      "vấn đề trong phần trước và phần này"
+    ]
+  },
+  {
+    "id": "r005",
+    "question": "Mô hình xác suất luật của Collins khắc phục nhược điểm nào của mô hình Charniak?",
+    "ground_truth": "Mô hình Charniak cho xác suất bằng 0 với những luật không có trong tập mẫu, nên không sinh được cách kết hợp ngữ pháp mới. Mô hình Collins lấy xác suất của thành phần trung tâm làm trọng tâm để tính các thành phần còn lại nên khắc phục được vấn đề này.",
+    "type": "single-hop",
+    "sources": [
+      "tt02_phan_tich_cu_phap_xac_suat.pdf#6"
+    ],
+    "evidence": [
+      "Charniak",
+      "Collins"
+    ]
+  },
+  {
+    "id": "r006",
+    "question": "Luận án của Hà Mỹ Linh đã xây dựng những kho ngữ liệu nào cho tiếng Việt và mỗi kho có quy mô bao nhiêu câu?",
+    "ground_truth": "Luận án xây dựng kho cú pháp phụ thuộc hơn 9.000 câu (bộ 84 nhãn gồm 40 nhãn chính và 44 nhãn con), kho cú pháp thành phần hơn 9.000 câu, kho gán nhãn vai nghĩa 2.570 câu và kho gán nhãn ngữ nghĩa theo mô hình AMR gồm 1.570 câu lấy từ tiểu thuyết Hoàng tử bé.",
+    "type": "single-hop",
+    "sources": [
+      "tt03_tomtat_la_ha_my_linh.pdf#6",
+      "tt03_tomtat_la_ha_my_linh.pdf#11"
+    ],
+    "evidence": [
+      "2,570",
+      "1,570"
+    ]
+  },
+  {
+    "id": "r007",
+    "question": "Mạng động từ tiếng Việt viVerbNet gồm những thành phần nào và được xây dựng bằng cách nào?",
+    "ground_truth": "viVerbNet có 5 thành phần chính: vai nghĩa, ràng buộc lựa chọn, khung cú pháp, ràng buộc cú pháp và vị từ ngữ nghĩa. Động từ được trích từ từ điển VCL, biểu diễn bằng véc-tơ từ (Word2vec, PhoBERT) rồi phân cụm bằng K-means và HCA; luận án chọn 100 cụm động từ tiêu biểu và ánh xạ sang VerbNet tiếng Anh.",
+    "type": "single-hop",
+    "sources": [
+      "tt03_tomtat_la_ha_my_linh.pdf#20",
+      "tt03_tomtat_la_ha_my_linh.pdf#23",
+      "tt03_tomtat_la_ha_my_linh.pdf#25"
+    ],
+    "evidence": [
+      "K-means",
+      "VerbNet"
+    ]
+  },
+  {
+    "id": "r008",
+    "question": "Trong hệ thống nhận dạng thực thể dùng CRF++, ba loại tên riêng người, địa danh và tổ chức đạt F1 lần lượt bao nhiêu?",
+    "ground_truth": "Tên người (PER) đạt F1 92%, địa danh (LOC) 74,29% và tổ chức (ORG) thấp nhất với 62,07%.",
+    "type": "single-hop",
+    "sources": [
+      "ne01_ner_crf.pdf#4"
+    ],
+    "evidence": [
+      "92.00%",
+      "62.07%"
+    ]
+  },
+  {
+    "id": "r009",
+    "question": "Trong hệ thống nhận dạng thực thể dựa trên tập luật, các luật được áp dụng theo thứ tự nào và vì sao thứ tự đó có ích?",
+    "ground_truth": "Các luật được thực hiện tuần tự: nhận dạng địa điểm, rồi tổ chức, rồi tên người, sau đó có thêm luật nhận dạng lại. Nhãn sinh ra ở bước trước được dùng làm đầu vào cho bước sau, ví dụ \"tỉnh Thừa Thiên Huế\" đã là địa điểm giúp nhận ra \"UBND tỉnh Thừa Thiên Huế\" là tổ chức, và \"CEO Microsoft Việt Nam Vũ Minh Trí\" giúp nhận ra \"Vũ Minh Trí\" là tên người.",
+    "type": "single-hop",
+    "sources": [
+      "ne02_ner_hue.pdf#4",
+      "ne02_ner_hue.pdf#3"
+    ],
+    "evidence": [
+      "Vũ Minh Trí"
+    ]
+  },
+  {
+    "id": "r010",
+    "question": "Theo ví dụ trong bài báo về hệ thống rút trích ý chính văn bản khoa học, độ đo TF.IDF của từ \"máy tính\" được tính ra bằng bao nhiêu?",
+    "ground_truth": "Với văn bản 100 từ có \"máy tính\" xuất hiện 10 lần thì tf = 0,1; với 1000 tài liệu trong đó 200 tài liệu chứa từ này thì idf = log(1000/200) = 0,699; do đó TF.IDF = 0,1 × 0,699 = 0,0699.",
+    "type": "single-hop",
+    "sources": [
+      "ne03_rut_trich_van_ban_khoa_hoc.pdf#5"
+    ],
+    "evidence": [
+      "0.0699"
+    ]
+  },
+  {
+    "id": "r011",
+    "question": "Bài trích rút quan hệ bằng lan truyền nhãn giảm ảnh hưởng của các nhãn xuất hiện nhiều (như nhãn O) bằng cách nào?",
+    "ground_truth": "Khi khởi tạo ma trận nhãn, thay vì gán giá trị 1, mỗi mẫu đã gán nhãn được gán trọng số bằng phần bù xác suất xuất hiện của nhãn đó trong tập có nhãn. Ví dụ trong 100 câu có 50 câu nhãn O thì trọng số của O là 1 − 50/100 = 0,5, còn quan hệ \"sống ở\" xuất hiện 12 lần có trọng số 0,88; nhờ vậy nhãn xuất hiện nhiều có giá trị nhỏ hơn.",
+    "type": "single-hop",
+    "sources": [
+      "ne06_trich_rut_quan_he_lan_truyen_nhan.pdf#10",
+      "ne06_trich_rut_quan_he_lan_truyen_nhan.pdf#9"
+    ],
+    "evidence": [
+      "phần bù",
+      "0, 88"
+    ]
+  },
+  {
+    "id": "r012",
+    "question": "Khi tiếng Việt chưa có mạng ngữ nghĩa như WordNet, bài trích rút quan hệ đo độ tương tự ngữ nghĩa giữa hai từ bằng cách nào?",
+    "ground_truth": "Bài kết hợp cây phân cấp ngữ nghĩa với từ điển của Trung tâm Từ điển học (Vietlex): tra lớp khái niệm của hai từ, đo khoảng cách giữa hai lớp trên cây, rồi tính độ tương tự Sim(c1, c2) = 1/dist(c1, c2). Ví dụ \"con trai\" (Person) và \"con mèo\" (Animal) có khoảng cách 2, còn \"nông dân\" và \"công dân\" cùng lớp Person có khoảng cách 1.",
+    "type": "single-hop",
+    "sources": [
+      "ne06_trich_rut_quan_he_lan_truyen_nhan.pdf#7"
+    ],
+    "evidence": [
+      "Vietlex",
+      "dist"
+    ]
+  },
+  {
+    "id": "r013",
+    "question": "Nguyễn Chí Hiếu đưa ra những gợi ý gì để giải quyết bài toán phân loại văn bản tiếng Việt?",
+    "ground_truth": "Với dữ liệu lớn nên dùng học sâu, học không giám sát hoặc học bán giám sát; với tập dữ liệu vừa và nhỏ có thể dùng các thuật toán học có giám sát cùng dữ liệu và công cụ có sẵn; và cần tiền xử lý tiếng Việt như loại bỏ stopword, phân đoạn từ, thay thế từ đồng nghĩa trước khi dùng thư viện máy học.",
+    "type": "single-hop",
+    "sources": [
+      "pl01_khao_sat_phan_loai.pdf#8"
+    ],
+    "evidence": [
+      "bán giám sát",
+      "stopword"
+    ]
+  },
+  {
+    "id": "r014",
+    "question": "Bài khảo sát phân loại văn bản tiếng Việt chỉ ra những hạn chế nào của học sâu?",
+    "ground_truth": "Học sâu có bản chất \"hộp đen\" khó diễn giải, khó có hiểu biết lý thuyết toàn diện; thường cần nhiều dữ liệu hơn hẳn học máy truyền thống (có thể tới hàng triệu ví dụ có nhãn) nên khó áp dụng cho tập dữ liệu nhỏ; và lượng dữ liệu lớn làm tăng độ phức tạp tính toán khi huấn luyện.",
+    "type": "single-hop",
+    "sources": [
+      "pl01_khao_sat_phan_loai.pdf#7",
+      "pl01_khao_sat_phan_loai.pdf#6"
+    ],
+    "evidence": [
+      "hộp đen"
+    ]
+  },
+  {
+    "id": "r015",
+    "question": "Bài phân loại tài liệu web tiếng Việt dùng những công cụ nào để tách từ và gán nhãn từ loại, với độ chính xác bao nhiêu?",
+    "ground_truth": "Tách từ bằng vnTokenizer (kết hợp Maximum Matching, từ điển và mô hình n-gram huấn luyện trên VietTreebank 70.000 câu), độ chính xác trên 97%; gán nhãn từ loại bằng JvnTagger, độ chính xác trên 93%. Sau đó bài chỉ giữ lại danh từ và loại bỏ từ dừng.",
+    "type": "single-hop",
+    "sources": [
+      "pl02_phan_loai_web.pdf#3"
+    ],
+    "evidence": [
+      "vnTokenizer",
+      "JvnTagger"
+    ]
+  },
+  {
+    "id": "r016",
+    "question": "Mô hình PhoBERT khắc phục hai hạn chế của BERT khi áp dụng cho tiếng Việt như thế nào?",
+    "ground_truth": "Thứ nhất, thay vì chỉ dùng Wikipedia tiếng Việt khoảng 1GB, PhoBERT được huấn luyện trên khoảng 20GB dữ liệu (1GB Wikipedia và 19GB tin tức). Thứ hai, để mô hình hiểu được từ ghép tiếng Việt thay vì chỉ âm tiết, PhoBERT dùng RDRSegmenter của VnCoreNLP để tách từ trước khi mã hoá bằng fastBPE.",
+    "type": "single-hop",
+    "sources": [
+      "pl04_gom_cum_phobert.pdf#3",
+      "pl04_gom_cum_phobert.pdf#4"
+    ],
+    "evidence": [
+      "20GB",
+      "RDRSegmenter"
+    ]
+  },
+  {
+    "id": "r017",
+    "question": "Mô hình PhoBERT trong bài gom cụm bài báo được tinh chỉnh với những siêu tham số nào?",
+    "ground_truth": "Dùng thuật toán tối ưu AdamW với learning rate 2e-5, batch size 32, độ dài tối đa 256 và 10 epoch, chạy trên Google Colab với GPU A100.",
+    "type": "single-hop",
+    "sources": [
+      "pl04_gom_cum_phobert.pdf#9",
+      "pl04_gom_cum_phobert.pdf#8"
+    ],
+    "evidence": [
+      "2e-5",
+      "AdamW"
+    ]
+  },
+  {
+    "id": "r018",
+    "question": "Đặc trưng TF-IDF cho mô hình Naive Bayes trong bài phân tích phản hồi sinh viên được xây dựng như thế nào?",
+    "ground_truth": "Văn bản được tách từ tiếng Việt rồi xây dựng TF-IDF trên các n-gram với n = 1, 2, 3 (unigram, bigram, trigram). Số đặc trưng được giới hạn tối đa 15.000 và các n-gram có tần suất thấp bị loại bỏ để kiểm soát số chiều.",
+    "type": "single-hop",
+    "sources": [
+      "pl07_phobert_naive_bayes.pdf#5",
+      "pl07_phobert_naive_bayes.pdf#6"
+    ],
+    "evidence": [
+      "15000",
+      "trigram"
+    ]
+  },
+  {
+    "id": "r019",
+    "question": "Nhóm tác giả Đại học Duy Tân khuyến nghị dùng Naive Bayes và PhoBERT như thế nào trong hệ thống phân tích phản hồi sinh viên?",
+    "ground_truth": "Dùng Naive Bayes cho phân loại chủ đề phản hồi vì nhanh, chi phí thấp (chạy được trên CPU Intel Core i7), và dùng PhoBERT (cần GPU, thí nghiệm trên Tesla T4 của Colab Pro+) cho đánh giá mức độ hài lòng đòi hỏi hiểu ngữ cảnh và sắc thái; kết hợp hai mô hình để tận dụng ưu điểm của cả hai.",
+    "type": "single-hop",
+    "sources": [
+      "pl07_phobert_naive_bayes.pdf#10",
+      "pl07_phobert_naive_bayes.pdf#7"
+    ],
+    "evidence": [
+      "chi phí",
+      "Tesla T4"
+    ]
+  },
+  {
+    "id": "r020",
+    "question": "Mô hình CNN phân loại câu trong đề án của Trường ĐH Công nghiệp Hà Nội được cấu hình như thế nào?",
+    "ground_truth": "Mô hình gồm lớp nhúng 200 chiều với từ điển 20.000 từ phổ biến nhất, ba lớp tích chập với cửa sổ 3, 4 và 5 từ, mỗi lớp 100 bộ lọc dùng ReLU, các lớp max pooling, dropout và lớp Dense một đầu ra dùng sigmoid. Huấn luyện với hàm mất mát binary crossentropy, Adam (learning rate 0,001), batch size 32, 35 epoch, ràng buộc L2 = 3, dữ liệu chia 90% huấn luyện và 10% kiểm tra.",
+    "type": "single-hop",
+    "sources": [
+      "pl09_phan_loai_cau_haui.pdf#77",
+      "pl09_phan_loai_cau_haui.pdf#80"
+    ],
+    "evidence": [
+      "20,000",
+      "Adam"
+    ]
+  },
+  {
+    "id": "r021",
+    "question": "Đề án phân loại câu nêu những hạn chế nào của bộ vector nhúng từ GloVe?",
+    "ground_truth": "GloVe là nhúng từ tĩnh nên mỗi từ có một vector cố định, không thay đổi theo ngữ cảnh, vì vậy không xử lý tốt từ đa nghĩa (ví dụ \"bank\" vừa là ngân hàng vừa là bờ sông); ngoài ra các phiên bản huấn luyện trên dữ liệu lớn có kích thước tệp rất lớn, khó lưu trữ và xử lý trên máy hạn chế tài nguyên.",
+    "type": "single-hop",
+    "sources": [
+      "pl09_phan_loai_cau_haui.pdf#71"
+    ],
+    "evidence": [
+      "bank",
+      "tĩnh"
+    ]
+  },
+  {
+    "id": "r022",
+    "question": "Quy trình tiền xử lý phụ đề YouTube tiếng Việt trong nghiên cứu phân tích cảm xúc gồm những bước nào?",
+    "ground_truth": "Gồm: chuyển thành chữ thường, xoá khoảng trắng dư thừa, xoá liên kết, chuẩn hoá Unicode, xoá ký tự dư thừa do người dùng cố ý tạo, chuẩn hoá vị trí dấu thanh theo quy tắc nguyên âm, tách từ bằng thư viện underthesea và loại bỏ từ dừng (như \"là\", \"và\", \"một\").",
+    "type": "single-hop",
+    "sources": [
+      "cx02_cam_xuc_youtube.pdf#5"
+    ],
+    "evidence": [
+      "underthesea",
+      "Chuẩn hóa Unicode"
+    ]
+  },
+  {
+    "id": "r023",
+    "question": "Mô hình CNN có đặc trưng ngoài cho phân tích quan điểm theo khía cạnh trong luận án của Nguyễn Thị Xuân Hương được đánh giá thế nào?",
+    "ground_truth": "Mô hình được thử trên dữ liệu nhà hàng SemEval ABSA 2016 (Task 5, Subtask 2), dùng 150 từ đặc trưng ngoài cho phát hiện khía cạnh và 300 từ cho phân loại quan điểm. CNN hai pha có đặc trưng ngoài đạt F1 77,84% (P 90,23%, R 68,45%), cao hơn CNN hai pha không có đặc trưng ngoài (73,53%), các mô hình của Soufian (khoảng 68%) và INSIGHT-1 (68,11%).",
+    "type": "single-hop",
+    "sources": [
+      "cx06_tomtat_la_xuan_huong.pdf#20",
+      "cx06_tomtat_la_xuan_huong.pdf#21"
+    ],
+    "evidence": [
+      "77.84",
+      "INSIGHT-1"
+    ]
+  },
+  {
+    "id": "r024",
+    "question": "Bộ dữ liệu so sánh độ tương đồng câu hỏi trong diễn đàn của Trường ĐH Sư phạm TP.HCM được xây dựng như thế nào?",
+    "ground_truth": "Bộ dữ liệu gồm 31.201 cặp câu hỏi (12.189 cặp tương đồng – nhãn 1 và 19.012 cặp khác nghĩa – nhãn 0), lấy từ câu hỏi của sinh viên trên fanpage Facebook các trường đại học, sổ tay sinh viên (được diễn đạt lại thủ công) và một phần tập Quora Question Pairs trên Kaggle được dịch sang tiếng Việt. Nhãn được gán thủ công; các cặp nhãn 1 còn có câu trả lời mẫu do nhóm biên soạn.",
+    "type": "single-hop",
+    "sources": [
+      "hd08_tuong_dong_cau_hoi.pdf#4"
+    ],
+    "evidence": [
+      "31.201",
+      "Quora Question Pairs"
+    ]
+  }
+]

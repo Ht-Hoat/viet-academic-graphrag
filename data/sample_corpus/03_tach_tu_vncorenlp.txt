@@ -1,0 +1,9 @@
+Tách từ tiếng Việt và bộ công cụ VnCoreNLP
+
+Tách từ là bài toán xác định ranh giới từ trong câu. Với tiếng Anh, các từ được phân tách bằng khoảng trắng, nhưng với tiếng Việt khoảng trắng chỉ phân tách các âm tiết. Ví dụ câu "Sinh viên nghiên cứu xử lý ngôn ngữ" sau khi tách từ trở thành "Sinh_viên nghiên_cứu xử_lý ngôn_ngữ". Tách từ là bước tiền xử lý quan trọng của nhiều bài toán xử lý ngôn ngữ tiếng Việt như gán nhãn từ loại và nhận dạng thực thể.
+
+VnCoreNLP là bộ công cụ xử lý ngôn ngữ tiếng Việt do Vũ Thanh và cộng sự công bố năm 2018. Bộ công cụ được viết bằng Java và cung cấp các chức năng: tách từ, gán nhãn từ loại, nhận dạng thực thể và phân tích cú pháp phụ thuộc. Thành phần tách từ của VnCoreNLP là RDRSegmenter, hoạt động dựa trên các luật được học tự động theo phương pháp Ripple Down Rules.
+
+Ngoài VnCoreNLP, underthesea là một thư viện Python mã nguồn mở cho tiếng Việt, cung cấp tách từ, gán nhãn từ loại, nhận dạng thực thể và phân loại văn bản. Thư viện pyvi cũng là một lựa chọn gọn nhẹ để tách từ.
+
+Chất lượng tách từ ảnh hưởng trực tiếp đến các mô hình phía sau. PhoBERT, chẳng hạn, yêu cầu dữ liệu đầu vào đã được tách từ bằng RDRSegmenter để khớp với cách dữ liệu được xử lý khi tiền huấn luyện.

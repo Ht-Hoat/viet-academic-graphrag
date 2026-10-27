@@ -1,0 +1,268 @@
+# Hướng dẫn chạy và giải thích hệ thống
+
+Tài liệu này đi theo đúng thứ tự làm, mỗi bước gồm: **làm gì → lệnh → kiểm tra gì → giải thích khi thầy hỏi**.
+
+---
+
+## 0. Cài đặt và chọn LLM
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+```
+
+Mở `.env`, điền 3 dòng (đổi nhà cung cấp sau này chỉ cần sửa 3 dòng này, không sửa code):
+
+```
+LLM_PROVIDER=groq        # hoặc openai / gemini
+LLM_MODEL=<tên model>    # xem danh sách model đang có trên trang của nhà cung cấp
+LLM_API_KEY=<key>
+```
+
+Kiểm tra: `python -m src.cli stats` in ra dòng `LLM: <provider> / <model>`.
+
+**Khi thầy hỏi "dùng LLM gì, vì sao?"** — LLM chỉ dùng ở 3 chỗ: trích xuất đồ thị, sinh câu trả lời, RAGAS chấm
+điểm. Ba pipeline dùng cùng một LLM để sinh câu trả lời nên so sánh công bằng. Embedding, vector search,
+re-ranking, đồ thị đều chạy trên máy.
+
+---
+
+## 1. Kho tài liệu — `prepare`
+
+Bỏ 40–60 PDF NLP tiếng Việt vào `data/pdfs/`, ghi nguồn từng file vào `data/sources.csv`.
+
+```bash
+python -m src.cli prepare
+```
+
+Lệnh in bảng từng tài liệu: số trang giữ lại / tổng, số ký tự, và **lý do bị loại** nếu có:
+
+| Cảnh báo | Nghĩa | Xử lý |
+|---|---|---|
+| không có lớp chữ | PDF scan ảnh | bỏ, hoặc tìm bản khác |
+| lỗi font cũ TCVN3/VNI | chữ ra kiểu "Häc m¸y" | bỏ |
+| ít dấu tiếng Việt | lỗi font hoặc tài liệu tiếng Anh | bỏ (đề tài là tài liệu tiếng Việt) |
+
+Kết quả: `data/processed/chunks.jsonl` (chunk dùng chung), `data/processed/corpus_report.json` (thống kê — đưa vào
+báo cáo). Muốn giữ cả file bị cảnh báo: `--keep-bad`.
+
+**Kiểm tra bằng mắt**: mở `data/processed/pages.jsonl`, đọc ngẫu nhiên ~10 trang, so với PDF gốc (dấu đúng chưa,
+header/footer đã hết chưa, câu có bị cắt vụn không).
+
+**Giải thích các bước làm sạch** (`src/data/loader.py`):
+1. *Chuẩn hoá NFC* — chữ "ệ" có 2 cách lưu (1 ký tự hoặc "e" + 2 dấu ghép). Không chuẩn hoá thì "Việt" ≠ "Việt"
+   với máy, tìm kiếm và tên thực thể bị tách đôi.
+2. *Bỏ header/footer* — dòng ở 2 dòng đầu/cuối trang lặp lại ở ≥ 50% số trang (tên tạp chí, số trang). Để lại
+   thì chúng lọt vào mọi chunk, làm nhiễu tìm kiếm.
+3. *Nối dòng* — PDF cắt câu theo độ rộng trang; nối lại thành đoạn, giữ xuống dòng ở cuối câu và gạch đầu dòng.
+4. *Bỏ "Tài liệu tham khảo"* — toàn tên bài báo, làm nhiễu truy hồi và sinh thực thể rác trong đồ thị.
+5. *Bỏ trang gần trống* — bìa, trang trắng.
+
+**Chunking** (`src/data/chunker.py`): 512 ký tự, chồng lấn 50. Cắt ưu tiên ranh giới tự nhiên
+(đoạn → dòng → câu → từ). Mỗi chunk thuộc đúng 1 trang để trích dẫn được trang. `chunk_id` = băm
+(tên file | trang | nội dung NFC) nên cùng đoạn văn luôn cùng id ở mọi pipeline → khử trùng được khi GraphRAG
+gộp chunk từ đồ thị với chunk từ vector search.
+
+---
+
+## 2. Vector index — `index`
+
+```bash
+python -m src.cli index
+```
+
+Tạo embedding `BAAI/bge-m3` cho mọi chunk (lần đầu tải ~2 GB; CPU mất khoảng vài phút cho vài nghìn chunk).
+Lưu ở `data/index/`. Dùng chung cho cả 3 pipeline.
+
+**Giải thích**: embedding biến văn bản thành vector sao cho đoạn cùng nghĩa có vector gần nhau. Vector được chuẩn
+hoá độ dài 1 nên tích vô hướng = cosine similarity. FAISS `IndexFlatIP` tìm chính xác (không xấp xỉ), đủ nhanh
+cho vài chục nghìn chunk. bge-m3 là model đa ngữ, hỗ trợ tiếng Việt tốt và chạy trên máy (không tốn quota).
+
+**Re-ranking** (dùng ở pipeline 2): bi-encoder (embedding) mã hoá câu hỏi và chunk riêng rẽ → nhanh nhưng thô.
+Cross-encoder (`bge-reranker-v2-m3`) đọc câu hỏi và chunk cùng lúc → chính xác hơn nhưng chậm, nên chỉ chấm lại
+50 ứng viên. Kết quả in ra "vị trí ban đầu" của chunk được giữ — VD `2, 1, 3, 10, 11` nghĩa là re-ranking kéo chunk
+hạng 10 và 11 lên top-5. Đây là ví dụ hay cho slide.
+
+---
+
+## 3. Đồ thị tri thức — `build-graph`
+
+**Bước 3a — ước tính trước khi tốn quota:**
+
+```bash
+python -m src.cli build-graph --dry-run
+```
+
+In số lượt gọi LLM và số token ước tính. So với giới hạn request/ngày, token/ngày của gói API để biết cần mấy ngày.
+
+**Bước 3b — chạy thử 20 đơn vị, đọc kết quả:**
+
+```bash
+python -m src.cli build-graph --limit 20
+python -m src.cli communities --no-llm
+python -m src.cli ask "PhoBERT dựa trên mô hình nào?" --method graph --retrieval-only
+```
+
+Mở `data/graph/extractions.jsonl` đọc vài dòng: thực thể có đúng loại không, quan hệ có đúng chiều không, có bị trùng
+kiểu "PhoBERT" / "mô hình PhoBERT" không (bước chuẩn hoá phải gộp được). Chưa ổn thì sửa `EXTRACT_PROMPT` trong
+`src/graph/extract.py` (và tăng `PROMPT_VERSION` để cache tự trích xuất lại).
+
+**Bước 3c — chạy toàn bộ:**
+
+```bash
+python -m src.cli build-graph
+python -m src.cli communities
+```
+
+Có cache theo từng đơn vị: hết quota / mất mạng / tắt máy giữa chừng thì chạy lại lệnh, nó làm tiếp từ chỗ dừng.
+Commit `data/graph/extractions.jsonl` và `data/graph/communities.json` để khỏi chạy lại.
+
+**Giải thích khi bảo vệ:**
+- *Schema cố định* (`ENTITY_TYPES`, `RELATION_TYPES` trong `src/config.py`): 9 loại thực thể, 12 loại quan hệ cho
+  lĩnh vực NLP. Nhãn tự do làm đồ thị vỡ vụn; nhãn lạ gom về `liên_quan_đến`; nhãn bị động ("được đề xuất bởi")
+  đảo chiều về dạng chủ động.
+- *Chuẩn hoá tên*: NFC, bỏ tiền tố chung chung ("mô hình PhoBERT" → "PhoBERT"), gộp khác hoa/thường.
+- *Đơn vị trích xuất*: gộp các chunk liền nhau tới ~1500 ký tự cho 1 lượt gọi để đỡ tốn lượt, nhưng nguồn của từng
+  thực thể/quan hệ vẫn ghi về đúng chunk nhắc tới nó.
+- *Output dạng mảng gọn* `[["PhoBERT","METHOD"]]` thay vì object dài → ít token đầu ra (chậm và tốn nhất).
+- *Leiden*: chia thực thể thành cụm sao cho cạnh trong cụm dày, giữa cụm thưa (tối đa modularity). Mỗi cụm ≈ một
+  chủ đề; LLM tóm tắt từng cụm để trả lời câu hỏi tổng quan.
+- *Neo4j (tuỳ chọn)*: `docker compose up -d`, đặt `GRAPH_BACKEND=neo4j`, chạy lại `build-graph` (dùng cache, không tốn
+  quota). Mở http://localhost:7474 để chụp hình đồ thị. Hai backend chạy chung một bộ test nên kết quả như nhau.
+
+---
+
+## 4. GraphRAG trả lời thế nào (`src/pipelines/graph_rag.py`)
+
+1. **Phân tích câu hỏi** (1 lượt LLM): LOCAL hay GLOBAL + các thực thể được nhắc tới. LLM lỗi → luật từ khoá
+   ("tổng quan", "xu hướng", "chủ đề chính" → GLOBAL).
+2. **Nối thực thể**: khớp tên/tên gọi khác → tìm theo từ → cosine embedding; thêm cả tên thực thể xuất hiện nguyên
+   văn trong câu hỏi.
+3. **Lấy đường đi**: đường ngắn nhất giữa các thực thể của câu hỏi (lõi của câu đa bước) + mở rộng 1–2 bước, không
+   đi xuyên node quá nhiều cạnh (hub).
+4. **Xếp hạng đường đi** — cộng điểm cho: đường nối ≥ 2 thực thể của câu hỏi; đường chạm loại thực thể được hỏi
+   ("tổ chức **nào**" → ORG); đường đi qua loại quan hệ mà động từ trong câu hỏi gợi ý ("phát triển" → đề_xuất,
+   "dựa trên" → sử_dụng); đường ngắn; cạnh xuất hiện nhiều lần.
+5. **Ngữ cảnh** = 15 đường quan hệ viết thành câu + chunk bằng chứng của các cạnh + top-5 chunk vector (như Naive
+   RAG), bỏ trùng.
+6. **Global**: chọn 5 cụm gần câu hỏi nhất → mỗi cụm cho một ý trả lời kèm điểm 0–100 (map, chạy song song) → bỏ ý
+   dưới 20 điểm → gộp (reduce). Không cụm nào đạt thì quay về Local.
+
+Ví dụ trên kho mẫu — "Tổ chức nào phát triển mô hình mà PhoBERT dựa trên?":
+`PhoBERT --(sử dụng)--> RoBERTa; Facebook AI --(đề xuất)--> RoBERTa`. Naive RAG phải may mắn lấy được cả đoạn nói
+PhoBERT dựa trên RoBERTa *và* đoạn nói RoBERTa của Facebook AI (ở 2 tài liệu khác nhau); GraphRAG đi thẳng theo cạnh.
+
+**Cần nói rõ trong báo cáo**: GraphRAG nhận nhiều ngữ cảnh hơn (thêm đường quan hệ và tối đa 5 chunk qua đồ thị) —
+đó là bản chất phương pháp, nhưng phải ghi ra.
+
+---
+
+## 5. Bộ câu hỏi đánh giá — `data/eval/questions.json`
+
+Sao chép định dạng từ `data/eval/sample_questions.json`:
+
+```json
+{
+  "id": "m01",
+  "question": "Tổ chức nào phát triển mô hình mà PhoBERT dựa trên?",
+  "ground_truth": "PhoBERT dựa trên RoBERTa, do Facebook AI công bố.",
+  "type": "multi-hop",
+  "sources": ["phobert.pdf#2", "roberta.pdf#1"],
+  "evidence": ["RoBERTa", "Facebook AI"]
+}
+```
+
+- `type`: `single-hop` (đáp án nằm ở 1 đoạn), `multi-hop` (phải nối ≥ 2 mẩu thông tin, thường ở 2 tài liệu khác
+  nhau), `global` (tổng quan cả kho).
+- `sources`: file và trang chứa đáp án (`#trang`, bỏ trống trang nếu không chắc) — để đo "Đúng nguồn".
+- `evidence`: cụm từ phải có trong ngữ cảnh truy hồi — để đo "Có bằng chứng".
+- Gợi ý tỉ lệ cho 60 câu: ~25 single-hop, ~25 multi-hop, ~10 global.
+- Quy tắc viết: đáp án phải tra được trong tài liệu (ghi trang), câu multi-hop phải thật sự cần 2 bước, các thành
+  viên kiểm tra chéo câu của nhau. Lệnh `evaluate` báo lỗi rõ ràng nếu file sai định dạng.
+
+**Bộ hiện có (bản nháp do AI soạn, cần người rà soát trước khi dùng cho báo cáo)**: 100 câu từ 28 tài liệu —
+58 single-hop (`s001`–`s058`, mỗi tài liệu 2–3 câu), 29 multi-hop (`m001`–`m029`, nối qua tác giả, công cụ, bộ dữ
+liệu chung) và 13 global (`g001`–`g013`). Số trang trong `sources` là thứ tự trang trong file PDF (đúng như
+`data/processed/pages.jsonl`), không phải số in trên trang. Mọi chuỗi `evidence` đã được đối chiếu là có trong
+trang được dẫn. `data/eval/questions_reserve.json` chứa 24 câu single-hop dự phòng (`r001`–`r024`) để thay thế
+khi loại câu.
+
+---
+
+## 6. Đánh giá — `evaluate`, chấm tay, `summarize`
+
+```bash
+python -m src.cli evaluate --retrieval-only --limit 10   # thử nhanh, không tốn quota
+python -m src.cli evaluate                               # sinh câu trả lời cho cả bộ câu hỏi
+python -m src.cli summarize --ragas                      # chấm RAGAS cho answers.jsonl đã có (tốn quota)
+```
+
+Kết quả ở `results/`: `answers.jsonl` (từng câu × từng phương pháp), `summary.md` (bảng dán vào báo cáo),
+`manual_grading.csv` (để chấm tay). Có thể chạy `evaluate --ragas` để làm cả hai bước một lần.
+
+**Chấm tay**: mở `results/manual_grading.csv` bằng Excel, điền cột `grade` = `đúng` / `một phần` / `sai`, lưu lại,
+chạy `python -m src.cli summarize`. Bảng có thêm cột "Chấm tay". Gợi ý: chấm tay ít nhất các câu multi-hop.
+
+| Chỉ số | Ý nghĩa | Ai chấm |
+|---|---|---|
+| Đúng nguồn | chunk truy hồi có đến từ đúng tài liệu/trang chứa đáp án | tự động |
+| Có bằng chứng | tỉ lệ cụm từ `evidence` có trong ngữ cảnh | tự động |
+| Faithfulness | các ý trong câu trả lời có được ngữ cảnh ủng hộ (chống bịa) | RAGAS (LLM) |
+| Answer relevancy | câu trả lời có đúng trọng tâm câu hỏi | RAGAS (LLM) |
+| Context precision | ngữ cảnh liên quan có đứng đầu không | RAGAS (LLM) |
+| Context recall | ngữ cảnh có đủ thông tin của đáp án chuẩn không | RAGAS (LLM) |
+| Chấm tay | đúng / một phần / sai so với đáp án chuẩn | nhóm |
+| Latency | thời gian trả lời trung bình (giây) | tự động |
+
+**Khi thầy hỏi "vì sao cần chấm tay song song RAGAS?"** — RAGAS dùng LLM làm giám khảo, có thể chấm sai với tiếng
+Việt; chấm tay một phần để kiểm tra RAGAS có khớp đánh giá của người không (câu hỏi nghiên cứu (ii) của đề tài).
+
+---
+
+## 7. Phân tích lỗi
+
+Đọc `results/answers.jsonl`, lọc các câu GraphRAG sai (hoặc đúng mà Naive RAG sai). Mỗi dòng có `seed_entities`,
+`graph_paths`, `contexts`, `search_type` để truy ra lỗi nằm ở bước nào:
+
+| Mã | Lỗi | Dấu hiệu | Hướng sửa |
+|---|---|---|---|
+| E1 | Nối sai thực thể | `seed_entities` trống / lệch câu hỏi | thêm alias, hạ `ENTITY_LINK_MIN_SIM` |
+| E2 | Thiếu cạnh | thực thể đúng nhưng không có đường tới đáp án | LLM trích sót quan hệ, hoặc chunking cắt mất |
+| E3 | Thiếu bước | đáp án cách > 2 bước (VD PhoBERT → RDRSegmenter → VnCoreNLP ← Vũ Thanh) | tăng `GRAPH_HOPS` |
+| E4 | Nhiễu do hub | `graph_paths` toàn quan hệ chung chung | giảm `MAX_NODE_DEGREE` |
+| E5 | Sai Local/Global | câu tổng quan chạy Local hoặc ngược lại | thêm từ khoá `GLOBAL_HINTS` |
+| E6 | LLM bỏ qua ngữ cảnh | ngữ cảnh có đáp án nhưng trả lời "không tìm thấy" | sửa `ANSWER_PROMPT`, giảm số đường |
+
+Ví dụ E3 có sẵn trên kho mẫu: câu m02 trong `sample_questions.json`.
+
+---
+
+## 8. Demo
+
+```bash
+streamlit run app.py
+```
+
+- Tab **Hỏi đáp**: chọn 1–3 phương pháp, xem câu trả lời cạnh nhau, nguồn, đường quan hệ, đồ thị con
+  (thực thể xuất phát viền đậm).
+- Tab **Đồ thị tri thức**: các cụm Leiden, tóm tắt, vẽ đồ thị từng cụm.
+- Tab **Kết quả đánh giá**: bảng và biểu đồ từ `results/summary.json`.
+
+Quay sẵn video demo phòng khi mạng / API lỗi lúc trình bày.
+
+---
+
+## Tham số hay chỉnh (`.env`)
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `CHUNK_SIZE` / `CHUNK_OVERLAP` | 512 / 50 | kích thước chunk (ký tự) |
+| `TOP_K_FINAL` | 5 | số chunk đưa cho LLM ở cả 3 pipeline |
+| `TOP_K_RETRIEVE` | 50 | số ứng viên cho re-ranking |
+| `EXTRACT_UNIT_CHARS` | 1500 | độ dài đoạn mỗi lượt trích xuất |
+| `GRAPH_HOPS` | 2 | số bước mở rộng trên đồ thị |
+| `MAX_GRAPH_PATHS` / `MAX_GRAPH_CHUNKS` | 15 / 5 | số đường quan hệ / chunk thêm từ đồ thị |
+| `GLOBAL_TOP_COMMUNITIES` | 5 | số cụm dùng cho Global search |
+| `LLM_REQUESTS_PER_MINUTE` | 30 | giãn nhịp gọi LLM theo giới hạn của gói API |

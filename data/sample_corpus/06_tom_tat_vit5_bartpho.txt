@@ -1,0 +1,9 @@
+Tóm tắt văn bản tiếng Việt với ViT5 và BARTpho
+
+Tóm tắt văn bản là bài toán sinh ra một đoạn ngắn giữ lại ý chính của văn bản gốc. Tóm tắt trích rút chọn các câu quan trọng có sẵn, còn tóm tắt tóm lược sinh ra câu mới. Các mô hình sinh văn bản dựa trên kiến trúc encoder-decoder của Transformer phù hợp với tóm tắt tóm lược.
+
+ViT5 là mô hình encoder-decoder tiền huấn luyện cho tiếng Việt do Phan Long và cộng sự tại VietAI công bố năm 2022. ViT5 dựa trên mô hình T5 của Google, vốn đưa mọi bài toán về dạng chuyển văn bản thành văn bản (text-to-text). ViT5 được tiền huấn luyện trên phần tiếng Việt của kho dữ liệu CC100 và được đánh giá trên bài toán tóm tắt văn bản và nhận dạng thực thể.
+
+BARTpho là mô hình sinh văn bản cho tiếng Việt do VinAI Research công bố năm 2022, dựa trên mô hình BART của Facebook AI. BARTpho có hai phiên bản: BARTpho-syllable làm việc ở mức âm tiết và BARTpho-word làm việc ở mức từ.
+
+ViT5 được đánh giá trên các bộ dữ liệu tóm tắt tiếng Việt như VietNews và Wikilingua, và được nhóm tác giả so sánh với BARTpho. Độ đo thường dùng cho tóm tắt văn bản là ROUGE, đo mức trùng lặp n-gram giữa bản tóm tắt sinh ra và bản tóm tắt tham chiếu.

@@ -1,0 +1,29 @@
+# Bí mật
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Tài liệu gốc (có thể có bản quyền) — chỉ giữ thư mục
+data/pdfs/*
+!data/pdfs/.gitkeep
+
+# Dữ liệu sinh lại được bằng `python -m src.cli prepare / index`
+data/processed/
+data/index/
+data/graph/graph.json
+data/graph/entity_vectors.npz
+data/demo/
+
+# data/graph/extractions.jsonl và data/graph/communities.json KHÔNG bị bỏ qua:
+# nên commit để chạy lại không tốn quota LLM.
+
+# Kết quả đánh giá: giữ thư mục; commit bản cuối cùng bằng `git add -f results/...` khi viết báo cáo
+results/*
+!results/.gitkeep

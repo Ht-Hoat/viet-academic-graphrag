@@ -1,0 +1,9 @@
+Hỏi đáp và đọc hiểu máy trên tiếng Việt
+
+Đọc hiểu máy (Machine Reading Comprehension) là bài toán cho máy một đoạn văn và một câu hỏi, máy phải tìm câu trả lời nằm trong đoạn văn đó. Đây là nền tảng của nhiều hệ thống hỏi đáp tự động.
+
+UIT-ViQuAD là bộ dữ liệu đọc hiểu tiếng Việt do Nguyễn Văn Kiệt và cộng sự tại Trường Đại học Công nghệ Thông tin, Đại học Quốc gia TP. Hồ Chí Minh công bố năm 2020. Bộ dữ liệu gồm hơn 23.000 câu hỏi do con người đặt ra dựa trên các bài viết Wikipedia tiếng Việt. Cách xây dựng UIT-ViQuAD tương tự bộ dữ liệu SQuAD của tiếng Anh.
+
+Hai độ đo phổ biến cho bài toán đọc hiểu máy là Exact Match, đo tỉ lệ câu trả lời trùng khớp hoàn toàn với đáp án, và F1, đo mức trùng khớp từng phần theo từ. Các mô hình tiền huấn luyện đa ngữ như mBERT và XLM-R được tinh chỉnh trên UIT-ViQuAD và cho kết quả tốt hơn các phương pháp không dùng tiền huấn luyện.
+
+Khác với đọc hiểu máy, hệ thống RAG không được cho sẵn đoạn văn chứa đáp án mà phải tự truy hồi đoạn văn liên quan từ cả kho tài liệu trước khi trả lời.

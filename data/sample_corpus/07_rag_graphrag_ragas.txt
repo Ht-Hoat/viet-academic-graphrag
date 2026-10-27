@@ -1,0 +1,9 @@
+RAG, GraphRAG và đánh giá bằng RAGAS
+
+RAG (Retrieval-Augmented Generation) do Lewis và cộng sự tại Facebook AI đề xuất năm 2020. RAG truy hồi các đoạn văn liên quan từ kho tài liệu rồi đưa vào mô hình ngôn ngữ làm ngữ cảnh khi sinh câu trả lời, nhờ đó giảm hiện tượng bịa thông tin và cho phép trích dẫn nguồn. Trong RAG cơ bản, câu hỏi và các đoạn văn được biểu diễn bằng embedding, ví dụ bằng mô hình đa ngữ bge-m3 do BAAI phát triển, rồi tìm các đoạn gần nhất bằng thư viện FAISS.
+
+Một cải tiến phổ biến của RAG là thêm bước xếp hạng lại (re-ranking): lấy nhiều ứng viên bằng tìm kiếm vector rồi dùng cross-encoder chấm lại độ liên quan giữa câu hỏi và từng đoạn.
+
+GraphRAG do Edge và cộng sự tại Microsoft đề xuất năm 2024. GraphRAG dùng mô hình ngôn ngữ trích xuất thực thể và quan hệ để dựng đồ thị tri thức, sau đó dùng thuật toán Leiden để chia đồ thị thành các cộng đồng và tóm tắt từng cộng đồng. GraphRAG trả lời câu hỏi cục bộ bằng cách đi theo quan hệ trong đồ thị, và trả lời câu hỏi tổng quan bằng cách tổng hợp các bản tóm tắt cộng đồng.
+
+RAGAS là khung đánh giá hệ thống RAG do Es và cộng sự đề xuất năm 2023. RAGAS cung cấp các độ đo như faithfulness (câu trả lời có bám sát ngữ cảnh không), answer relevancy (câu trả lời có đúng trọng tâm câu hỏi không), context precision và context recall (chất lượng khâu truy hồi).

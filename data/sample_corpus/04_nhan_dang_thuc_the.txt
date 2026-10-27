@@ -1,0 +1,9 @@
+Nhận dạng thực thể có tên trong tiếng Việt
+
+Nhận dạng thực thể có tên (Named Entity Recognition) là bài toán tìm và phân loại các cụm từ chỉ thực thể trong văn bản, thường gồm tên người, tên địa danh và tên tổ chức. Bài toán nhận dạng thực thể thường được mô hình hoá như bài toán gán nhãn chuỗi theo lược đồ BIO.
+
+Với tiếng Việt, các bộ dữ liệu nhận dạng thực thể phổ biến đến từ chuỗi hội thảo VLSP, nơi tổ chức các cuộc thi chung về xử lý ngôn ngữ và tiếng nói tiếng Việt. Bộ dữ liệu VLSP 2016 gồm các bài báo được gán nhãn tên người, địa danh, tổ chức và các thực thể khác.
+
+Các phương pháp truyền thống cho nhận dạng thực thể dùng trường ngẫu nhiên có điều kiện (CRF) với đặc trưng do con người thiết kế. Sau đó, mô hình BiLSTM-CRF kết hợp mạng LSTM hai chiều với lớp CRF trở thành phương pháp phổ biến. Hiện nay, cách làm cho kết quả tốt nhất là tinh chỉnh các mô hình tiền huấn luyện như PhoBERT cho bài toán nhận dạng thực thể.
+
+PhoNER_COVID19 là bộ dữ liệu nhận dạng thực thể tiếng Việt trong lĩnh vực COVID-19 do VinAI Research công bố năm 2021, với các loại thực thể riêng như mã bệnh nhân, triệu chứng và địa điểm. Trên bộ dữ liệu này, PhoBERT cho kết quả tốt hơn XLM-R. Độ đo đánh giá chính của bài toán nhận dạng thực thể là F1 tính trên mức thực thể.
