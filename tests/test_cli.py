@@ -36,6 +36,13 @@ def test_quy_trinh_day_du_tren_kho_mau(capsys):
     main(["stats"])
     assert "entities: 81" in capsys.readouterr().out
 
+    main(["evaluate", "--questions", str(config.SAMPLE_QUESTIONS), "--retrieval-only", "--methods", "graph",
+          "--ids", "g01, s02"])
+    rows = [json.loads(line) for line in (config.RESULTS_DIR / "answers.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert sorted(r["question_id"] for r in rows) == ["g01", "s02"]
+    with pytest.raises(SystemExit, match="g99"):
+        main(["evaluate", "--questions", str(config.SAMPLE_QUESTIONS), "--retrieval-only", "--ids", "g01,g99"])
+
 
 def test_lenh_can_llm_bao_loi_khi_chua_cau_hinh():
     main(["prepare", "--sample"])

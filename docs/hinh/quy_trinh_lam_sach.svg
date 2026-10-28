@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1054" viewBox="0 0 700 1054" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="mui" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+    <style>
+      .tieu-de { font-size: 16px; font-weight: 600; fill: #111827; }
+      .chi-tiet { font-size: 14px; fill: #4B5563; }
+      .so-lieu { font-size: 14px; font-weight: 600; fill: #1F4E8C; }
+      .nhan { font-size: 13px; fill: #6B7280; }
+      .mui { stroke: #6B7280; stroke-width: 1.5; fill: none; marker-end: url(#mui); }
+      .buoc { fill: #EEF4FB; stroke: #6A97CF; }
+      .vao-ra { fill: #F3F4F6; stroke: #9CA3AF; }
+      .kiem-tra { fill: #FFF7E6; stroke: #D9A441; }
+      .loai { fill: #FDEDED; stroke: #D46A6A; }
+      .giu { fill: #EAF6EE; stroke: #5AA36E; }
+    </style>
+  </defs>
+  <rect width="700" height="1054" fill="#FFFFFF"/>
+  <rect x="40" y="16" width="620" height="38" rx="7" class="vao-ra"/>
+  <text x="54" y="41" class="tieu-de">34 file PDF công khai (data/pdfs/), 511 trang</text>
+  <line x1="350" y1="54" x2="350" y2="76" class="mui"/>
+  <rect x="40" y="78" width="620" height="57" rx="7" class="vao-ra"/>
+  <text x="54" y="103" class="tieu-de">Đọc chữ từng trang bằng PyMuPDF</text>
+  <text x="54" y="122" class="chi-tiet">page.get_text(): lấy lớp chữ có sẵn trong PDF, không chạy OCR</text>
+  <line x1="350" y1="135" x2="350" y2="157" class="mui"/>
+  <rect x="40" y="159" width="620" height="76" rx="7" class="buoc"/>
+  <text x="54" y="184" class="tieu-de">① Chuẩn hoá ký tự</text>
+  <text x="54" y="203" class="chi-tiet">Unicode NFC; bỏ ký tự vô hình (soft hyphen, zero-width);</text>
+  <text x="54" y="222" class="chi-tiet">tách chữ ghép ﬁ, ﬂ; gộp khoảng trắng</text>
+  <line x1="350" y1="235" x2="350" y2="257" class="mui"/>
+  <rect x="40" y="259" width="620" height="116" rx="7" class="buoc"/>
+  <text x="54" y="284" class="tieu-de">② Bỏ header / footer</text>
+  <text x="54" y="303" class="chi-tiet">Dòng ở 2 vị trí đầu hoặc 2 vị trí cuối trang, lặp lại ở ≥ 50% số trang</text>
+  <text x="54" y="322" class="chi-tiet">(so khớp sau khi đổi chữ số thành #, nên “Trang 3” và “Trang 4” là một mẫu);</text>
+  <text x="54" y="341" class="chi-tiet">và dòng chỉ chứa số trang</text>
+  <text x="54" y="362" class="so-lieu">→ bỏ 563 dòng, trong đó 351 dòng số trang</text>
+  <line x1="350" y1="375" x2="350" y2="397" class="mui"/>
+  <rect x="40" y="399" width="620" height="97" rx="7" class="buoc"/>
+  <text x="54" y="424" class="tieu-de">③ Nối dòng thành đoạn văn</text>
+  <text x="54" y="443" class="chi-tiet">PDF ngắt dòng giữa câu → nối lại. Giữ ngắt ở cuối câu (. ! ? : ;),</text>
+  <text x="54" y="462" class="chi-tiet">trước gạch đầu dòng, ở dòng trống; dòng tận cùng bằng “-” thì nối liền</text>
+  <text x="54" y="483" class="so-lieu">→ 20.287 dòng → 6.350 đoạn</text>
+  <line x1="350" y1="496" x2="350" y2="518" class="mui"/>
+  <rect x="40" y="520" width="620" height="97" rx="7" class="buoc"/>
+  <text x="54" y="545" class="tieu-de">④ Cắt phần Tài liệu tham khảo</text>
+  <text x="54" y="564" class="chi-tiet">Từ tiêu đề “Tài liệu tham khảo / References” cuối cùng nằm ở nửa sau</text>
+  <text x="54" y="583" class="chi-tiet">tài liệu đến hết tài liệu</text>
+  <text x="54" y="604" class="so-lieu">→ cắt ở 15/28 tài liệu, bỏ 57.828 ký tự</text>
+  <line x1="350" y1="617" x2="350" y2="639" class="mui"/>
+  <rect x="40" y="641" width="620" height="78" rx="7" class="buoc"/>
+  <text x="54" y="666" class="tieu-de">⑤ Bỏ trang gần trống (&lt; 40 ký tự)</text>
+  <text x="54" y="685" class="chi-tiet">bìa, trang trắng, trang chỉ có hình, trang trống sau bước ④</text>
+  <text x="54" y="706" class="so-lieu">→ bỏ 15 trang, đều là trang tài liệu tham khảo</text>
+  <line x1="350" y1="719" x2="350" y2="741" class="mui"/>
+  <rect x="40" y="743" width="400" height="95" rx="7" class="kiem-tra"/>
+  <text x="54" y="768" class="tieu-de">⑥ Kiểm tra chất lượng cả tài liệu</text>
+  <text x="54" y="787" class="chi-tiet">&lt; 200 chữ cái → no_text</text>
+  <text x="54" y="806" class="chi-tiet">&gt; 1% ký tự font TCVN3/VNI → legacy_font</text>
+  <text x="54" y="825" class="chi-tiet">&lt; 3% chữ có dấu tiếng Việt → low_vietnamese</text>
+  <line x1="440" y1="790.5" x2="488" y2="790.5" class="mui"/>
+  <text x="465.0" y="783.5" class="nhan" text-anchor="middle">có lỗi</text>
+  <rect x="490" y="743.0" width="170" height="95" rx="7" class="loai"/>
+  <text x="502" y="768.0" class="tieu-de">Loại 6 tài liệu</text>
+  <text x="502" y="787.0" class="chi-tiet">5 bài viết tiếng Anh</text>
+  <text x="502" y="806.0" class="chi-tiet">(0–1,9% chữ có dấu)</text>
+  <text x="502" y="825.0" class="chi-tiet">1 file PDF scan</text>
+  <line x1="350" y1="838" x2="350" y2="860" class="mui"/>
+  <text x="358" y="857" class="nhan">đạt</text>
+  <rect x="40" y="862" width="620" height="57" rx="7" class="giu"/>
+  <text x="54" y="887" class="tieu-de">Giữ 28 tài liệu · 438 trang · 977.704 ký tự</text>
+  <text x="54" y="906" class="chi-tiet">→ data/processed/pages.jsonl (tên tài liệu, số trang PDF, văn bản)</text>
+  <line x1="350" y1="919" x2="350" y2="941" class="mui"/>
+  <rect x="40" y="943" width="620" height="97" rx="7" class="giu"/>
+  <text x="54" y="968" class="tieu-de">Chia chunk 512 ký tự, chồng lấn 50 (src/data/chunker.py)</text>
+  <text x="54" y="987" class="chi-tiet">cắt ưu tiên theo đoạn → dòng → câu → dấu phẩy → khoảng trắng;</text>
+  <text x="54" y="1006" class="chi-tiet">mỗi chunk nằm trọn trong một trang, giữ tên tài liệu và số trang</text>
+  <text x="54" y="1027" class="so-lieu">→ 2.723 chunk → data/processed/chunks.jsonl</text>
+  <path d="M34,159 H26 V719 H34" stroke="#9CA3AF" stroke-width="1.2" fill="none"/>
+  <text x="18" y="439.0" class="nhan" text-anchor="middle" transform="rotate(-90 18 439.0)">làm sạch từng tài liệu · src/data/loader.py</text>
+</svg>

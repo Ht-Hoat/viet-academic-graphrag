@@ -8,10 +8,14 @@
 Mặc định RAGAS gọi OpenAI. Ở đây truyền thẳng LLM giám khảo (JUDGE_MODEL) và embedding của dự án vào để không
 phụ thuộc OpenAI. Viết cho API của ragas 0.2.x / 0.3.x (EvaluationDataset + LangchainLLMWrapper).
 """
+import os
 import sys
 import types
 
 from src import config
+
+# ragas mặc định gửi số liệu sử dụng (analytics) về máy chủ của họ — tắt đi, trừ khi người dùng tự đặt biến này
+os.environ.setdefault("RAGAS_DO_NOT_TRACK", "true")
 
 
 def _patch_removed_vertexai():
@@ -27,6 +31,25 @@ def _patch_removed_vertexai():
         stub = types.ModuleType(name)
         stub.ChatVertexAI = type("ChatVertexAI", (), {})
         sys.modules[name] = stub
+
+
+def _named_embeddings(embeddings):
+    """ragas ghi log tên model qua thuộc tính .model và đòi kiểu chuỗi, nhưng embedder của dự án dùng .model cho
+    đối tượng SentenceTransformer → mọi lượt answer_relevancy lỗi ValidationError. Bọc lại để .model là tên model."""
+    from langchain_core.embeddings import Embeddings
+
+    from src.retrieval.embeddings import embedding_name
+
+    class Named(Embeddings):
+        model = embedding_name(embeddings)
+
+        def embed_documents(self, texts):
+            return embeddings.embed_documents(texts)
+
+        def embed_query(self, text):
+            return embeddings.embed_query(text)
+
+    return Named()
 
 
 def _metrics():
@@ -61,7 +84,7 @@ def score_rows(rows: list[dict], judge_llm, embeddings, metrics: list[str] | Non
         "reference": r.get("ground_truth") or "",
     } for r in targets])
     result = evaluate(dataset, metrics=[available[n] for n in names],
-                      llm=LangchainLLMWrapper(judge_llm), embeddings=LangchainEmbeddingsWrapper(embeddings),
+                      llm=LangchainLLMWrapper(judge_llm), embeddings=LangchainEmbeddingsWrapper(_named_embeddings(embeddings)),
                       run_config=RunConfig(max_workers=config.RAGAS_MAX_WORKERS, timeout=180),
                       show_progress=True, raise_exceptions=False)
     table = result.to_pandas()

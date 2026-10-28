@@ -1,6 +1,9 @@
 # Bí mật
 .env
 
+# Thư mục làm việc phụ (git worktree) của Claude Code
+.claude/worktrees/
+
 # Python
 __pycache__/
 *.py[cod]

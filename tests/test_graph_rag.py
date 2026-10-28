@@ -1,6 +1,7 @@
 """Pipeline GraphRAG trên đồ thị mẫu: nối thực thể, câu đa bước, Local / Global search."""
 import pytest
 
+from src import config
 from src.data.chunker import Chunk
 from src.pipelines.graph_rag import (GraphRAG, heuristic_type, merge_chunks, question_relation_hints,
                                      question_type_hints, rank_paths)
@@ -68,6 +69,14 @@ def test_global_search_map_reduce(rag):
     assert result["search_type"] == "Global" and result["answer"].startswith("Các chủ đề chính")
     assert result["map_filtered"] and len(result["communities"]) == 5
     assert result["sources"][0].startswith("Cụm tri thức C") and result["contexts"]
+
+
+def test_ep_che_do_global_bo_qua_phan_loai_cua_llm(rag, monkeypatch):
+    monkeypatch.setattr(config, "GRAPH_SEARCH_MODE", "global")
+    rag.llm = FakeLLM({"Phân tích câu hỏi": '{"type": "LOCAL", "entities": ["PhoBERT"]}',
+                       "báo cáo tóm tắt một cụm": '{"answer": "Ý từ một cụm.", "score": 80}',
+                       "tổng hợp thành câu trả lời": "Tổng hợp [C0]"})
+    assert rag.query("PhoBERT được dùng ở đâu?")["search_type"] == "Global"
 
 
 def test_global_khong_cum_nao_du_diem_thi_ve_local(rag):

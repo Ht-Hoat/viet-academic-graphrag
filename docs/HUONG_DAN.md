@@ -202,6 +202,10 @@ python -m src.cli summarize --ragas                      # chấm RAGAS cho answ
 Kết quả ở `results/`: `answers.jsonl` (từng câu × từng phương pháp), `summary.md` (bảng dán vào báo cáo),
 `manual_grading.csv` (để chấm tay). Có thể chạy `evaluate --ragas` để làm cả hai bước một lần.
 
+Chạy lại một phần mà không ghi đè kết quả chính: `--ids g001,g002` chỉ chạy các câu đó, `--methods graph` chỉ
+chạy một phương pháp, đặt `--results-dir` (đứng trước tên lệnh) sang thư mục khác, VD
+`python -m src.cli --results-dir results/thu_nghiem evaluate --ids g001,g002 --methods graph --ragas`.
+
 **Chấm tay**: mở `results/manual_grading.csv` bằng Excel, điền cột `grade` = `đúng` / `một phần` / `sai`, lưu lại,
 chạy `python -m src.cli summarize`. Bảng có thêm cột "Chấm tay". Gợi ý: chấm tay ít nhất các câu multi-hop.
 
@@ -265,4 +269,5 @@ Quay sẵn video demo phòng khi mạng / API lỗi lúc trình bày.
 | `GRAPH_HOPS` | 2 | số bước mở rộng trên đồ thị |
 | `MAX_GRAPH_PATHS` / `MAX_GRAPH_CHUNKS` | 15 / 5 | số đường quan hệ / chunk thêm từ đồ thị |
 | `GLOBAL_TOP_COMMUNITIES` | 5 | số cụm dùng cho Global search |
+| `GRAPH_SEARCH_MODE` | auto | `auto`: LLM chọn Local/Global cho từng câu; `local` / `global`: ép một chế độ (thí nghiệm) |
 | `LLM_REQUESTS_PER_MINUTE` | 30 | giãn nhịp gọi LLM theo giới hạn của gói API |

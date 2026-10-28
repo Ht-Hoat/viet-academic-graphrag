@@ -152,6 +152,9 @@ MAX_CONTEXT_CHARS = _int("MAX_CONTEXT_CHARS", 12000)
 ENTITY_LINK_MIN_SIM = 0.75                        # ngưỡng cosine khi nối thực thể bằng embedding
 GLOBAL_TOP_COMMUNITIES = _int("GLOBAL_TOP_COMMUNITIES", 5)
 GLOBAL_MIN_SCORE = 20                             # bỏ ý trả lời một phần có điểm hữu ích thấp hơn ngưỡng
+# "auto": LLM phân loại từng câu hỏi; "local" / "global": ép một chế độ (thí nghiệm tách lỗi định tuyến khỏi chất
+# lượng Global search). Global không cụm nào đủ điểm thì vẫn quay về Local.
+GRAPH_SEARCH_MODE = _env("GRAPH_SEARCH_MODE", "auto").lower()
 
 # ===== Đánh giá =====
 METHODS = {"naive": "Naive RAG", "rerank": "RAG + Re-ranking", "graph": "GraphRAG"}

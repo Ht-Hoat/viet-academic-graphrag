@@ -139,6 +139,22 @@ def test_va_module_vertexai_da_bi_bo(monkeypatch):
     assert isinstance(sys.modules[name].ChatVertexAI, type)
 
 
+def test_embedding_dua_cho_ragas_co_ten_model_dang_chuoi():
+    pytest.importorskip("ragas")
+    from ragas.embeddings import LangchainEmbeddingsWrapper
+
+    from src.evaluation.ragas_eval import _named_embeddings
+    from src.retrieval.embeddings import HashEmbeddings
+
+    class WithModelObject(HashEmbeddings):
+        model = object()  # như SentenceTransformerEmbeddings: .model là đối tượng model, không phải tên
+
+    embedder = WithModelObject()
+    wrapped = LangchainEmbeddingsWrapper(_named_embeddings(embedder))
+    assert wrapped.embed_query("PhoBERT") == embedder.embed_query("PhoBERT")
+    assert wrapped.embed_documents(["a", "b"]) == embedder.embed_documents(["a", "b"])
+
+
 def test_import_duoc_ragas_sau_khi_va():
     pytest.importorskip("ragas")
     from src.evaluation.ragas_eval import _metrics

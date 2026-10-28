@@ -24,9 +24,19 @@ from src.llm import call_llm, parse_json
 from src.pipelines.base import Pipeline, answer_prompt
 from src.text import content_tokens, nfc, phrase_text, unique
 
+# Định nghĩa GLOBAL cũ ("xu hướng / tổng quan / chủ đề chính của cả kho") quá hẹp: câu hỏi tổng hợp kiểu "những bộ dữ
+# liệu nào được các nghiên cứu trong kho sử dụng?" bị xếp LOCAL. Ranh giới mới: có xoay quanh thực thể tên riêng không.
 ANALYZE_PROMPT = """Phân tích câu hỏi về kho tài liệu học thuật dưới đây.
-- "type": "GLOBAL" nếu câu hỏi hỏi về xu hướng / tổng quan / chủ đề chính của cả kho tài liệu;
-  "LOCAL" nếu hỏi về thực thể, khái niệm hoặc quan hệ cụ thể.
+- "type": "LOCAL" chỉ khi câu hỏi xoay quanh một hoặc vài thực thể có tên riêng (người, mô hình, công cụ, bộ dữ liệu,
+  bài báo, tổ chức) — kể cả khi hỏi thực thể đó xuất hiện trong những tài liệu nào — hoặc hỏi chi tiết của một tài
+  liệu cụ thể.
+  "GLOBAL" cho mọi câu hỏi còn lại về kho tài liệu nói chung: chủ đề, xu hướng, thay đổi theo thời gian, các hướng
+  tiếp cận một bài toán; liệt kê hoặc tổng hợp các phương pháp / công cụ / bộ dữ liệu / độ đo / khó khăn / hạn chế /
+  tài liệu có trong kho.
+  Ví dụ GLOBAL: "Các nghiên cứu về dịch máy trong kho dùng những cách tiếp cận nào?"; "Những thách thức chung khi
+  xử lý văn bản mạng xã hội được các tài liệu nêu ra là gì?"
+  Ví dụ LOCAL: "Mô hình XLM-R được những nghiên cứu nào sử dụng?"; "Bài báo gán nhãn từ loại của nhóm ĐHQG Hà Nội
+  đạt độ chính xác bao nhiêu?"
 - "entities": các thực thể được nhắc tới trong câu hỏi (tên riêng, mô hình, công cụ, bộ dữ liệu, tổ chức, khái niệm),
   giữ nguyên cách viết.
 
@@ -421,8 +431,10 @@ class GraphRAG(Pipeline):
         start = time.perf_counter()
         timings = {}
         t = time.perf_counter()
-        analysis = self.analyze(question)
+        analysis = self.analyze(question)  # chế độ bị ép vẫn cần thực thể để chạy Local
         timings["analyze"] = time.perf_counter() - t
+        if config.GRAPH_SEARCH_MODE in ("local", "global"):
+            analysis["type"] = config.GRAPH_SEARCH_MODE.upper()
 
         if analysis["type"] == "GLOBAL":
             result = self._global_search(question, generate, timings, start)

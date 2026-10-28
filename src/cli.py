@@ -165,6 +165,12 @@ def cmd_evaluate(args):
     from src.pipelines.factory import build_pipelines
 
     questions = load_questions(args.questions)
+    if getattr(args, "ids", None):
+        wanted = [i.strip() for i in args.ids.split(",") if i.strip()]
+        missing = [i for i in wanted if i not in {q["id"] for q in questions}]
+        if missing:
+            raise SystemExit(f"Không có câu hỏi id: {', '.join(missing)}")
+        questions = [q for q in questions if q["id"] in wanted]
     if args.limit:
         questions = questions[:args.limit]
     _print_table("Bộ câu hỏi", describe(questions))
@@ -274,6 +280,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--questions", help="File câu hỏi (mặc định data/eval/questions.json)")
     p.add_argument("--methods", default="all")
     p.add_argument("--limit", type=int, help="Chỉ chạy N câu đầu")
+    p.add_argument("--ids", help="Chỉ chạy các câu có id này, cách nhau bởi dấu phẩy (VD g001,g002)")
     p.add_argument("--retrieval-only", action="store_true", help="Chỉ đo truy hồi, không gọi LLM")
     p.add_argument("--ragas", action="store_true", help="Chấm thêm bằng RAGAS (tốn lượt gọi LLM)")
     p.set_defaults(func=cmd_evaluate)
