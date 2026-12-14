@@ -23,6 +23,9 @@ data/index/
 data/graph/graph.json
 data/graph/entity_vectors.npz
 data/demo/
+data/graph_rules/
+# Toàn văn tài liệu đã làm sạch (có bản quyền) — xuất ra để nhóm chọn đoạn gán nhãn, không commit
+data/eval/kg_gold/van_ban_sach/
 
 # data/graph/extractions.jsonl và data/graph/communities.json KHÔNG bị bỏ qua:
 # nên commit để chạy lại không tốn quota LLM.

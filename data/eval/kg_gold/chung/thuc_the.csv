@@ -1,0 +1,196 @@
+﻿doan_id,ten,loai
+d02,Bigram,CONCEPT
+d02,MEM,METHOD
+d02,mẫu cú pháp,CONCEPT
+d02,mẫu từ loại,CONCEPT
+d02,NB,METHOD
+d02,nhãn từ loại,CONCEPT
+d02,phân loại chủ quan,TASK
+d02,phân lớp khách quan,TASK
+d02,phân tích chủ quan,TASK
+d02,SVM,METHOD
+d02,unigram,CONCEPT
+d02,độ chính xác,METRIC
+d03,BERT,METHOD
+d03,FastAPI,TOOL
+d03,KNN,METHOD
+d03,LSTM,METHOD
+d03,phân tích thái độ người dùng,TASK
+d03,ReactJS,TOOL
+d03,Selenium,TOOL
+d04,Adam,METHOD
+d04,BiLSTM-CNN,METHOD
+d04,CNN,METHOD
+d04,Grid Search,METHOD
+d04,học sâu,CONCEPT
+d04,LSTM,METHOD
+d04,lớp tích chập,CONCEPT
+d04,máy học truyền thống,CONCEPT
+d04,Naïve Bayers,METHOD
+d04,Neural Network,METHOD
+d04,nhúng từ,CONCEPT
+d04,ReLU,METHOD
+d04,SVM,METHOD
+d04,word2vec,METHOD
+d06,BERT,METHOD
+d06,học sâu,CONCEPT
+d06,Position Embedding,CONCEPT
+d06,segment embeddings,CONCEPT
+d06,Token Embedding,CONCEPT
+d06,truy xuất,TASK
+d06,trích xuất câu trả lời,TASK
+d07,BERT,METHOD
+d07,bert-base-multilingual-cased,METHOD
+d07,cc.vi.300.bin,TOOL
+d07,Facebook,ORG
+d07,FastText,METHOD
+d07,Huggingface,TOOL
+d07,ML-Chatbot,TOOL
+d07,mô hình tiền huấn luyện,CONCEPT
+d07,n-gram,METHOD
+d07,PhoBERT,METHOD
+d08,câu hỏi trùng lặp,TASK
+d09,CRF,METHOD
+d09,Gate,TOOL
+d09,Hệ thống nhận dạng thực thể trong văn bản tiếng Việt phát triển trên mã nguồn mở Gate,PAPER
+d09,Hệ thống nhận dạng thực thể trong văn bản tiếng Việt sử dụng mô hình CRF,PAPER
+d09,Nguyễn Bá Đạt,PERSON
+d09,Nguyễn Cẩm Tú,PERSON
+d09,nhận dạng thực thể,TASK
+d09,nhận dạng thực thể định danh,TASK
+d09,nhận dạng tên riêng,TASK
+d10,D1,DATASET
+d10,D2,DATASET
+d10,thực thể định danh,CONCEPT
+d10,UTF-8,CONCEPT
+d11,Information Significant Score,METHOD
+d11,Makoto,PERSON
+d11,rút trích,TASK
+d11,TF.IDF,METHOD
+d11,độ chính xác,METRIC
+d11,độ đo cục bộ,CONCEPT
+d11,độ đo toàn cục,CONCEPT
+d12,Animal,CONCEPT
+d12,cây phân cấp ngữ nghĩa,CONCEPT
+d12,lớp khái niệm,CONCEPT
+d12,Person,CONCEPT
+d12,Vietlex,DATASET
+d12,độ tương tự ngữ nghĩa,CONCEPT
+d13,danh từ riêng,CONCEPT
+d13,Maximum Matching,METHOD
+d13,phân loại danh từ riêng,TASK
+d13,phân đoạn từ,TASK
+d13,Tên người,CONCEPT
+d13,Địa danh,CONCEPT
+d14,bề mặt quyết định,CONCEPT
+d14,mặt phẳng quyết định,CONCEPT
+d14,SVM,METHOD
+d14,SVM đa nhân,METHOD
+d14,vectơ hỗ trợ,CONCEPT
+d14,độ chính xác,METRIC
+d15,Cosine,METHOD
+d15,phân loại văn bản,TASK
+d15,tần suất chủ đề,CONCEPT
+d15,độ chính xác,METRIC
+d15,độ tương đồng,CONCEPT
+d16,BPE,METHOD
+d16,[CLS],CONCEPT
+d16,PhoBERT,METHOD
+d16,RDRSegmenter,TOOL
+d16,[SEP],CONCEPT
+d16,Softmax,METHOD
+d16,tokenizer,CONCEPT
+d16,tách từ,TASK
+d16,từ phụ,CONCEPT
+d16,VnCoreNLP,TOOL
+d17,biểu diễn ngữ nghĩa,CONCEPT
+d17,bộ mã hóa ngữ cảnh,CONCEPT
+d17,classification token,CONCEPT
+d17,fine-tuning,CONCEPT
+d17,PhoBERT,METHOD
+d17,self-attention,CONCEPT
+d17,tokenizer,CONCEPT
+d18,bigram,CONCEPT
+d18,học máy,CONCEPT
+d18,N-grams,METHOD
+d18,phân loại câu,TASK
+d18,trigram,CONCEPT
+d18,unigram,CONCEPT
+d18,vector đặc trưng,CONCEPT
+d18,xử lý ngôn ngữ tự nhiên,CONCEPT
+d18,đặc trưng ngữ nghĩa,CONCEPT
+d19,co giãn,CONCEPT
+d19,hàm hạt nhân,CONCEPT
+d19,kiểm tra chéo,CONCEPT
+d19,phân lớp,TASK
+d19,SVM,METHOD
+d19,tiền xử lí dữ liệu,CONCEPT
+d19,độ chính xác,METRIC
+d20,mạng nơ-ron hồi quy,METHOD
+d20,mạng nơ-ron thông thường,CONCEPT
+d20,xử lý ngôn ngữ tự nhiên,CONCEPT
+d21,cosine,METHOD
+d21,không gian véc-tơ,CONCEPT
+d21,độ đo sự tương đồng,CONCEPT
+d22,Baomoi,DATASET
+d22,CNN,DATASET
+d22,CNN/Daily Mail,DATASET
+d22,độ chính xác,METRIC
+d23,Alexander M. Rush,PERSON
+d23,Beam Search,METHOD
+d23,Beam Search Optimization,METHOD
+d23,bộ giải mã,CONCEPT
+d23,Sam Wiseman,PERSON
+d23,Sequence-to-Sequence,METHOD
+d23,xác suất có điều kiện,CONCEPT
+d24,CT-BD-DN,METHOD
+d24,cấu trúc ngữ đoạn,CONCEPT
+d24,heuristic,CONCEPT
+d24,từ loại,CONCEPT
+d24,yếu tố tiền ngữ,CONCEPT
+d24,đại từ hồi chỉ,CONCEPT
+d25,LexRank,METHOD
+d25,phương pháp đồ thị,CONCEPT
+d25,S03,DATASET
+d25,S30,DATASET
+d25,số câu trích đúng,METRIC
+d25,TextRank,METHOD
+d25,tóm tắt văn bản,TASK
+d25,độ tương đồng,CONCEPT
+d26,khoa học máy tính,CONCEPT
+d26,lý thuyết thông tin,CONCEPT
+d26,ngôn ngữ học,CONCEPT
+d26,nhận dạng mẫu,CONCEPT
+d26,nhận dạng tiếng nói,TASK
+d26,nhận dạng tiếng nói liên tục,TASK
+d26,nhận dạng từ liên tục,TASK
+d26,nhận dạng từ rời rạc,TASK
+d26,xử lý tín hiệu số,CONCEPT
+d26,âm học,CONCEPT
+d27,Charniak,METHOD
+d27,Collins,PERSON
+d27,luật cú pháp,CONCEPT
+d27,PCFG,METHOD
+d27,thành phần trung tâm,CONCEPT
+d28,cụm động từ,CONCEPT
+d28,khung cú pháp,CONCEPT
+d28,mạng động từ,CONCEPT
+d28,phân cụm,TASK
+d28,phân tích ngữ nghĩa,TASK
+d28,vai nghĩa,CONCEPT
+d28,VCL,DATASET
+d28,VerbNet,DATASET
+d28,viVerb-Net,DATASET
+d28,vị từ ngữ nghĩa,CONCEPT
+d29,học sâu,CONCEPT
+d29,Mạng nơ-ron tích chập,METHOD
+d29,phân loại câu,TASK
+d29,phân loại hình ảnh,TASK
+d29,thị giác máy tính,CONCEPT
+d29,xử lý ngôn ngữ tự nhiên,CONCEPT
+d30,Hoàng tử bé,DATASET
+d30,phân tích cú pháp phụ thuộc,TASK
+d30,UD,DATASET
+d30,VietTreebank,DATASET
+d30,Xử lí ngôn ngữ tự nhiên và tiếng nói tiếng Việt,ORG
+d30,độ đồng thuận,METRIC

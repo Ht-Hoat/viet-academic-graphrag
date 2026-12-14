@@ -6,8 +6,8 @@ import pytest
 from src import config
 from src.evaluation.metrics import evidence_hit, source_hit, summarize, to_markdown
 from src.evaluation.questions import QuestionFileError, describe, load_questions, parse_source
-from src.evaluation.runner import (export_manual_grading, load_grades, load_rows, run_questions, save_rows,
-                                   write_summary)
+from src.evaluation.grading import export_manual_grading, load_grades
+from src.evaluation.runner import load_rows, run_questions, save_rows, write_summary
 from src.pipelines.factory import build_pipelines, parse_methods
 
 

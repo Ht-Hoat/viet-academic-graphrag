@@ -1,0 +1,678 @@
+{
+  "gold": "chung",
+  "passages": 29,
+  "gold_entities": 195,
+  "gold_relations": 115,
+  "issues": [],
+  "systems": {
+    "LLM (gpt-4o-mini)": {
+      "entity_strict": {
+        "precision": 0.343,
+        "recall": 0.579,
+        "f1": 0.431,
+        "tp": 113,
+        "pred": 329,
+        "gold": 195
+      },
+      "entity_name": {
+        "precision": 0.392,
+        "recall": 0.662,
+        "f1": 0.492,
+        "tp": 129,
+        "pred": 329,
+        "gold": 195
+      },
+      "relation_strict": {
+        "precision": 0.109,
+        "recall": 0.191,
+        "f1": 0.139,
+        "tp": 22,
+        "pred": 202,
+        "gold": 115
+      },
+      "relation_explicit": {
+        "precision": 0.099,
+        "recall": 0.154,
+        "f1": 0.121,
+        "tp": 16,
+        "pred": 161,
+        "gold": 104
+      },
+      "relation_pair": {
+        "precision": 0.18,
+        "recall": 0.307,
+        "f1": 0.227,
+        "tp": 35,
+        "pred": 194,
+        "gold": 114
+      },
+      "by_entity_type": {
+        "CONCEPT": {
+          "precision": 0.227,
+          "recall": 0.457,
+          "f1": 0.303,
+          "tp": 37,
+          "pred": 163,
+          "gold": 81
+        },
+        "DATASET": {
+          "precision": 0.25,
+          "recall": 0.571,
+          "f1": 0.348,
+          "tp": 8,
+          "pred": 32,
+          "gold": 14
+        },
+        "METHOD": {
+          "precision": 0.712,
+          "recall": 0.804,
+          "f1": 0.755,
+          "tp": 37,
+          "pred": 52,
+          "gold": 46
+        },
+        "METRIC": {
+          "precision": 0.222,
+          "recall": 0.5,
+          "f1": 0.308,
+          "tp": 4,
+          "pred": 18,
+          "gold": 8
+        },
+        "ORG": {
+          "precision": 0.091,
+          "recall": 0.5,
+          "f1": 0.154,
+          "tp": 1,
+          "pred": 11,
+          "gold": 2
+        },
+        "PAPER": {
+          "precision": 0.286,
+          "recall": 1.0,
+          "f1": 0.444,
+          "tp": 2,
+          "pred": 7,
+          "gold": 2
+        },
+        "PERSON": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "tp": 6,
+          "pred": 12,
+          "gold": 6
+        },
+        "TASK": {
+          "precision": 0.5,
+          "recall": 0.444,
+          "f1": 0.471,
+          "tp": 12,
+          "pred": 24,
+          "gold": 27
+        },
+        "TOOL": {
+          "precision": 0.6,
+          "recall": 0.667,
+          "f1": 0.632,
+          "tp": 6,
+          "pred": 10,
+          "gold": 9
+        }
+      },
+      "by_relation": {
+        "cải_tiến": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 18,
+          "gold": 3
+        },
+        "giải_quyết": {
+          "precision": 0.364,
+          "recall": 0.235,
+          "f1": 0.286,
+          "tp": 4,
+          "pred": 11,
+          "gold": 17
+        },
+        "huấn_luyện_trên": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 5,
+          "gold": 0
+        },
+        "liên_quan_đến": {
+          "precision": 0.146,
+          "recall": 0.545,
+          "f1": 0.231,
+          "tp": 6,
+          "pred": 41,
+          "gold": 11
+        },
+        "là_một": {
+          "precision": 0.286,
+          "recall": 0.087,
+          "f1": 0.133,
+          "tp": 2,
+          "pred": 7,
+          "gold": 23
+        },
+        "so_sánh_với": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 2,
+          "gold": 8
+        },
+        "sử_dụng": {
+          "precision": 0.122,
+          "recall": 0.25,
+          "f1": 0.164,
+          "tp": 5,
+          "pred": 41,
+          "gold": 20
+        },
+        "thuộc_về": {
+          "precision": 0.029,
+          "recall": 0.5,
+          "f1": 0.056,
+          "tp": 1,
+          "pred": 34,
+          "gold": 2
+        },
+        "thành_phần_của": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 14,
+          "gold": 19
+        },
+        "tác_giả_của": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4,
+          "tp": 2,
+          "pred": 8,
+          "gold": 2
+        },
+        "đánh_giá_trên": {
+          "precision": 0.077,
+          "recall": 0.143,
+          "f1": 0.1,
+          "tp": 1,
+          "pred": 13,
+          "gold": 7
+        },
+        "đề_xuất": {
+          "precision": 0.125,
+          "recall": 0.333,
+          "f1": 0.182,
+          "tp": 1,
+          "pred": 8,
+          "gold": 3
+        }
+      }
+    },
+    "Luật (không LLM)": {
+      "entity_strict": {
+        "precision": 0.523,
+        "recall": 0.287,
+        "f1": 0.371,
+        "tp": 56,
+        "pred": 107,
+        "gold": 195
+      },
+      "entity_name": {
+        "precision": 0.645,
+        "recall": 0.354,
+        "f1": 0.457,
+        "tp": 69,
+        "pred": 107,
+        "gold": 195
+      },
+      "relation_strict": {
+        "precision": 0.042,
+        "recall": 0.017,
+        "f1": 0.025,
+        "tp": 2,
+        "pred": 48,
+        "gold": 115
+      },
+      "relation_explicit": {
+        "precision": 0.25,
+        "recall": 0.019,
+        "f1": 0.036,
+        "tp": 2,
+        "pred": 8,
+        "gold": 104
+      },
+      "relation_pair": {
+        "precision": 0.182,
+        "recall": 0.07,
+        "f1": 0.101,
+        "tp": 8,
+        "pred": 44,
+        "gold": 114
+      },
+      "by_entity_type": {
+        "CONCEPT": {
+          "precision": 0.4,
+          "recall": 0.123,
+          "f1": 0.189,
+          "tp": 10,
+          "pred": 25,
+          "gold": 81
+        },
+        "DATASET": {
+          "precision": 0.5,
+          "recall": 0.071,
+          "f1": 0.125,
+          "tp": 1,
+          "pred": 2,
+          "gold": 14
+        },
+        "METHOD": {
+          "precision": 0.635,
+          "recall": 0.717,
+          "f1": 0.673,
+          "tp": 33,
+          "pred": 52,
+          "gold": 46
+        },
+        "METRIC": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 2,
+          "gold": 8
+        },
+        "ORG": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "tp": 1,
+          "pred": 2,
+          "gold": 2
+        },
+        "PAPER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 2
+        },
+        "PERSON": {
+          "precision": 0.4,
+          "recall": 0.333,
+          "f1": 0.364,
+          "tp": 2,
+          "pred": 5,
+          "gold": 6
+        },
+        "TASK": {
+          "precision": 0.357,
+          "recall": 0.185,
+          "f1": 0.244,
+          "tp": 5,
+          "pred": 14,
+          "gold": 27
+        },
+        "TOOL": {
+          "precision": 0.8,
+          "recall": 0.444,
+          "f1": 0.571,
+          "tp": 4,
+          "pred": 5,
+          "gold": 9
+        }
+      },
+      "by_relation": {
+        "cải_tiến": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 3
+        },
+        "giải_quyết": {
+          "precision": 0.333,
+          "recall": 0.059,
+          "f1": 0.1,
+          "tp": 1,
+          "pred": 3,
+          "gold": 17
+        },
+        "liên_quan_đến": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 40,
+          "gold": 11
+        },
+        "là_một": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 23
+        },
+        "so_sánh_với": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 1,
+          "gold": 8
+        },
+        "sử_dụng": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 3,
+          "gold": 20
+        },
+        "thuộc_về": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 2
+        },
+        "thành_phần_của": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 19
+        },
+        "tác_giả_của": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 2
+        },
+        "đánh_giá_trên": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 7
+        },
+        "đề_xuất": {
+          "precision": 1.0,
+          "recall": 0.333,
+          "f1": 0.5,
+          "tp": 1,
+          "pred": 1,
+          "gold": 3
+        }
+      }
+    }
+  },
+  "structure": {
+    "LLM (gpt-4o-mini)": {
+      "entities": 6686,
+      "relations": 8492,
+      "avg_degree": 2.4,
+      "share_degree_le_1": 0.644,
+      "share_generic_relations": 0.237,
+      "components": 1223,
+      "largest_component_share": 0.691,
+      "communities": 225,
+      "entity_types": {
+        "CONCEPT": 0.44,
+        "PERSON": 0.16,
+        "METHOD": 0.1,
+        "PAPER": 0.077,
+        "DATASET": 0.066,
+        "TASK": 0.061,
+        "ORG": 0.057,
+        "TOOL": 0.023,
+        "METRIC": 0.016
+      }
+    },
+    "Luật (không LLM)": {
+      "entities": 2365,
+      "relations": 1898,
+      "avg_degree": 1.41,
+      "share_degree_le_1": 0.754,
+      "share_generic_relations": 0.905,
+      "components": 1174,
+      "largest_component_share": 0.308,
+      "communities": 111,
+      "entity_types": {
+        "METHOD": 0.753,
+        "PERSON": 0.097,
+        "ORG": 0.067,
+        "DATASET": 0.027,
+        "TASK": 0.018,
+        "TOOL": 0.015,
+        "CONCEPT": 0.014,
+        "METRIC": 0.008
+      }
+    }
+  },
+  "agreement": {
+    "entity_strict": {
+      "precision": 0.925,
+      "recall": 0.907,
+      "f1": 0.916,
+      "tp": 185,
+      "pred": 200,
+      "gold": 204
+    },
+    "entity_name": {
+      "precision": 0.935,
+      "recall": 0.917,
+      "f1": 0.926,
+      "tp": 187,
+      "pred": 200,
+      "gold": 204
+    },
+    "relation_strict": {
+      "precision": 0.833,
+      "recall": 0.732,
+      "f1": 0.779,
+      "tp": 90,
+      "pred": 108,
+      "gold": 123
+    },
+    "relation_explicit": {
+      "precision": 0.845,
+      "recall": 0.745,
+      "f1": 0.792,
+      "tp": 82,
+      "pred": 97,
+      "gold": 110
+    },
+    "relation_pair": {
+      "precision": 0.85,
+      "recall": 0.746,
+      "f1": 0.795,
+      "tp": 91,
+      "pred": 107,
+      "gold": 122
+    },
+    "by_entity_type": {
+      "CONCEPT": {
+        "precision": 0.923,
+        "recall": 0.837,
+        "f1": 0.878,
+        "tp": 72,
+        "pred": 78,
+        "gold": 86
+      },
+      "DATASET": {
+        "precision": 0.929,
+        "recall": 0.929,
+        "f1": 0.929,
+        "tp": 13,
+        "pred": 14,
+        "gold": 14
+      },
+      "METHOD": {
+        "precision": 1.0,
+        "recall": 0.979,
+        "f1": 0.989,
+        "tp": 46,
+        "pred": 46,
+        "gold": 47
+      },
+      "METRIC": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.933,
+        "tp": 7,
+        "pred": 7,
+        "gold": 8
+      },
+      "ORG": {
+        "precision": 0.889,
+        "recall": 1.0,
+        "f1": 0.941,
+        "tp": 8,
+        "pred": 9,
+        "gold": 8
+      },
+      "PAPER": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "pred": 2,
+        "gold": 2
+      },
+      "PERSON": {
+        "precision": 0.556,
+        "recall": 1.0,
+        "f1": 0.714,
+        "tp": 5,
+        "pred": 9,
+        "gold": 5
+      },
+      "TASK": {
+        "precision": 0.885,
+        "recall": 0.958,
+        "f1": 0.92,
+        "tp": 23,
+        "pred": 26,
+        "gold": 24
+      },
+      "TOOL": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.947,
+        "tp": 9,
+        "pred": 9,
+        "gold": 10
+      }
+    },
+    "by_relation": {
+      "cải_tiến": {
+        "precision": 0.5,
+        "recall": 0.667,
+        "f1": 0.571,
+        "tp": 2,
+        "pred": 4,
+        "gold": 3
+      },
+      "giải_quyết": {
+        "precision": 1.0,
+        "recall": 0.889,
+        "f1": 0.941,
+        "tp": 16,
+        "pred": 16,
+        "gold": 18
+      },
+      "liên_quan_đến": {
+        "precision": 0.727,
+        "recall": 0.615,
+        "f1": 0.667,
+        "tp": 8,
+        "pred": 11,
+        "gold": 13
+      },
+      "là_một": {
+        "precision": 0.792,
+        "recall": 0.655,
+        "f1": 0.717,
+        "tp": 19,
+        "pred": 24,
+        "gold": 29
+      },
+      "so_sánh_với": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "tp": 6,
+        "pred": 8,
+        "gold": 8
+      },
+      "sử_dụng": {
+        "precision": 0.842,
+        "recall": 0.8,
+        "f1": 0.821,
+        "tp": 16,
+        "pred": 19,
+        "gold": 20
+      },
+      "thuộc_về": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "pred": 2,
+        "gold": 2
+      },
+      "thành_phần_của": {
+        "precision": 0.786,
+        "recall": 0.647,
+        "f1": 0.71,
+        "tp": 11,
+        "pred": 14,
+        "gold": 17
+      },
+      "tác_giả_của": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "pred": 2,
+        "gold": 2
+      },
+      "đánh_giá_trên": {
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1": 0.769,
+        "tp": 5,
+        "pred": 5,
+        "gold": 8
+      },
+      "đề_xuất": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 3,
+        "pred": 3,
+        "gold": 3
+      }
+    }
+  }
+}

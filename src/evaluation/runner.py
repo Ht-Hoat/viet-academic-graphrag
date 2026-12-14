@@ -3,17 +3,14 @@
 Thư mục kết quả (mặc định results/):
     answers.jsonl        — mỗi dòng: 1 câu hỏi × 1 phương pháp (câu trả lời, ngữ cảnh, nguồn, thời gian, điểm)
     summary.json / .md   — bảng tổng hợp theo phương pháp × loại câu hỏi (dán .md vào báo cáo)
-    manual_grading.csv   — file để nhóm chấm tay: điền cột "grade" (đúng / một phần / sai) rồi chạy lại summarize
+    manual_grading.csv   — file chấm tay (đúng / một phần / sai) — xem src/evaluation/grading.py
 """
-import csv
 import json
 from pathlib import Path
 
 from src import config
 from src.evaluation.metrics import evidence_hit, source_hit, summarize, to_markdown
 
-GRADE_VALUES = {"đúng": 1.0, "dung": 1.0, "1": 1.0, "1.0": 1.0, "một phần": 0.5, "mot phan": 0.5, "0.5": 0.5,
-                "sai": 0.0, "0": 0.0, "0.0": 0.0}
 KEEP_FIELDS = ("answer", "contexts", "sources", "chunks", "latency", "timings", "search_type", "seed_entities",
                "graph_paths", "communities", "initial_ranks", "map_filtered")
 
@@ -55,32 +52,6 @@ def load_rows(directory=None) -> list[dict]:
     if not path.exists():
         raise FileNotFoundError(f"Chưa có {path} — chạy `python -m src.cli evaluate` trước")
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-
-
-def export_manual_grading(rows: list[dict], directory=None) -> Path:
-    """CSV để chấm tay. Mở bằng Excel (đã có BOM nên không lỗi dấu), điền cột grade: đúng / một phần / sai."""
-    path = Path(directory or config.RESULTS_DIR) / "manual_grading.csv"
-    previous = load_grades(path) if path.exists() else {}
-    with path.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(["question_id", "type", "method", "question", "ground_truth", "answer", "grade", "note"])
-        for row in rows:
-            old = previous.get((row["question_id"], row["method"]))
-            writer.writerow([row["question_id"], row.get("type"), row["method"], row["question"],
-                             row.get("ground_truth"), row.get("answer") or row.get("error") or "",
-                             "" if old is None else old, ""])
-    return path
-
-
-def load_grades(path) -> dict:
-    """(question_id, method) → điểm 1 / 0.5 / 0. Ô trống hoặc giá trị lạ bị bỏ qua."""
-    grades = {}
-    with Path(path).open(encoding="utf-8-sig", newline="") as f:
-        for record in csv.DictReader(f):
-            value = GRADE_VALUES.get(str(record.get("grade") or "").strip().lower())
-            if value is not None:
-                grades[(record["question_id"], record["method"])] = value
-    return grades
 
 
 def write_summary(rows: list[dict], directory=None, grades: dict | None = None) -> list[dict]:

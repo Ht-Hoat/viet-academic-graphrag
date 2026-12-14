@@ -6,9 +6,16 @@
     python -m src.cli build-graph --dry-run   # 3a. ước tính số lượt gọi LLM / token trước khi dựng đồ thị
     python -m src.cli build-graph --limit 20  # 3b. dựng thử 20 đơn vị, kiểm tra chất lượng rồi chạy toàn bộ
     python -m src.cli communities             # 4. chia cụm Leiden + tóm tắt cụm
+    python -m src.cli build-graph --extractor rules   # đồ thị đối chứng dựng bằng luật, không gọi LLM
+    python -m src.cli kg-export               # văn bản sạch từng tài liệu + khung để nhóm tự chọn đoạn gán nhãn
+    python -m src.cli kg-sample               # (cách khác) máy chọn ngẫu nhiên đoạn văn để gán nhãn
+    python -m src.cli kg-eval                 # chấm hai đồ thị bằng nhãn người gán (không dùng LLM)
     python -m src.cli ask "câu hỏi" --method all
     python -m src.cli evaluate --ragas        # 5. chạy bộ câu hỏi, chấm điểm, xuất bảng
-    python -m src.cli summarize               # 6. tổng hợp lại sau khi chấm tay results/manual_grading.csv
+    python -m src.cli grade-blind             # 6a. file chấm tay, tên phương pháp đổi thành A/B/C
+    python -m src.cli grade-blind --grader lan --sample 30   # file trống cho người chấm thứ hai
+    python -m src.cli grade-merge             # 6b. ghép điểm A/B/C về results/manual_grading.csv
+    python -m src.cli summarize               # 6c. tổng hợp lại sau khi chấm tay
     python -m src.cli stats
 
 Tuỳ chọn chung (đặt TRƯỚC tên lệnh): --data-dir, --results-dir, --embedding hash, --reranker lexical.
@@ -72,12 +79,29 @@ def cmd_index(args):
                                   "backend": store.backend, "thư mục": path})
 
 
+def _build_rule_graph(chunks):
+    """Đồ thị đối chứng không dùng LLM: trích xuất bằng luật + chia cụm Leiden với tóm tắt dự phòng."""
+    from src.graph.communities import build_communities
+    from src.graph.memory_store import InMemoryGraphStore
+    from src.graph.rule_extract import build_rule_graph
+
+    store = InMemoryGraphStore(config.RULES_GRAPH_FILE, autoload=False)
+    stats = build_rule_graph(chunks, store)
+    communities = build_communities(store, llm=None, path=config.RULES_COMMUNITIES_FILE)
+    _print_table("Kết quả trích xuất bằng luật", stats)
+    _print_table("Đồ thị luật", dict(store.stats(), communities=len(communities)))
+    print(f"\nĐã ghi {config.RULES_GRAPH_FILE} và {config.RULES_COMMUNITIES_FILE}")
+
+
 def cmd_build_graph(args):
     from src.data.chunker import load_chunks
     from src.graph.extract import aggregate, build_knowledge_graph, estimate_extraction, write_graph
     from src.graph.store import get_store
 
     chunks = load_chunks()
+    if getattr(args, "extractor", "llm") == "rules":
+        _build_rule_graph(chunks)
+        return
     if args.dry_run:
         _print_table("Ước tính trích xuất (chưa gọi LLM)", estimate_extraction(chunks))
         print("\nSo với giới hạn request/ngày và token/ngày của gói API bạn dùng để biết cần chạy mấy ngày.")
@@ -160,7 +184,8 @@ def _run_ragas(rows: list[dict]):
 
 def cmd_evaluate(args):
     from src.evaluation.questions import describe, load_questions
-    from src.evaluation.runner import export_manual_grading, run_questions, save_rows, write_summary
+    from src.evaluation.grading import backup, export_manual_grading
+    from src.evaluation.runner import load_rows, run_questions, save_rows, write_summary
     from src.evaluation.metrics import to_markdown
     from src.pipelines.factory import build_pipelines
 
@@ -181,29 +206,163 @@ def cmd_evaluate(args):
     rows = run_questions(pipelines, questions, generate=generate)
     if args.ragas and generate:
         _run_ragas(rows)
+    answers_path = config.RESULTS_DIR / "answers.jsonl"
+    if answers_path.exists():
+        new = {(r["question_id"], r["method"]): r.get("answer") for r in rows}
+        lost = sum(1 for r in load_rows() if r.get("answer") and new.get((r["question_id"], r["method"])) != r["answer"])
+        if lost:
+            print(f"Lưu ý: lần chạy này ghi đè {lost} câu trả lời cũ trong {answers_path.name} — "
+                  f"bản cũ đã sao lưu: {backup(answers_path)}")
     save_rows(rows)
     summary = write_summary(rows)
     if generate:
-        export_manual_grading(rows)
+        report = {}
+        export_manual_grading(rows, report=report)
+        if report["backup"]:
+            print(f"Lưu ý: bỏ {report['changed']} điểm chấm tay vì câu trả lời đã đổi và {report['removed']} điểm của "
+                  f"lượt không có trong lần chạy này — bản cũ đã sao lưu: {report['backup']}")
     errors = [r for r in rows if r.get("error")]
     print("\n" + to_markdown(summary))
     print(f"\nĐã ghi kết quả vào {config.RESULTS_DIR}" + (f" — {len(errors)} lượt lỗi, xem trường 'error' "
                                                          "trong answers.jsonl" if errors else ""))
 
 
+def _print_bad_cells(bad: list):
+    if bad:
+        shown = ", ".join(f"{name + ' ' if name else ''}dòng {line}: '{value}'" for name, line, value in bad[:10])
+        print(f"\nCẢNH BÁO: {len(bad)} ô grade không đọc được nên bị bỏ qua ({shown}{' …' if len(bad) > 10 else ''})."
+              " Chỉ ghi: đúng / một phần / sai.")
+
+
 def cmd_summarize(args):
+    from src.evaluation.grading import read_marks
     from src.evaluation.metrics import to_markdown
-    from src.evaluation.runner import load_grades, load_rows, save_rows, write_summary
+    from src.evaluation.runner import load_rows, save_rows, write_summary
 
     rows = load_rows()
     if args.ragas:
         _run_ragas(rows)
         save_rows(rows)
     grades_path = Path(args.grades) if args.grades else config.RESULTS_DIR / "manual_grading.csv"
-    grades = load_grades(grades_path) if grades_path.exists() else {}
+    marks, bad = read_marks(grades_path) if grades_path.exists() else ({}, [])
+    grades = {key: m["grade"] for key, m in marks.items() if m["grade"] is not None}
     summary = write_summary(rows, grades=grades)
     print(to_markdown(summary))
     print(f"\nĐã cập nhật {config.RESULTS_DIR / 'summary.md'} ({len(grades)} lượt đã chấm tay)")
+    _print_bad_cells([("", line, value) for line, value in bad])
+
+
+def cmd_grade_blind(args):
+    from src.evaluation.grading import export_blind, export_blind_copy
+    from src.evaluation.runner import load_rows
+
+    if args.grader:
+        try:
+            path, qids = export_blind_copy(load_rows(), args.grader, sample=args.sample, seed=args.seed,
+                                           force=args.force)
+        except (FileExistsError, FileNotFoundError, ValueError) as exc:
+            raise SystemExit(str(exc))
+        print(f"Đã tạo {path}\n  — {len(qids)} câu × 3 câu trả lời, cột grade để trống, cùng khoá A/B/C với file chính.")
+        print("Người chấm chỉ mở file này: không mở cham_ABC.csv của người khác, không mở khoa_ABC.csv.\n"
+              "Chấm xong: python -m src.cli grade-merge (in độ đồng thuận, ghi thêm vào dong_thuan.csv)")
+        return
+    if args.sample:
+        raise SystemExit("--sample chỉ dùng cùng --grader")
+    try:
+        blind, key = export_blind(load_rows(), seed=args.seed, force=args.force)
+    except FileExistsError as exc:
+        raise SystemExit(str(exc))
+    print(f"Đã tạo {blind}\n  — file để chấm: mỗi câu hỏi 3 dòng A/B/C, thứ tự xáo riêng từng câu.")
+    print(f"Đã tạo {key}\n  — khoá A/B/C → phương pháp. Đừng mở khi đang chấm.")
+    print("Chia việc: mỗi người chép file chấm (lúc còn trống) thành cham_ABC_<tên>.csv rồi chấm bản của mình.\n"
+          "Chấm xong: python -m src.cli grade-merge")
+
+
+def cmd_grade_merge(args):
+    from src.evaluation.grading import merge_blind
+    from src.evaluation.runner import load_rows
+
+    try:
+        report = merge_blind(load_rows())
+    except FileNotFoundError as exc:
+        raise SystemExit(str(exc))
+    print("Đã đọc: " + ", ".join(f"{name} ({n} ô có điểm)" for name, n in report["files"].items()))
+    print(f"Đã ghép {report['graded']}/{report['total']} lượt vào {config.RESULTS_DIR / 'manual_grading.csv'}: "
+          + (", ".join(f"{m} {n}" for m, n in sorted(report["by_method"].items())) or "chưa có lượt nào"))
+    for item in report["agreement"]:
+        kappa = "không tính được" if item["kappa"] is None else item["kappa"]
+        print(f"Đồng thuận {item['files'][0]} ↔ {item['files'][1]}: {item['n']} lượt chấm chung, "
+              f"giống nhau {item['agree']:.0%}, Cohen's kappa {kappa}")
+    if report["disagreements"]:
+        print(f"{report['disagreements']} lượt chấm lệch nhau → chưa tính điểm, xem {report['disagree_file']}. "
+              "Thống nhất xong thì sửa các file cho khớp rồi chạy lại grade-merge.")
+    if report["incomplete"]:
+        ids = ", ".join(report["incomplete"][:10]) + (" …" if len(report["incomplete"]) > 10 else "")
+        print(f"Lưu ý: {len(report['incomplete'])} câu mới chấm chưa đủ A/B/C ({ids}) — so sánh sẽ lệch nếu để vậy.")
+    if report["unknown"]:
+        print(f"Bỏ qua {len(report['unknown'])} dòng có question_id/label không có trong khoá.")
+    if report["stale"]:
+        print(f"Bỏ qua {len(report['stale'])} điểm vì câu trả lời trong file chấm khác câu trả lời hiện tại "
+              "(đã chạy lại pipeline?) — cần chấm lại các dòng đó.")
+    if report["replaced"]:
+        print(f"Đã thay {report['replaced']} điểm cũ trong manual_grading.csv bằng điểm từ file A/B/C.")
+    _print_bad_cells(report["bad"])
+    print("\nTiếp theo: python -m src.cli summarize")
+
+
+def cmd_kg_sample(args):
+    from src.data.chunker import load_chunks
+    from src.evaluation.kg_eval import sample_passages, write_annotation_files
+
+    passages = sample_passages(load_chunks(), n=args.n, seed=args.seed)
+    try:
+        gold_dir = write_annotation_files(passages, force=args.force)
+    except FileExistsError as exc:
+        sys.exit(str(exc))
+    sources = len({p["nguon"] for p in passages})
+    print(f"Đã chọn {len(passages)} đoạn từ {sources} tài liệu → {gold_dir}")
+    print("Đọc docs/HUONG_DAN_GAN_NHAN.md rồi gán nhãn vào nguoi_1/ và nguoi_2/ (độc lập), sau đó thống nhất vào chung/.")
+
+
+def cmd_kg_export(args):
+    from src.evaluation.kg_eval import MANUAL_PASSAGES_FILE, TEXTS_DIR, export_clean_texts
+
+    if not config.PAGES_FILE.exists():
+        sys.exit(f"Chưa có {config.PAGES_FILE} — chạy `python -m src.cli prepare` trước.")
+    pages = [json.loads(line) for line in config.PAGES_FILE.read_text(encoding="utf-8").splitlines() if line.strip()]
+    try:
+        index = export_clean_texts(pages, force=args.force)
+    except FileExistsError as exc:
+        sys.exit(str(exc))
+    print(f"Đã xuất văn bản sạch của {len(index)} tài liệu → {config.KG_GOLD_DIR / TEXTS_DIR}")
+    print(f"Khung dán đoạn đã chọn: {config.KG_GOLD_DIR / MANUAL_PASSAGES_FILE}")
+
+
+def cmd_kg_check(args):
+    from src.evaluation.kg_eval import MANUAL_PASSAGES_FILE, check_manual_passages, parse_manual_passages
+
+    template = config.KG_GOLD_DIR / MANUAL_PASSAGES_FILE
+    if not template.exists():
+        sys.exit(f"Chưa có {template} — chạy `python -m src.cli kg-export` trước.")
+    passages = parse_manual_passages(template)
+    pages = [json.loads(line) for line in config.PAGES_FILE.read_text(encoding="utf-8").splitlines() if line.strip()]
+    problems = check_manual_passages(passages, pages)
+    lengths = [len(p["van_ban"]) for p in passages]
+    print(f"{len(passages)} đoạn đã dán" + (f", dài {min(lengths)}–{max(lengths)} ký tự, tổng {sum(lengths)}" if lengths else ""))
+    print("\n".join(f"  - {p}" for p in problems) if problems else "Không có lỗi: mọi đoạn đều nằm nguyên văn trong văn bản sạch.")
+    if problems:
+        sys.exit(1)
+
+
+def cmd_kg_eval(args):
+    from src.evaluation.kg_eval import evaluate_graphs, save_report, to_markdown
+
+    systems = {"LLM (gpt-4o-mini)": (config.GRAPH_FILE, config.COMMUNITIES_FILE),
+               "Luật (không LLM)": (config.RULES_GRAPH_FILE, config.RULES_COMMUNITIES_FILE)}
+    report = evaluate_graphs(systems, args.gold_dir)
+    out_dir = save_report(report, args.out or config.RESULTS_DIR / "kg_eval")
+    print(to_markdown(report))
+    print(f"Đã ghi {out_dir} (bao_cao.md, ket_qua.json, loi_tung_doan.csv)")
 
 
 def cmd_stats(args):
@@ -263,7 +422,27 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--limit", type=int, help="Chỉ xử lý N đơn vị trích xuất đầu (chạy thử)")
     p.add_argument("--no-reset", action="store_true", help="Không xoá đồ thị cũ trước khi ghi")
     p.add_argument("--sample", action="store_true", help="Dùng kết quả trích xuất dựng sẵn cho kho mẫu")
+    p.add_argument("--extractor", choices=["llm", "rules"], default="llm",
+                   help="rules: dựng đồ thị đối chứng bằng luật, không gọi LLM (ghi vào data/graph_rules)")
     p.set_defaults(func=cmd_build_graph)
+
+    p = sub.add_parser("kg-sample", help="Chọn đoạn văn và tạo file để người gán nhãn thực thể–quan hệ")
+    p.add_argument("--n", type=int, default=30, help="Số đoạn (mặc định 30)")
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--force", action="store_true", help="Chọn lại đoạn kể cả khi đã có nhãn (xoá nhãn cũ)")
+    p.set_defaults(func=cmd_kg_sample)
+
+    p = sub.add_parser("kg-export", help="Xuất văn bản đã làm sạch từng tài liệu + khung để nhóm tự chọn đoạn gán nhãn")
+    p.add_argument("--force", action="store_true", help="Tạo lại khung doan_van_tu_chon.md kể cả khi đã dán đoạn")
+    p.set_defaults(func=cmd_kg_export)
+
+    sub.add_parser("kg-check", help="Kiểm tra các đoạn đã dán: nguyên văn, đúng trang, đủ độ dài").set_defaults(
+        func=cmd_kg_check)
+
+    p = sub.add_parser("kg-eval", help="Chấm đồ thị LLM và đồ thị luật bằng nhãn người gán (không dùng LLM)")
+    p.add_argument("--gold-dir", help="Thư mục nhãn (mặc định data/eval/kg_gold)")
+    p.add_argument("--out", help="Thư mục kết quả (mặc định results/kg_eval)")
+    p.set_defaults(func=cmd_kg_eval)
 
     p = sub.add_parser("communities", help="Chia cụm Leiden + tóm tắt cụm")
     p.add_argument("--no-llm", action="store_true", help="Tóm tắt dự phòng, không gọi LLM")
@@ -284,6 +463,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--retrieval-only", action="store_true", help="Chỉ đo truy hồi, không gọi LLM")
     p.add_argument("--ragas", action="store_true", help="Chấm thêm bằng RAGAS (tốn lượt gọi LLM)")
     p.set_defaults(func=cmd_evaluate)
+
+    p = sub.add_parser("grade-blind", help="Tạo file chấm tay đổi tên phương pháp thành A/B/C")
+    p.add_argument("--seed", type=int, default=0, help="Hạt xáo thứ tự A/B/C và chọn mẫu (mặc định 0)")
+    p.add_argument("--force", action="store_true", help="Tạo lại dù file chấm đã có (mất điểm chưa ghép)")
+    p.add_argument("--grader", help="Tạo file chấm trống cham_ABC_<tên>.csv cho một người chấm nữa (giữ khoá cũ)")
+    p.add_argument("--sample", type=int, help="Cùng --grader: chỉ N câu, chia theo tỉ lệ loại câu")
+    p.set_defaults(func=cmd_grade_blind)
+
+    sub.add_parser("grade-merge", help="Ghép điểm từ các file cham_*.csv về results/manual_grading.csv"
+                   ).set_defaults(func=cmd_grade_merge)
 
     p = sub.add_parser("summarize", help="Tổng hợp lại kết quả (sau khi chấm tay / chấm RAGAS)")
     p.add_argument("--grades", help="File chấm tay (mặc định results/manual_grading.csv)")

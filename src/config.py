@@ -43,7 +43,8 @@ def set_data_root(data_dir, results_dir=None):
     """Đặt lại thư mục dữ liệu và mọi đường dẫn suy ra từ nó (dùng cho test và tham số --data-dir)."""
     global DATA_DIR, PDF_DIR, PROCESSED_DIR, PAGES_FILE, CHUNKS_FILE, CORPUS_REPORT, INDEX_DIR
     global GRAPH_DIR, EXTRACTION_CACHE, GRAPH_FILE, COMMUNITIES_FILE, ENTITY_VECTORS_FILE
-    global EVAL_DIR, EVAL_QUESTIONS, RESULTS_DIR
+    global RULES_GRAPH_DIR, RULES_GRAPH_FILE, RULES_COMMUNITIES_FILE
+    global EVAL_DIR, EVAL_QUESTIONS, KG_GOLD_DIR, RESULTS_DIR
     DATA_DIR = Path(data_dir)
     PDF_DIR = DATA_DIR / "pdfs"
     PROCESSED_DIR = DATA_DIR / "processed"
@@ -56,8 +57,12 @@ def set_data_root(data_dir, results_dir=None):
     GRAPH_FILE = GRAPH_DIR / "graph.json"                 # đồ thị của backend "memory"
     COMMUNITIES_FILE = GRAPH_DIR / "communities.json"
     ENTITY_VECTORS_FILE = GRAPH_DIR / "entity_vectors.npz"
+    RULES_GRAPH_DIR = DATA_DIR / "graph_rules"            # đồ thị đối chứng dựng bằng luật, không dùng LLM
+    RULES_GRAPH_FILE = RULES_GRAPH_DIR / "graph.json"
+    RULES_COMMUNITIES_FILE = RULES_GRAPH_DIR / "communities.json"
     EVAL_DIR = DATA_DIR / "eval"
     EVAL_QUESTIONS = EVAL_DIR / "questions.json"
+    KG_GOLD_DIR = EVAL_DIR / "kg_gold"                    # nhãn người gán để chấm đồ thị (kg-sample / kg-eval)
     # Thư mục dữ liệu mặc định → kết quả ở results/; thư mục khác (VD data/demo) → kết quả nằm ngay bên trong nó
     default_results = PROJECT_ROOT / "results" if DATA_DIR == PROJECT_ROOT / "data" else DATA_DIR / "results"
     RESULTS_DIR = Path(results_dir) if results_dir else default_results

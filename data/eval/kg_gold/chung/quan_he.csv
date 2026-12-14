@@ -1,0 +1,116 @@
+﻿doan_id,nguon,quan_he,dich
+d02,MEM,giải_quyết,phân tích chủ quan
+d02,MEM,đánh_giá_trên,độ chính xác
+d02,NB,giải_quyết,phân loại chủ quan
+d02,SVM,giải_quyết,phân loại chủ quan
+d02,SVM,đánh_giá_trên,độ chính xác
+d03,BERT,giải_quyết,phân tích thái độ người dùng
+d03,BERT,so_sánh_với,KNN
+d03,BERT,so_sánh_với,LSTM
+d04,BiLSTM-CNN,sử_dụng,Adam
+d04,BiLSTM-CNN,sử_dụng,ReLU
+d04,CNN,là_một,học sâu
+d04,CNN,sử_dụng,word2vec
+d04,LSTM,sử_dụng,word2vec
+d04,LSTM,thành_phần_của,BiLSTM-CNN
+d04,lớp tích chập,thành_phần_của,BiLSTM-CNN
+d04,lớp tích chập,thành_phần_của,CNN
+d04,Naïve Bayers,là_một,máy học truyền thống
+d04,Neural Network,là_một,máy học truyền thống
+d04,SVM,là_một,máy học truyền thống
+d04,word2vec,là_một,nhúng từ
+d06,BERT,giải_quyết,trích xuất câu trả lời
+d06,Position Embedding,thành_phần_của,BERT
+d06,segment embeddings,thành_phần_của,BERT
+d06,Token Embedding,thành_phần_của,BERT
+d07,BERT,là_một,mô hình tiền huấn luyện
+d07,bert-base-multilingual-cased,là_một,BERT
+d07,bert-base-multilingual-cased,thuộc_về,Huggingface
+d07,cc.vi.300.bin,là_một,FastText
+d07,Facebook,đề_xuất,FastText
+d07,FastText,là_một,mô hình tiền huấn luyện
+d07,FastText,sử_dụng,n-gram
+d07,ML-Chatbot,sử_dụng,BERT
+d07,ML-Chatbot,sử_dụng,cc.vi.300.bin
+d07,ML-Chatbot,sử_dụng,FastText
+d07,PhoBERT,so_sánh_với,BERT
+d07,PhoBERT,so_sánh_với,FastText
+d09,Hệ thống nhận dạng thực thể trong văn bản tiếng Việt phát triển trên mã nguồn mở Gate,giải_quyết,nhận dạng thực thể định danh
+d09,Hệ thống nhận dạng thực thể trong văn bản tiếng Việt phát triển trên mã nguồn mở Gate,sử_dụng,Gate
+d09,Hệ thống nhận dạng thực thể trong văn bản tiếng Việt sử dụng mô hình CRF,giải_quyết,nhận dạng thực thể định danh
+d09,Hệ thống nhận dạng thực thể trong văn bản tiếng Việt sử dụng mô hình CRF,sử_dụng,CRF
+d09,Nguyễn Bá Đạt,tác_giả_của,Hệ thống nhận dạng thực thể trong văn bản tiếng Việt phát triển trên mã nguồn mở Gate
+d09,Nguyễn Cẩm Tú,tác_giả_của,Hệ thống nhận dạng thực thể trong văn bản tiếng Việt sử dụng mô hình CRF
+d11,TF.IDF,so_sánh_với,Information Significant Score
+d11,độ đo cục bộ,thành_phần_của,TF.IDF
+d11,độ đo toàn cục,thành_phần_của,TF.IDF
+d12,Animal,là_một,lớp khái niệm
+d12,Animal,thành_phần_của,cây phân cấp ngữ nghĩa
+d12,Person,là_một,lớp khái niệm
+d12,Person,thành_phần_của,cây phân cấp ngữ nghĩa
+d12,độ tương tự ngữ nghĩa,sử_dụng,cây phân cấp ngữ nghĩa
+d13,Maximum Matching,giải_quyết,phân đoạn từ
+d13,Tên người,là_một,danh từ riêng
+d13,Địa danh,là_một,danh từ riêng
+d14,bề mặt quyết định,sử_dụng,vectơ hỗ trợ
+d14,SVM đa nhân,cải_tiến,SVM
+d14,SVM đa nhân,so_sánh_với,SVM
+d14,SVM đa nhân,đánh_giá_trên,độ chính xác
+d15,Cosine,giải_quyết,phân loại văn bản
+d15,Cosine,liên_quan_đến,độ tương đồng
+d15,Cosine,so_sánh_với,tần suất chủ đề
+d16,BPE,liên_quan_đến,từ phụ
+d16,RDRSegmenter,giải_quyết,tách từ
+d16,RDRSegmenter,thành_phần_của,VnCoreNLP
+d17,classification token,thành_phần_của,PhoBERT
+d17,PhoBERT,liên_quan_đến,biểu diễn ngữ nghĩa
+d17,PhoBERT,là_một,bộ mã hóa ngữ cảnh
+d17,PhoBERT,sử_dụng,self-attention
+d18,bigram,là_một,N-grams
+d18,học máy,giải_quyết,phân loại câu
+d18,học máy,sử_dụng,vector đặc trưng
+d18,N-grams,giải_quyết,phân loại câu
+d18,N-grams,liên_quan_đến,đặc trưng ngữ nghĩa
+d18,N-grams,thuộc_về,xử lý ngôn ngữ tự nhiên
+d18,trigram,là_một,N-grams
+d18,unigram,là_một,N-grams
+d19,co giãn,thành_phần_của,Tiền xử lí dữ liệu
+d19,SVM,sử_dụng,hàm hạt nhân
+d20,mạng nơ-ron hồi quy,cải_tiến,mạng nơ-ron thông thường
+d21,cosine,là_một,độ đo sự tương đồng
+d22,CNN,thành_phần_của,CNN/Daily Mail
+d23,Alexander M. Rush,đề_xuất,Beam Search Optimization
+d23,bộ giải mã,thành_phần_của,Sequence-to-Sequence
+d23,Sam Wiseman,đề_xuất,Beam Search Optimization
+d24,yếu tố tiền ngữ,liên_quan_đến,đại từ hồi chỉ
+d25,LexRank,sử_dụng,độ tương đồng
+d25,LexRank,đánh_giá_trên,S30
+d25,LexRank,đánh_giá_trên,số câu trích đúng
+d25,phương pháp đồ thị,giải_quyết,tóm tắt văn bản
+d25,TextRank,so_sánh_với,LexRank
+d25,TextRank,sử_dụng,độ tương đồng
+d25,TextRank,đánh_giá_trên,S30
+d25,TextRank,đánh_giá_trên,số câu trích đúng
+d26,nhận dạng tiếng nói,liên_quan_đến,khoa học máy tính
+d26,nhận dạng tiếng nói,liên_quan_đến,lý thuyết thông tin
+d26,nhận dạng tiếng nói,liên_quan_đến,ngôn ngữ học
+d26,nhận dạng tiếng nói,liên_quan_đến,nhận dạng mẫu
+d26,nhận dạng tiếng nói,liên_quan_đến,xử lý tín hiệu số
+d26,nhận dạng tiếng nói,liên_quan_đến,âm học
+d26,nhận dạng từ liên tục,là_một,nhận dạng tiếng nói
+d26,nhận dạng từ rời rạc,là_một,nhận dạng tiếng nói
+d27,Collins,cải_tiến,Charniak
+d27,Collins,sử_dụng,thành phần trung tâm
+d28,cụm động từ,thành_phần_của,viVerb-Net
+d28,khung cú pháp,thành_phần_của,cụm động từ
+d28,vai nghĩa,thành_phần_của,cụm động từ
+d28,viVerb-Net,là_một,mạng động từ
+d28,viVerb-Net,sử_dụng,VCL
+d28,viVerb-Net,sử_dụng,VerbNet
+d28,vị từ ngữ nghĩa,thành_phần_của,cụm động từ
+d29,Mạng nơ-ron tích chập,giải_quyết,phân loại câu
+d29,Mạng nơ-ron tích chập,giải_quyết,phân loại hình ảnh
+d29,Mạng nơ-ron tích chập,giải_quyết,thị giác máy tính
+d29,Mạng nơ-ron tích chập,giải_quyết,xử lý ngôn ngữ tự nhiên
+d29,Mạng nơ-ron tích chập,là_một,học sâu
+d29,phân loại câu,là_một,xử lý ngôn ngữ tự nhiên

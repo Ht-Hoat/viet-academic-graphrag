@@ -1,0 +1,301 @@
+﻿question_id,label,method
+s001,A,Naive RAG
+s001,B,GraphRAG
+s001,C,RAG + Re-ranking
+s002,A,Naive RAG
+s002,B,RAG + Re-ranking
+s002,C,GraphRAG
+s003,A,GraphRAG
+s003,B,Naive RAG
+s003,C,RAG + Re-ranking
+s004,A,Naive RAG
+s004,B,GraphRAG
+s004,C,RAG + Re-ranking
+s005,A,GraphRAG
+s005,B,RAG + Re-ranking
+s005,C,Naive RAG
+s006,A,GraphRAG
+s006,B,Naive RAG
+s006,C,RAG + Re-ranking
+s007,A,RAG + Re-ranking
+s007,B,Naive RAG
+s007,C,GraphRAG
+s008,A,GraphRAG
+s008,B,RAG + Re-ranking
+s008,C,Naive RAG
+s009,A,Naive RAG
+s009,B,RAG + Re-ranking
+s009,C,GraphRAG
+s010,A,RAG + Re-ranking
+s010,B,GraphRAG
+s010,C,Naive RAG
+s011,A,GraphRAG
+s011,B,RAG + Re-ranking
+s011,C,Naive RAG
+s012,A,RAG + Re-ranking
+s012,B,GraphRAG
+s012,C,Naive RAG
+s013,A,Naive RAG
+s013,B,RAG + Re-ranking
+s013,C,GraphRAG
+s014,A,GraphRAG
+s014,B,Naive RAG
+s014,C,RAG + Re-ranking
+s015,A,GraphRAG
+s015,B,RAG + Re-ranking
+s015,C,Naive RAG
+s016,A,RAG + Re-ranking
+s016,B,GraphRAG
+s016,C,Naive RAG
+s017,A,GraphRAG
+s017,B,Naive RAG
+s017,C,RAG + Re-ranking
+s018,A,RAG + Re-ranking
+s018,B,Naive RAG
+s018,C,GraphRAG
+s019,A,RAG + Re-ranking
+s019,B,GraphRAG
+s019,C,Naive RAG
+s020,A,RAG + Re-ranking
+s020,B,GraphRAG
+s020,C,Naive RAG
+s021,A,Naive RAG
+s021,B,RAG + Re-ranking
+s021,C,GraphRAG
+s022,A,Naive RAG
+s022,B,GraphRAG
+s022,C,RAG + Re-ranking
+s023,A,RAG + Re-ranking
+s023,B,Naive RAG
+s023,C,GraphRAG
+s024,A,Naive RAG
+s024,B,RAG + Re-ranking
+s024,C,GraphRAG
+s025,A,GraphRAG
+s025,B,RAG + Re-ranking
+s025,C,Naive RAG
+s026,A,RAG + Re-ranking
+s026,B,GraphRAG
+s026,C,Naive RAG
+s027,A,RAG + Re-ranking
+s027,B,GraphRAG
+s027,C,Naive RAG
+s028,A,GraphRAG
+s028,B,Naive RAG
+s028,C,RAG + Re-ranking
+s029,A,GraphRAG
+s029,B,RAG + Re-ranking
+s029,C,Naive RAG
+s030,A,GraphRAG
+s030,B,Naive RAG
+s030,C,RAG + Re-ranking
+s031,A,GraphRAG
+s031,B,RAG + Re-ranking
+s031,C,Naive RAG
+s032,A,RAG + Re-ranking
+s032,B,GraphRAG
+s032,C,Naive RAG
+s033,A,Naive RAG
+s033,B,RAG + Re-ranking
+s033,C,GraphRAG
+s034,A,Naive RAG
+s034,B,RAG + Re-ranking
+s034,C,GraphRAG
+s035,A,Naive RAG
+s035,B,RAG + Re-ranking
+s035,C,GraphRAG
+s036,A,Naive RAG
+s036,B,RAG + Re-ranking
+s036,C,GraphRAG
+s037,A,GraphRAG
+s037,B,Naive RAG
+s037,C,RAG + Re-ranking
+s038,A,GraphRAG
+s038,B,RAG + Re-ranking
+s038,C,Naive RAG
+s039,A,GraphRAG
+s039,B,Naive RAG
+s039,C,RAG + Re-ranking
+s040,A,RAG + Re-ranking
+s040,B,Naive RAG
+s040,C,GraphRAG
+s041,A,GraphRAG
+s041,B,Naive RAG
+s041,C,RAG + Re-ranking
+s042,A,Naive RAG
+s042,B,RAG + Re-ranking
+s042,C,GraphRAG
+s043,A,RAG + Re-ranking
+s043,B,Naive RAG
+s043,C,GraphRAG
+s044,A,RAG + Re-ranking
+s044,B,GraphRAG
+s044,C,Naive RAG
+s045,A,Naive RAG
+s045,B,RAG + Re-ranking
+s045,C,GraphRAG
+s046,A,Naive RAG
+s046,B,GraphRAG
+s046,C,RAG + Re-ranking
+s047,A,Naive RAG
+s047,B,GraphRAG
+s047,C,RAG + Re-ranking
+s048,A,GraphRAG
+s048,B,Naive RAG
+s048,C,RAG + Re-ranking
+s049,A,GraphRAG
+s049,B,Naive RAG
+s049,C,RAG + Re-ranking
+s050,A,RAG + Re-ranking
+s050,B,Naive RAG
+s050,C,GraphRAG
+s051,A,GraphRAG
+s051,B,RAG + Re-ranking
+s051,C,Naive RAG
+s052,A,Naive RAG
+s052,B,RAG + Re-ranking
+s052,C,GraphRAG
+s053,A,RAG + Re-ranking
+s053,B,GraphRAG
+s053,C,Naive RAG
+s054,A,Naive RAG
+s054,B,GraphRAG
+s054,C,RAG + Re-ranking
+s055,A,RAG + Re-ranking
+s055,B,GraphRAG
+s055,C,Naive RAG
+s056,A,Naive RAG
+s056,B,RAG + Re-ranking
+s056,C,GraphRAG
+s057,A,RAG + Re-ranking
+s057,B,GraphRAG
+s057,C,Naive RAG
+s058,A,GraphRAG
+s058,B,Naive RAG
+s058,C,RAG + Re-ranking
+m001,A,Naive RAG
+m001,B,GraphRAG
+m001,C,RAG + Re-ranking
+m002,A,Naive RAG
+m002,B,RAG + Re-ranking
+m002,C,GraphRAG
+m003,A,Naive RAG
+m003,B,RAG + Re-ranking
+m003,C,GraphRAG
+m004,A,GraphRAG
+m004,B,Naive RAG
+m004,C,RAG + Re-ranking
+m005,A,GraphRAG
+m005,B,Naive RAG
+m005,C,RAG + Re-ranking
+m006,A,RAG + Re-ranking
+m006,B,Naive RAG
+m006,C,GraphRAG
+m007,A,RAG + Re-ranking
+m007,B,GraphRAG
+m007,C,Naive RAG
+m008,A,GraphRAG
+m008,B,Naive RAG
+m008,C,RAG + Re-ranking
+m009,A,Naive RAG
+m009,B,GraphRAG
+m009,C,RAG + Re-ranking
+m010,A,GraphRAG
+m010,B,Naive RAG
+m010,C,RAG + Re-ranking
+m011,A,GraphRAG
+m011,B,Naive RAG
+m011,C,RAG + Re-ranking
+m012,A,Naive RAG
+m012,B,GraphRAG
+m012,C,RAG + Re-ranking
+m013,A,RAG + Re-ranking
+m013,B,Naive RAG
+m013,C,GraphRAG
+m014,A,GraphRAG
+m014,B,RAG + Re-ranking
+m014,C,Naive RAG
+m015,A,Naive RAG
+m015,B,RAG + Re-ranking
+m015,C,GraphRAG
+m016,A,Naive RAG
+m016,B,RAG + Re-ranking
+m016,C,GraphRAG
+m017,A,GraphRAG
+m017,B,Naive RAG
+m017,C,RAG + Re-ranking
+m018,A,GraphRAG
+m018,B,Naive RAG
+m018,C,RAG + Re-ranking
+m019,A,Naive RAG
+m019,B,GraphRAG
+m019,C,RAG + Re-ranking
+m020,A,Naive RAG
+m020,B,GraphRAG
+m020,C,RAG + Re-ranking
+m021,A,GraphRAG
+m021,B,RAG + Re-ranking
+m021,C,Naive RAG
+m022,A,GraphRAG
+m022,B,RAG + Re-ranking
+m022,C,Naive RAG
+m023,A,RAG + Re-ranking
+m023,B,GraphRAG
+m023,C,Naive RAG
+m024,A,RAG + Re-ranking
+m024,B,Naive RAG
+m024,C,GraphRAG
+m025,A,RAG + Re-ranking
+m025,B,Naive RAG
+m025,C,GraphRAG
+m026,A,GraphRAG
+m026,B,RAG + Re-ranking
+m026,C,Naive RAG
+m027,A,RAG + Re-ranking
+m027,B,Naive RAG
+m027,C,GraphRAG
+m028,A,Naive RAG
+m028,B,RAG + Re-ranking
+m028,C,GraphRAG
+m029,A,RAG + Re-ranking
+m029,B,Naive RAG
+m029,C,GraphRAG
+g001,A,Naive RAG
+g001,B,RAG + Re-ranking
+g001,C,GraphRAG
+g002,A,Naive RAG
+g002,B,GraphRAG
+g002,C,RAG + Re-ranking
+g003,A,RAG + Re-ranking
+g003,B,GraphRAG
+g003,C,Naive RAG
+g004,A,RAG + Re-ranking
+g004,B,GraphRAG
+g004,C,Naive RAG
+g005,A,Naive RAG
+g005,B,RAG + Re-ranking
+g005,C,GraphRAG
+g006,A,GraphRAG
+g006,B,Naive RAG
+g006,C,RAG + Re-ranking
+g007,A,RAG + Re-ranking
+g007,B,GraphRAG
+g007,C,Naive RAG
+g008,A,RAG + Re-ranking
+g008,B,Naive RAG
+g008,C,GraphRAG
+g009,A,RAG + Re-ranking
+g009,B,Naive RAG
+g009,C,GraphRAG
+g010,A,RAG + Re-ranking
+g010,B,GraphRAG
+g010,C,Naive RAG
+g011,A,Naive RAG
+g011,B,RAG + Re-ranking
+g011,C,GraphRAG
+g012,A,RAG + Re-ranking
+g012,B,GraphRAG
+g012,C,Naive RAG
+g013,A,Naive RAG
+g013,B,GraphRAG
+g013,C,RAG + Re-ranking

@@ -132,6 +132,29 @@ Commit `data/graph/extractions.jsonl` và `data/graph/communities.json` để kh
 - *Neo4j (tuỳ chọn)*: `docker compose up -d`, đặt `GRAPH_BACKEND=neo4j`, chạy lại `build-graph` (dùng cache, không tốn
   quota). Mở http://localhost:7474 để chụp hình đồ thị. Hai backend chạy chung một bộ test nên kết quả như nhau.
 
+**Bước 3d — đồ thị đối chứng không dùng LLM và chấm đồ thị bằng nhãn người gán:**
+
+```bash
+python -m src.cli build-graph --extractor rules
+```
+
+Dựng đồ thị thứ hai bằng luật (`src/graph/rule_extract.py`): nhận thực thể bằng mẫu tên kỹ thuật (CNN, PhoBERT,
+F1-score), cụm tiếng Anh viết hoa, họ người Việt, tiền tố tổ chức và từ điển bài toán / khái niệm; nhận quan hệ bằng mẫu
+câu ("X dựa trên Y" → `sử_dụng`, "X do Y phát triển" → Y `đề_xuất` X); hai thực thể đứng sát nhau mà không khớp mẫu
+nào → `liên_quan_đến`. Kết quả đi qua đúng bước chuẩn hoá / gộp của bản LLM và ghi vào `data/graph_rules/` (kèm chia cụm
+Leiden, tóm tắt dự phòng). Chạy vài giây, không tốn quota.
+
+```bash
+python -m src.cli kg-sample
+python -m src.cli kg-eval
+```
+
+`kg-sample` chọn 30 đoạn (mỗi tài liệu một đoạn, bỏ bảng số và danh mục tham khảo) và tạo file trống trong
+`data/eval/kg_gold/`. Hai người gán nhãn độc lập theo [HUONG_DAN_GAN_NHAN.md](HUONG_DAN_GAN_NHAN.md) rồi thống nhất vào
+`chung/`. `kg-eval` chấm cả hai đồ thị so với `chung/` (precision / recall / F1 cho thực thể và quan hệ), tính độ đồng
+thuận giữa hai người gán và số liệu cấu trúc của từng đồ thị → `results/kg_eval/`. `kg-sample` từ chối ghi đè khi đã có
+nhãn (trừ khi thêm `--force`).
+
 ---
 
 ## 4. GraphRAG trả lời thế nào (`src/pipelines/graph_rag.py`)
@@ -206,8 +229,53 @@ Chạy lại một phần mà không ghi đè kết quả chính: `--ids g001,g0
 chạy một phương pháp, đặt `--results-dir` (đứng trước tên lệnh) sang thư mục khác, VD
 `python -m src.cli --results-dir results/thu_nghiem evaluate --ids g001,g002 --methods graph --ragas`.
 
-**Chấm tay**: mở `results/manual_grading.csv` bằng Excel, điền cột `grade` = `đúng` / `một phần` / `sai`, lưu lại,
-chạy `python -m src.cli summarize`. Bảng có thêm cột "Chấm tay". Gợi ý: chấm tay ít nhất các câu multi-hop.
+### Chấm tay
+
+```bash
+python -m src.cli grade-blind    # tạo results/cham_tay/cham_ABC.csv (để chấm) + khoa_ABC.csv (khoá, đừng mở)
+python -m src.cli grade-blind --grader lan --sample 30   # file trống cham_ABC_lan.csv cho người chấm thứ hai
+python -m src.cli grade-merge    # chấm xong: đổi A/B/C về tên phương pháp, ghi vào results/manual_grading.csv
+python -m src.cli summarize      # bảng tổng hợp có thêm cột "Chấm tay"
+```
+
+Trong `cham_ABC.csv`, tên phương pháp được thay bằng A/B/C và thứ tự xáo riêng cho từng câu hỏi, để người chấm không
+biết câu nào là GraphRAG. Mỗi câu hỏi có 3 dòng liền nhau, nên chấm cả 3 dòng một lượt cho công bằng.
+
+**Thang điểm**: cột `grade` chỉ ghi `đúng` (= 1), `một phần` (= 0,5) hoặc `sai` (= 0). Điểm của một phương pháp là
+trung bình cộng (VD 0,62 = 62 %). Chọn 3 mức vì hai người dễ chấm giống nhau hơn thang 5 hay 10 điểm, và cùng thang 0–1
+với RAGAS nên so được. File chấm chỉ có cột `grade`, không có cột ghi chú.
+
+| Mức | Khi nào (so với `ground_truth`) |
+|---|---|
+| đúng | Có đủ các ý chính của đáp án, không có thông tin sai. Diễn đạt khác, dài hơn hoặc thêm chi tiết đúng vẫn là đúng. |
+| một phần | Đúng hướng nhưng thiếu ý quan trọng; multi-hop chỉ đúng một bước; ý chính đúng nhưng kèm một chi tiết phụ sai. |
+| sai | Sai ý chính, bịa, lạc đề, hoặc từ chối ("Tôi không tìm thấy…") trong khi tài liệu có đáp án. |
+
+- **Câu global** (đáp án có 3–5 ý): nêu được khoảng 2/3 số ý trở lên là `đúng`, ít nhất 1 ý là `một phần`, không có ý
+  nào là `sai`.
+- **Câu từ chối**: chấm `sai`, vì câu hỏi nào cũng được sinh từ tài liệu nên đều có đáp án.
+- **Câu hỏi hoặc đáp án chuẩn có lỗi**: để trống `grade` cả 3 dòng A/B/C và ghi lại mã câu. Khi rà soát câu hỏi thì
+  bỏ câu đó cho cả 3 phương pháp.
+
+**Quy trình**:
+1. Cả nhóm chấm chung khoảng 10 dòng để thống nhất cách hiểu.
+2. Thêm người chấm: `grade-blind --grader <tên>` tạo `cham_ABC_<tên>.csv` cột `grade` để trống, cùng khoá A/B/C với
+   file chính; thêm `--sample 30` để chỉ lấy 30 câu, chia theo tỉ lệ loại câu. Đừng chép `cham_ABC.csv` đã có điểm.
+3. Đo độ đồng thuận: hai người chấm độc lập cùng khoảng 30 câu. `grade-merge` tự tính tỉ lệ giống nhau và Cohen's
+   kappa (kappa trên 0,6 là khá), và ghi thêm một dòng vào `cham_tay/dong_thuan.csv`, nên kết quả lần đo đầu vẫn còn
+   sau khi nhóm sửa file cho khớp. Dòng chấm lệch được ghi vào `cham_tay/lech.csv` và chưa được tính điểm. Nhóm bàn
+   xong thì sửa các file cho khớp rồi chạy lại `grade-merge`.
+4. Nếu thiếu thời gian, ít nhất chấm toàn bộ câu global và multi-hop cùng khoảng 15 câu single-hop. Luôn chấm đủ
+   A/B/C của mỗi câu; `grade-merge` sẽ báo những câu mới chấm dở.
+
+**Lưu ý với Excel**: lưu đúng kiểu file CSV. Nếu Excel lưu với dấu `;`, bảng mã Windows tiếng Việt hoặc ghi `0,5`, lệnh
+vẫn đọc được. Ô ghi sai chữ (VD `dugn`) bị bỏ qua và được in thành CẢNH BÁO kèm số dòng, nên đọc kỹ thông báo sau
+`grade-merge`. `grade-merge` ghi lại toàn bộ `manual_grading.csv` theo các file A/B/C, vì vậy đừng chấm trực tiếp vào
+`manual_grading.csv` nữa.
+
+**Chạy lại pipeline**: điểm chỉ gắn với đúng câu trả lời đã chấm. Nếu `evaluate` sinh câu trả lời khác, điểm cũ của
+lượt đó bị bỏ (cần chấm lại), và `answers.jsonl` / `manual_grading.csv` cũ được sao lưu thành `*.cu_<thời điểm>.*`
+trước khi ghi đè. Thí nghiệm mới nên chạy vào thư mục riêng: `python -m src.cli --results-dir results/<tên> evaluate …`.
 
 | Chỉ số | Ý nghĩa | Ai chấm |
 |---|---|---|

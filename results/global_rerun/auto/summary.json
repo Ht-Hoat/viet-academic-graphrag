@@ -1,0 +1,50 @@
+[
+  {
+    "method": "GraphRAG",
+    "type": "single-hop",
+    "n": 2,
+    "errors": 0,
+    "source_hit": 1.0,
+    "evidence_hit": 0.0,
+    "latency_mean": 16.954,
+    "latency_median": 16.954,
+    "faithfulness": 0.511,
+    "answer_relevancy": 0.74,
+    "context_precision": 1.0,
+    "context_recall": 0.667,
+    "manual_accuracy": null,
+    "manual_graded": 0
+  },
+  {
+    "method": "GraphRAG",
+    "type": "global",
+    "n": 13,
+    "errors": 0,
+    "source_hit": 0.875,
+    "evidence_hit": 1.0,
+    "latency_mean": 25.979,
+    "latency_median": 13.647,
+    "faithfulness": 0.528,
+    "answer_relevancy": 0.319,
+    "context_precision": 0.834,
+    "context_recall": 0.183,
+    "manual_accuracy": null,
+    "manual_graded": 0
+  },
+  {
+    "method": "GraphRAG",
+    "type": "all",
+    "n": 15,
+    "errors": 0,
+    "source_hit": 0.9,
+    "evidence_hit": 0.333,
+    "latency_mean": 24.776,
+    "latency_median": 14.228,
+    "faithfulness": 0.526,
+    "answer_relevancy": 0.375,
+    "context_precision": 0.857,
+    "context_recall": 0.247,
+    "manual_accuracy": null,
+    "manual_graded": 0
+  }
+]

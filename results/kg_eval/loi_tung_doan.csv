@@ -1,0 +1,921 @@
+﻿he_thong,doan_id,loai,kieu,noi_dung
+LLM (gpt-4o-mini),d01,thực thể,thừa,1180 phụ đề | DATASET
+LLM (gpt-4o-mini),d01,thực thể,thừa,2952 phụ đề | DATASET
+LLM (gpt-4o-mini),d01,thực thể,thừa,3048 phụ đề | DATASET
+LLM (gpt-4o-mini),d01,thực thể,thừa,phụ đề tiếng việt | DATASET
+LLM (gpt-4o-mini),d01,thực thể,thừa,tiêu cực | CONCEPT
+LLM (gpt-4o-mini),d01,thực thể,thừa,trung tính | CONCEPT
+LLM (gpt-4o-mini),d01,thực thể,thừa,tích cực | CONCEPT
+LLM (gpt-4o-mini),d01,thực thể,thừa,youtube | ORG
+LLM (gpt-4o-mini),d02,thực thể,thừa,"84,04 % | METRIC"
+LLM (gpt-4o-mini),d02,thực thể,thừa,các đặc trưng | CONCEPT
+LLM (gpt-4o-mini),d02,thực thể,thừa,dữ liệu đánh giá phim ảnh tiếng anh | DATASET
+LLM (gpt-4o-mini),d02,thực thể,thừa,khuôn mẫu mới | CONCEPT
+LLM (gpt-4o-mini),d02,thực thể,thừa,phân lớp khách quan tiếng việt | TASK
+LLM (gpt-4o-mini),d02,thực thể,thừa,phân tích chủ quan | CONCEPT
+LLM (gpt-4o-mini),d02,thực thể,thừa,phương pháp thống kê mới | CONCEPT
+LLM (gpt-4o-mini),d02,thực thể,thừa,phương pháp trích đặc trưng ngôn ngữ | CONCEPT
+LLM (gpt-4o-mini),d02,thực thể,thừa,đặc trưng | CONCEPT
+LLM (gpt-4o-mini),d02,thực thể,thừa,đặc trưng ngôn ngữ | CONCEPT
+LLM (gpt-4o-mini),d02,thực thể,thừa,độ chính xác cao | METRIC
+LLM (gpt-4o-mini),d03,thực thể,thừa,api | CONCEPT
+LLM (gpt-4o-mini),d03,thực thể,thừa,bài báo | PAPER
+LLM (gpt-4o-mini),d03,thực thể,thừa,bài toán phân tích thái độ người dùng | TASK
+LLM (gpt-4o-mini),d03,thực thể,thừa,bộ dữ liệu | DATASET
+LLM (gpt-4o-mini),d03,thực thể,thừa,dữ liệu | CONCEPT
+LLM (gpt-4o-mini),d03,thực thể,thừa,phân tích dữ liệu | TASK
+LLM (gpt-4o-mini),d03,thực thể,thừa,thu thập dữ liệu | TASK
+LLM (gpt-4o-mini),d03,thực thể,thừa,ứng dụng | CONCEPT
+LLM (gpt-4o-mini),d04,thực thể,thừa,bộ dữ liệu | DATASET
+LLM (gpt-4o-mini),d04,thực thể,thừa,word2vec3 | TOOL
+LLM (gpt-4o-mini),d06,thực thể,thừa,câu hỏi | CONCEPT
+LLM (gpt-4o-mini),d06,thực thể,thừa,câu trả lời | TASK
+LLM (gpt-4o-mini),d06,thực thể,thừa,hình 5 | CONCEPT
+LLM (gpt-4o-mini),d06,thực thể,thừa,đoạn văn bản | CONCEPT
+LLM (gpt-4o-mini),d06,thực thể,thừa,đầu ra | CONCEPT
+LLM (gpt-4o-mini),d06,thực thể,thừa,đầu vào | CONCEPT
+LLM (gpt-4o-mini),d06,thực thể,thừa,độ chính xác | METRIC
+LLM (gpt-4o-mini),d07,thực thể,thừa,157 ngôn ngữ | DATASET
+LLM (gpt-4o-mini),d07,thực thể,thừa,cc.vi.300.bin15 | TOOL
+LLM (gpt-4o-mini),d07,thực thể,thừa,huggingface | ORG
+LLM (gpt-4o-mini),d07,thực thể,thừa,ml-chatbot | METHOD
+LLM (gpt-4o-mini),d07,thực thể,thừa,tiếng việt | CONCEPT
+LLM (gpt-4o-mini),d08,thực thể,thừa,câu hỏi | CONCEPT
+LLM (gpt-4o-mini),d08,thực thể,thừa,cặp câu hỏi | CONCEPT
+LLM (gpt-4o-mini),d08,thực thể,thừa,cặp câu hỏi trùng lặp | CONCEPT
+LLM (gpt-4o-mini),d08,thực thể,thừa,hệ thống | CONCEPT
+LLM (gpt-4o-mini),d08,thực thể,thừa,tập dữ liệu huấn luyện | DATASET
+LLM (gpt-4o-mini),d08,thực thể,thừa,tập dữ liệu kiểm tra | DATASET
+LLM (gpt-4o-mini),d09,thực thể,thừa,hệ thống huấn luyện | CONCEPT
+LLM (gpt-4o-mini),d09,thực thể,thừa,hệ thống nhận dạng tên riêng | TASK
+LLM (gpt-4o-mini),d09,thực thể,thừa,văn bản tiếng việt | CONCEPT
+LLM (gpt-4o-mini),d10,thực thể,thừa,f | METRIC
+LLM (gpt-4o-mini),d10,thực thể,thừa,kiểm tra | CONCEPT
+LLM (gpt-4o-mini),d10,thực thể,thừa,p | METRIC
+LLM (gpt-4o-mini),d10,thực thể,thừa,r | METRIC
+LLM (gpt-4o-mini),d10,thực thể,thừa,thanhnien.vn | ORG
+LLM (gpt-4o-mini),d10,thực thể,thừa,tuoitre.vn | ORG
+LLM (gpt-4o-mini),d10,thực thể,thừa,tạo các từ điển và tập luật | CONCEPT
+LLM (gpt-4o-mini),d10,thực thể,thừa,vnexpress.net | ORG
+LLM (gpt-4o-mini),d11,thực thể,thừa,bài toán rút trích | CONCEPT
+LLM (gpt-4o-mini),d11,thực thể,thừa,information significant score | METRIC
+LLM (gpt-4o-mini),d11,thực thể,thừa,quan niệm thông thường | CONCEPT
+LLM (gpt-4o-mini),d11,thực thể,thừa,độ đo cục bộ và toàn cục | CONCEPT
+LLM (gpt-4o-mini),d12,thực thể,thừa,con mèo | CONCEPT
+LLM (gpt-4o-mini),d12,thực thể,thừa,con trai | CONCEPT
+LLM (gpt-4o-mini),d12,thực thể,thừa,công dân | CONCEPT
+LLM (gpt-4o-mini),d12,thực thể,thừa,khái niệm | CONCEPT
+LLM (gpt-4o-mini),d12,thực thể,thừa,nông dân | CONCEPT
+LLM (gpt-4o-mini),d12,thực thể,thừa,vietlex | ORG
+LLM (gpt-4o-mini),d13,thực thể,thừa,huế | PERSON
+LLM (gpt-4o-mini),d13,thực thể,thừa,hà nội | CONCEPT
+LLM (gpt-4o-mini),d13,thực thể,thừa,nguyễn hoàng | PERSON
+LLM (gpt-4o-mini),d13,thực thể,thừa,thực thể | CONCEPT
+LLM (gpt-4o-mini),d13,thực thể,thừa,tiếng việt | CONCEPT
+LLM (gpt-4o-mini),d13,thực thể,thừa,trần hưng đạo | PERSON
+LLM (gpt-4o-mini),d13,thực thể,thừa,tập hợp từ vựng | DATASET
+LLM (gpt-4o-mini),d13,thực thể,thừa,từ điển tiếng việt | DATASET
+LLM (gpt-4o-mini),d13,thực thể,thừa,võ nguyên giáp | PERSON
+LLM (gpt-4o-mini),d13,thực thể,thừa,đà nẵng | PERSON
+LLM (gpt-4o-mini),d14,thực thể,thừa,kho ngữ liệu văn bản | DATASET
+LLM (gpt-4o-mini),d14,thực thể,thừa,mô hình phân loại svm đa nhân | METHOD
+LLM (gpt-4o-mini),d14,thực thể,thừa,svm cổ điển | METHOD
+LLM (gpt-4o-mini),d14,thực thể,thừa,tập huấn luyện | DATASET
+LLM (gpt-4o-mini),d14,thực thể,thừa,điểm dữ liệu | CONCEPT
+LLM (gpt-4o-mini),d15,thực thể,thừa,cosine | METRIC
+LLM (gpt-4o-mini),d15,thực thể,thừa,dữ liệu mẫu | DATASET
+LLM (gpt-4o-mini),d15,thực thể,thừa,hệ số cao nhất | CONCEPT
+LLM (gpt-4o-mini),d15,thực thể,thừa,hệ thống phân loại | CONCEPT
+LLM (gpt-4o-mini),d15,thực thể,thừa,thể loại | CONCEPT
+LLM (gpt-4o-mini),d15,thực thể,thừa,tài liệu văn bản | DATASET
+LLM (gpt-4o-mini),d15,thực thể,thừa,tỉ lệ trung bình độ chính xác | METRIC
+LLM (gpt-4o-mini),d15,thực thể,thừa,đặc trưng | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thừa,ai | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thừa,c | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thừa,giá trị | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thừa,hàm softmax | METHOD
+LLM (gpt-4o-mini),d16,thực thể,thừa,k | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thừa,kết quả | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thừa,mã hóa | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thừa,tokenizer | TOOL
+LLM (gpt-4o-mini),d16,thực thể,thừa,vectơ | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thừa,xác suất | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thừa,đầu vào | CONCEPT
+LLM (gpt-4o-mini),d17,thực thể,thừa,mô hình phân loại | METHOD
+LLM (gpt-4o-mini),d17,thực thể,thừa,phân loại | TASK
+LLM (gpt-4o-mini),d17,thực thể,thừa,self-attention | METHOD
+LLM (gpt-4o-mini),d17,thực thể,thừa,tokenizer | TOOL
+LLM (gpt-4o-mini),d17,thực thể,thừa,token đặc biệt | CONCEPT
+LLM (gpt-4o-mini),d18,thực thể,thừa,chuỗi | CONCEPT
+LLM (gpt-4o-mini),d18,thực thể,thừa,mẫu ngôn ngữ | CONCEPT
+LLM (gpt-4o-mini),d18,thực thể,thừa,ngữ cảnh | CONCEPT
+LLM (gpt-4o-mini),d18,thực thể,thừa,thuật toán học máy | CONCEPT
+LLM (gpt-4o-mini),d18,thực thể,thừa,tần suất xuất hiện | CONCEPT
+LLM (gpt-4o-mini),d19,thực thể,thừa,biến đổi dữ liệu | TASK
+LLM (gpt-4o-mini),d19,thực thể,thừa,co giãn | METHOD
+LLM (gpt-4o-mini),d19,thực thể,thừa,dữ liệu | CONCEPT
+LLM (gpt-4o-mini),d19,thực thể,thừa,huấn luyện | CONCEPT
+LLM (gpt-4o-mini),d19,thực thể,thừa,kiểm tra chéo | METHOD
+LLM (gpt-4o-mini),d19,thực thể,thừa,thuộc tính | CONCEPT
+LLM (gpt-4o-mini),d19,thực thể,thừa,tiền xử lí dữ liệu | TASK
+LLM (gpt-4o-mini),d19,thực thể,thừa,tập mẫu | DATASET
+LLM (gpt-4o-mini),d19,thực thể,thừa,vector | CONCEPT
+LLM (gpt-4o-mini),d19,thực thể,thừa,"đoạn [-1, 1] hoặc [0, 1 | DATASET"
+LLM (gpt-4o-mini),d20,thực thể,thừa,chuỗi các ký tự | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thừa,chuỗi các từ | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thừa,chuỗi liên tục | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thừa,dữ liệu đầu vào | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thừa,dữ liệu độc lập | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thừa,input | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thừa,kết quả | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thừa,kết quả output | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thừa,mối liên hệ | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thừa,ngôn ngữ tự nhiên | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thừa,rnn | METHOD
+LLM (gpt-4o-mini),d20,thực thể,thừa,thời điểm (t+1 | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thừa,thời điểm t | CONCEPT
+LLM (gpt-4o-mini),d21,thực thể,thừa,cơ sở dữ liệu | CONCEPT
+LLM (gpt-4o-mini),d21,thực thể,thừa,d | DATASET
+LLM (gpt-4o-mini),d21,thực thể,thừa,góc | CONCEPT
+LLM (gpt-4o-mini),d21,thực thể,thừa,sự tương đồng giữa các văn bản | CONCEPT
+LLM (gpt-4o-mini),d21,thực thể,thừa,tài liệu | CONCEPT
+LLM (gpt-4o-mini),d21,thực thể,thừa,tài liệu kiểm tra | DATASET
+LLM (gpt-4o-mini),d21,thực thể,thừa,véc-tơ | CONCEPT
+LLM (gpt-4o-mini),d21,thực thể,thừa,độ đo cosine | METRIC
+LLM (gpt-4o-mini),d22,thực thể,thừa,bài báo | PAPER
+LLM (gpt-4o-mini),d22,thực thể,thừa,cnn | METHOD
+LLM (gpt-4o-mini),d22,thực thể,thừa,câu nổi bật | CONCEPT
+LLM (gpt-4o-mini),d22,thực thể,thừa,http://baomoi.com | ORG
+LLM (gpt-4o-mini),d22,thực thể,thừa,tóm tắt | TASK
+LLM (gpt-4o-mini),d22,thực thể,thừa,đánh giá độ chính xác | TASK
+LLM (gpt-4o-mini),d24,thực thể,thừa,chiến lược tìm kiếm | METHOD
+LLM (gpt-4o-mini),d24,thực thể,thừa,con | CONCEPT
+LLM (gpt-4o-mini),d24,thực thể,thừa,ct-bd-dn | CONCEPT
+LLM (gpt-4o-mini),d24,thực thể,thừa,hành động | CONCEPT
+LLM (gpt-4o-mini),d24,thực thể,thừa,luận án | PAPER
+LLM (gpt-4o-mini),d24,thực thể,thừa,ngữ đoạn | CONCEPT
+LLM (gpt-4o-mini),d24,thực thể,thừa,quá trình | CONCEPT
+LLM (gpt-4o-mini),d24,thực thể,thừa,ràng buộc | CONCEPT
+LLM (gpt-4o-mini),d24,thực thể,thừa,trạng thái | CONCEPT
+LLM (gpt-4o-mini),d24,thực thể,thừa,u | CONCEPT
+LLM (gpt-4o-mini),d24,thực thể,thừa,đối tượng | CONCEPT
+LLM (gpt-4o-mini),d25,thực thể,thừa,luận án | PAPER
+LLM (gpt-4o-mini),d26,thực thể,thừa,hệ thống nhận dạng có kích thước từ điển nhỏ | CONCEPT
+LLM (gpt-4o-mini),d26,thực thể,thừa,hệ thống nhận dạng tiếng nói liên tục | CONCEPT
+LLM (gpt-4o-mini),d26,thực thể,thừa,hệ thống nhận dạng từ liên tục | CONCEPT
+LLM (gpt-4o-mini),d26,thực thể,thừa,hệ thống nhận dạng từ rời rạc | CONCEPT
+LLM (gpt-4o-mini),d26,thực thể,thừa,hệ thống nhận dạng với kích thước từ điển trung bình hoặc lớn | CONCEPT
+LLM (gpt-4o-mini),d26,thực thể,thừa,sinh lý học | CONCEPT
+LLM (gpt-4o-mini),d26,thực thể,thừa,tiếng nói | CONCEPT
+LLM (gpt-4o-mini),d26,thực thể,thừa,tâm lý học ứng dụng | CONCEPT
+LLM (gpt-4o-mini),d26,thực thể,thừa,vật lý | CONCEPT
+LLM (gpt-4o-mini),d27,thực thể,thừa,charniak | PERSON
+LLM (gpt-4o-mini),d27,thực thể,thừa,h | CONCEPT
+LLM (gpt-4o-mini),d27,thực thể,thừa,l | CONCEPT
+LLM (gpt-4o-mini),d27,thực thể,thừa,l1 | CONCEPT
+LLM (gpt-4o-mini),d27,thực thể,thừa,li | CONCEPT
+LLM (gpt-4o-mini),d27,thực thể,thừa,ln | CONCEPT
+LLM (gpt-4o-mini),d27,thực thể,thừa,m | CONCEPT
+LLM (gpt-4o-mini),d27,thực thể,thừa,mô hình của collins | METHOD
+LLM (gpt-4o-mini),d27,thực thể,thừa,n | CONCEPT
+LLM (gpt-4o-mini),d27,thực thể,thừa,ngữ | CONCEPT
+LLM (gpt-4o-mini),d27,thực thể,thừa,p | METRIC
+LLM (gpt-4o-mini),d27,thực thể,thừa,r | METRIC
+LLM (gpt-4o-mini),d27,thực thể,thừa,r1 | CONCEPT
+LLM (gpt-4o-mini),d27,thực thể,thừa,rm | CONCEPT
+LLM (gpt-4o-mini),d28,thực thể,thừa,cú pháp | CONCEPT
+LLM (gpt-4o-mini),d28,thực thể,thừa,mô hình biểu diễn | CONCEPT
+LLM (gpt-4o-mini),d28,thực thể,thừa,ngữ nghĩa | CONCEPT
+LLM (gpt-4o-mini),d28,thực thể,thừa,phân loại và nhóm các động từ | CONCEPT
+LLM (gpt-4o-mini),d28,thực thể,thừa,ràng buộc cú pháp | CONCEPT
+LLM (gpt-4o-mini),d28,thực thể,thừa,tiếng việt | CONCEPT
+LLM (gpt-4o-mini),d28,thực thể,thừa,vcl | ORG
+LLM (gpt-4o-mini),d28,thực thể,thừa,verb-net | METHOD
+LLM (gpt-4o-mini),d28,thực thể,thừa,vịtừ | CONCEPT
+LLM (gpt-4o-mini),d29,thực thể,thừa,cnn | METHOD
+LLM (gpt-4o-mini),d29,thực thể,thừa,convolutional neural networks | METHOD
+LLM (gpt-4o-mini),d29,thực thể,thừa,các loại câu khác nhau | CONCEPT
+LLM (gpt-4o-mini),d29,thực thể,thừa,câu | CONCEPT
+LLM (gpt-4o-mini),d29,thực thể,thừa,facebook | ORG
+LLM (gpt-4o-mini),d29,thực thể,thừa,hiệu suất | METRIC
+LLM (gpt-4o-mini),d29,thực thể,thừa,tác vụ xử lý ngôn ngữ tự nhiên | TASK
+LLM (gpt-4o-mini),d29,thực thể,thừa,xe tự lái | CONCEPT
+LLM (gpt-4o-mini),d29,thực thể,thừa,đặc trưng | CONCEPT
+LLM (gpt-4o-mini),d30,thực thể,thừa,91% | CONCEPT
+LLM (gpt-4o-mini),d30,thực thể,thừa,chú giải | CONCEPT
+LLM (gpt-4o-mini),d30,thực thể,thừa,các bài báo điện tử | CONCEPT
+LLM (gpt-4o-mini),d30,thực thể,thừa,cú pháp phụ thuộc | CONCEPT
+LLM (gpt-4o-mini),d30,thực thể,thừa,github | ORG
+LLM (gpt-4o-mini),d30,thực thể,thừa,kho ngữ liệu | DATASET
+LLM (gpt-4o-mini),d30,thực thể,thừa,kho ngữ liệu phụ thuộc | DATASET
+LLM (gpt-4o-mini),d30,thực thể,thừa,luận án | PAPER
+LLM (gpt-4o-mini),d30,thực thể,thừa,ngữ liệu | DATASET
+LLM (gpt-4o-mini),d30,thực thể,thừa,tài liệu hướng dẫn | CONCEPT
+LLM (gpt-4o-mini),d30,thực thể,thừa,vlsp 2020 | DATASET
+LLM (gpt-4o-mini),d30,thực thể,thừa,đánh giá dịch vụ | CONCEPT
+LLM (gpt-4o-mini),d30,thực thể,thừa,độ chính xác | METRIC
+LLM (gpt-4o-mini),d30,thực thể,thừa,độ chính xác và tin cậy cao | CONCEPT
+LLM (gpt-4o-mini),d02,thực thể,thiếu,phân lớp khách quan | TASK
+LLM (gpt-4o-mini),d02,thực thể,thiếu,phân tích chủ quan | TASK
+LLM (gpt-4o-mini),d03,thực thể,thiếu,phân tích thái độ người dùng | TASK
+LLM (gpt-4o-mini),d04,thực thể,thiếu,adam | METHOD
+LLM (gpt-4o-mini),d04,thực thể,thiếu,học sâu | CONCEPT
+LLM (gpt-4o-mini),d04,thực thể,thiếu,lớp tích chập | CONCEPT
+LLM (gpt-4o-mini),d04,thực thể,thiếu,máy học truyền thống | CONCEPT
+LLM (gpt-4o-mini),d04,thực thể,thiếu,nhúng từ | CONCEPT
+LLM (gpt-4o-mini),d04,thực thể,thiếu,relu | METHOD
+LLM (gpt-4o-mini),d04,thực thể,thiếu,word2vec | METHOD
+LLM (gpt-4o-mini),d06,thực thể,thiếu,học sâu | CONCEPT
+LLM (gpt-4o-mini),d06,thực thể,thiếu,truy xuất | TASK
+LLM (gpt-4o-mini),d06,thực thể,thiếu,trích xuất câu trả lời | TASK
+LLM (gpt-4o-mini),d07,thực thể,thiếu,cc.vi.300.bin | TOOL
+LLM (gpt-4o-mini),d07,thực thể,thiếu,huggingface | TOOL
+LLM (gpt-4o-mini),d07,thực thể,thiếu,ml-chatbot | TOOL
+LLM (gpt-4o-mini),d07,thực thể,thiếu,mô hình tiền huấn luyện | CONCEPT
+LLM (gpt-4o-mini),d08,thực thể,thiếu,câu hỏi trùng lặp | TASK
+LLM (gpt-4o-mini),d09,thực thể,thiếu,nhận dạng tên riêng | TASK
+LLM (gpt-4o-mini),d10,thực thể,thiếu,thực thể định danh | CONCEPT
+LLM (gpt-4o-mini),d10,thực thể,thiếu,utf-8 | CONCEPT
+LLM (gpt-4o-mini),d11,thực thể,thiếu,information significant score | METHOD
+LLM (gpt-4o-mini),d11,thực thể,thiếu,rút trích | TASK
+LLM (gpt-4o-mini),d11,thực thể,thiếu,độ chính xác | METRIC
+LLM (gpt-4o-mini),d11,thực thể,thiếu,độ đo cục bộ | CONCEPT
+LLM (gpt-4o-mini),d11,thực thể,thiếu,độ đo toàn cục | CONCEPT
+LLM (gpt-4o-mini),d12,thực thể,thiếu,cây phân cấp ngữ nghĩa | CONCEPT
+LLM (gpt-4o-mini),d12,thực thể,thiếu,lớp khái niệm | CONCEPT
+LLM (gpt-4o-mini),d12,thực thể,thiếu,vietlex | DATASET
+LLM (gpt-4o-mini),d12,thực thể,thiếu,độ tương tự ngữ nghĩa | CONCEPT
+LLM (gpt-4o-mini),d13,thực thể,thiếu,danh từ riêng | CONCEPT
+LLM (gpt-4o-mini),d13,thực thể,thiếu,phân loại danh từ riêng | TASK
+LLM (gpt-4o-mini),d14,thực thể,thiếu,bề mặt quyết định | CONCEPT
+LLM (gpt-4o-mini),d14,thực thể,thiếu,mặt phẳng quyết định | CONCEPT
+LLM (gpt-4o-mini),d14,thực thể,thiếu,svm đa nhân | METHOD
+LLM (gpt-4o-mini),d15,thực thể,thiếu,cosine | METHOD
+LLM (gpt-4o-mini),d15,thực thể,thiếu,tần suất chủ đề | CONCEPT
+LLM (gpt-4o-mini),d15,thực thể,thiếu,độ chính xác | METRIC
+LLM (gpt-4o-mini),d15,thực thể,thiếu,độ tương đồng | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thiếu,cls | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thiếu,sep | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thiếu,tokenizer | CONCEPT
+LLM (gpt-4o-mini),d16,thực thể,thiếu,từ phụ | CONCEPT
+LLM (gpt-4o-mini),d17,thực thể,thiếu,bộ mã hóa ngữ cảnh | CONCEPT
+LLM (gpt-4o-mini),d17,thực thể,thiếu,fine-tuning | CONCEPT
+LLM (gpt-4o-mini),d17,thực thể,thiếu,self-attention | CONCEPT
+LLM (gpt-4o-mini),d17,thực thể,thiếu,tokenizer | CONCEPT
+LLM (gpt-4o-mini),d18,thực thể,thiếu,học máy | CONCEPT
+LLM (gpt-4o-mini),d18,thực thể,thiếu,vector đặc trưng | CONCEPT
+LLM (gpt-4o-mini),d19,thực thể,thiếu,co giãn | CONCEPT
+LLM (gpt-4o-mini),d19,thực thể,thiếu,kiểm tra chéo | CONCEPT
+LLM (gpt-4o-mini),d19,thực thể,thiếu,tiền xử lí dữ liệu | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thiếu,mạng nơ-ron thông thường | CONCEPT
+LLM (gpt-4o-mini),d20,thực thể,thiếu,xử lý ngôn ngữ tự nhiên | CONCEPT
+LLM (gpt-4o-mini),d21,thực thể,thiếu,cosine | METHOD
+LLM (gpt-4o-mini),d21,thực thể,thiếu,không gian véc-tơ | CONCEPT
+LLM (gpt-4o-mini),d21,thực thể,thiếu,độ đo sự tương đồng | CONCEPT
+LLM (gpt-4o-mini),d22,thực thể,thiếu,cnn | DATASET
+LLM (gpt-4o-mini),d22,thực thể,thiếu,độ chính xác | METRIC
+LLM (gpt-4o-mini),d23,thực thể,thiếu,bộ giải mã | CONCEPT
+LLM (gpt-4o-mini),d23,thực thể,thiếu,xác suất có điều kiện | CONCEPT
+LLM (gpt-4o-mini),d24,thực thể,thiếu,ct-bd-dn | METHOD
+LLM (gpt-4o-mini),d24,thực thể,thiếu,cấu trúc ngữ đoạn | CONCEPT
+LLM (gpt-4o-mini),d24,thực thể,thiếu,từ loại | CONCEPT
+LLM (gpt-4o-mini),d25,thực thể,thiếu,phương pháp đồ thị | CONCEPT
+LLM (gpt-4o-mini),d25,thực thể,thiếu,số câu trích đúng | METRIC
+LLM (gpt-4o-mini),d25,thực thể,thiếu,tóm tắt văn bản | TASK
+LLM (gpt-4o-mini),d25,thực thể,thiếu,độ tương đồng | CONCEPT
+LLM (gpt-4o-mini),d26,thực thể,thiếu,nhận dạng tiếng nói liên tục | TASK
+LLM (gpt-4o-mini),d26,thực thể,thiếu,nhận dạng từ liên tục | TASK
+LLM (gpt-4o-mini),d26,thực thể,thiếu,nhận dạng từ rời rạc | TASK
+LLM (gpt-4o-mini),d27,thực thể,thiếu,charniak | METHOD
+LLM (gpt-4o-mini),d27,thực thể,thiếu,luật cú pháp | CONCEPT
+LLM (gpt-4o-mini),d28,thực thể,thiếu,phân cụm | TASK
+LLM (gpt-4o-mini),d28,thực thể,thiếu,vcl | DATASET
+LLM (gpt-4o-mini),d28,thực thể,thiếu,verbnet | DATASET
+LLM (gpt-4o-mini),d28,thực thể,thiếu,viverb-net | DATASET
+LLM (gpt-4o-mini),d28,thực thể,thiếu,vị từ ngữ nghĩa | CONCEPT
+LLM (gpt-4o-mini),d29,thực thể,thiếu,xử lý ngôn ngữ tự nhiên | CONCEPT
+LLM (gpt-4o-mini),d30,thực thể,thiếu,phân tích cú pháp phụ thuộc | TASK
+LLM (gpt-4o-mini),d30,thực thể,thiếu,ud | DATASET
+LLM (gpt-4o-mini),d30,thực thể,thiếu,xử lí ngôn ngữ tự nhiên và tiếng nói tiếng việt | ORG
+LLM (gpt-4o-mini),d01,quan hệ,thừa,1180 phụ đề | đánh_giá_trên | trung tính
+LLM (gpt-4o-mini),d01,quan hệ,thừa,2952 phụ đề | đánh_giá_trên | tiêu cực
+LLM (gpt-4o-mini),d01,quan hệ,thừa,3048 phụ đề | đánh_giá_trên | tích cực
+LLM (gpt-4o-mini),d01,quan hệ,thừa,phụ đề tiếng việt | thuộc_về | youtube
+LLM (gpt-4o-mini),d02,quan hệ,thừa,các đặc trưng | thành_phần_của | phân lớp khách quan tiếng việt
+LLM (gpt-4o-mini),d02,quan hệ,thừa,mem | sử_dụng | các đặc trưng
+LLM (gpt-4o-mini),d02,quan hệ,thừa,mẫu cú pháp | thành_phần_của | các đặc trưng
+LLM (gpt-4o-mini),d02,quan hệ,thừa,mẫu từ loại | thành_phần_của | các đặc trưng
+LLM (gpt-4o-mini),d02,quan hệ,thừa,nb | sử_dụng | phân loại chủ quan
+LLM (gpt-4o-mini),d02,quan hệ,thừa,phân loại chủ quan | đánh_giá_trên | độ chính xác
+LLM (gpt-4o-mini),d02,quan hệ,thừa,phương pháp thống kê mới | cải_tiến | phân lớp khách quan tiếng việt
+LLM (gpt-4o-mini),d02,quan hệ,thừa,phương pháp thống kê mới | đề_xuất | các đặc trưng
+LLM (gpt-4o-mini),d02,quan hệ,thừa,phương pháp trích đặc trưng ngôn ngữ | cải_tiến | phân tích chủ quan
+LLM (gpt-4o-mini),d02,quan hệ,thừa,svm | sử_dụng | phân loại chủ quan
+LLM (gpt-4o-mini),d02,quan hệ,thừa,độ chính xác | liên_quan_đến | phân loại chủ quan
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bert | giải_quyết | dữ liệu
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bài báo | cải_tiến | bert
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bài báo | cải_tiến | knn
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bài báo | cải_tiến | lstm
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bài báo | liên_quan_đến | dữ liệu
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bài báo | sử_dụng | fastapi
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bài báo | sử_dụng | reactjs
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bài báo | tác_giả_của | bộ dữ liệu
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bài báo | tác_giả_của | phân tích dữ liệu
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bài báo | tác_giả_của | thu thập dữ liệu
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bài báo | đề_xuất | bert
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bài báo | đề_xuất | bộ dữ liệu
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bộ dữ liệu | huấn_luyện_trên | selenium
+LLM (gpt-4o-mini),d03,quan hệ,thừa,bộ dữ liệu | đánh_giá_trên | bài toán phân tích thái độ người dùng
+LLM (gpt-4o-mini),d04,quan hệ,thừa,bilstm-cnn | cải_tiến | cnn
+LLM (gpt-4o-mini),d04,quan hệ,thừa,bilstm-cnn | sử_dụng | lstm
+LLM (gpt-4o-mini),d04,quan hệ,thừa,cnn | sử_dụng | word2vec3
+LLM (gpt-4o-mini),d04,quan hệ,thừa,lstm | sử_dụng | word2vec3
+LLM (gpt-4o-mini),d04,quan hệ,thừa,naïve bayers | sử_dụng | grid search
+LLM (gpt-4o-mini),d04,quan hệ,thừa,neural network | sử_dụng | grid search
+LLM (gpt-4o-mini),d04,quan hệ,thừa,svm | sử_dụng | grid search
+LLM (gpt-4o-mini),d06,quan hệ,thừa,bert | giải_quyết | câu trả lời
+LLM (gpt-4o-mini),d06,quan hệ,thừa,bert | sử_dụng | câu hỏi
+LLM (gpt-4o-mini),d06,quan hệ,thừa,bert | sử_dụng | position embedding
+LLM (gpt-4o-mini),d06,quan hệ,thừa,bert | sử_dụng | segment embeddings
+LLM (gpt-4o-mini),d06,quan hệ,thừa,bert | sử_dụng | token embedding
+LLM (gpt-4o-mini),d06,quan hệ,thừa,bert | sử_dụng | đoạn văn bản
+LLM (gpt-4o-mini),d06,quan hệ,thừa,câu trả lời | liên_quan_đến | câu hỏi
+LLM (gpt-4o-mini),d06,quan hệ,thừa,câu trả lời | liên_quan_đến | đoạn văn bản
+LLM (gpt-4o-mini),d06,quan hệ,thừa,đầu ra | thành_phần_của | bert
+LLM (gpt-4o-mini),d06,quan hệ,thừa,đầu vào | thành_phần_của | bert
+LLM (gpt-4o-mini),d06,quan hệ,thừa,độ chính xác | liên_quan_đến | câu trả lời
+LLM (gpt-4o-mini),d07,quan hệ,thừa,cc.vi.300.bin15 | thuộc_về | fasttext
+LLM (gpt-4o-mini),d07,quan hệ,thừa,fasttext | huấn_luyện_trên | 157 ngôn ngữ
+LLM (gpt-4o-mini),d07,quan hệ,thừa,huggingface | thuộc_về | phobert
+LLM (gpt-4o-mini),d07,quan hệ,thừa,ml-chatbot | sử_dụng | bert-base-multilingual-cased
+LLM (gpt-4o-mini),d07,quan hệ,thừa,ml-chatbot | sử_dụng | cc.vi.300.bin15
+LLM (gpt-4o-mini),d07,quan hệ,thừa,phobert | đánh_giá_trên | ml-chatbot
+LLM (gpt-4o-mini),d08,quan hệ,thừa,cặp câu hỏi trùng lặp | liên_quan_đến | hệ thống
+LLM (gpt-4o-mini),d08,quan hệ,thừa,mô hình | huấn_luyện_trên | tập dữ liệu kiểm tra
+LLM (gpt-4o-mini),d08,quan hệ,thừa,tập dữ liệu huấn luyện | liên_quan_đến | hệ thống
+LLM (gpt-4o-mini),d08,quan hệ,thừa,tập dữ liệu kiểm tra | thuộc_về | cặp câu hỏi
+LLM (gpt-4o-mini),d08,quan hệ,thừa,tập dữ liệu kiểm tra | thuộc_về | hệ thống
+LLM (gpt-4o-mini),d09,quan hệ,thừa,hệ thống nhận dạng tên riêng | giải_quyết | nhận dạng thực thể
+LLM (gpt-4o-mini),d09,quan hệ,thừa,hệ thống nhận dạng tên riêng | thành_phần_của | hệ thống huấn luyện
+LLM (gpt-4o-mini),d10,quan hệ,thừa,d1 | sử_dụng | tạo các từ điển và tập luật
+LLM (gpt-4o-mini),d10,quan hệ,thừa,d2 | huấn_luyện_trên | d1
+LLM (gpt-4o-mini),d10,quan hệ,thừa,d2 | liên_quan_đến | kiểm tra
+LLM (gpt-4o-mini),d11,quan hệ,thừa,makoto | liên_quan_đến | quan niệm thông thường
+LLM (gpt-4o-mini),d11,quan hệ,thừa,tf.idf | cải_tiến | độ đo cục bộ và toàn cục
+LLM (gpt-4o-mini),d12,quan hệ,thừa,con mèo | thuộc_về | animal
+LLM (gpt-4o-mini),d12,quan hệ,thừa,con trai | thuộc_về | person
+LLM (gpt-4o-mini),d12,quan hệ,thừa,công dân | thuộc_về | person
+LLM (gpt-4o-mini),d12,quan hệ,thừa,nông dân | thuộc_về | person
+LLM (gpt-4o-mini),d13,quan hệ,thừa,huế | thuộc_về | địa danh
+LLM (gpt-4o-mini),d13,quan hệ,thừa,hà nội | thuộc_về | địa danh
+LLM (gpt-4o-mini),d13,quan hệ,thừa,maximum matching | sử_dụng | tập hợp từ vựng
+LLM (gpt-4o-mini),d13,quan hệ,thừa,maximum matching | sử_dụng | từ điển tiếng việt
+LLM (gpt-4o-mini),d13,quan hệ,thừa,nguyễn hoàng | thuộc_về | tên người
+LLM (gpt-4o-mini),d13,quan hệ,thừa,trần hưng đạo | thuộc_về | tên người
+LLM (gpt-4o-mini),d13,quan hệ,thừa,võ nguyên giáp | thuộc_về | tên người
+LLM (gpt-4o-mini),d13,quan hệ,thừa,đà nẵng | thuộc_về | địa danh
+LLM (gpt-4o-mini),d14,quan hệ,thừa,mô hình phân loại svm đa nhân | đánh_giá_trên | svm cổ điển
+LLM (gpt-4o-mini),d14,quan hệ,thừa,svm | cải_tiến | mô hình phân loại svm đa nhân
+LLM (gpt-4o-mini),d14,quan hệ,thừa,svm | liên_quan_đến | kho ngữ liệu văn bản
+LLM (gpt-4o-mini),d14,quan hệ,thừa,điểm dữ liệu | thành_phần_của | tập huấn luyện
+LLM (gpt-4o-mini),d15,quan hệ,thừa,hệ số cao nhất | liên_quan_đến | tài liệu văn bản
+LLM (gpt-4o-mini),d15,quan hệ,thừa,hệ thống phân loại | liên_quan_đến | phân loại văn bản
+LLM (gpt-4o-mini),d15,quan hệ,thừa,tài liệu văn bản | thuộc_về | thể loại
+LLM (gpt-4o-mini),d15,quan hệ,thừa,tỉ lệ trung bình độ chính xác | đánh_giá_trên | dữ liệu mẫu
+LLM (gpt-4o-mini),d16,quan hệ,thừa,bpe | sử_dụng | mã hóa
+LLM (gpt-4o-mini),d16,quan hệ,thừa,phobert | huấn_luyện_trên | tokenizer
+LLM (gpt-4o-mini),d16,quan hệ,thừa,rdrsegmenter | sử_dụng | vncorenlp
+LLM (gpt-4o-mini),d16,quan hệ,thừa,softmax | liên_quan_đến | c
+LLM (gpt-4o-mini),d16,quan hệ,thừa,softmax | liên_quan_đến | giá trị
+LLM (gpt-4o-mini),d16,quan hệ,thừa,softmax | liên_quan_đến | vectơ
+LLM (gpt-4o-mini),d16,quan hệ,thừa,softmax | liên_quan_đến | đầu vào
+LLM (gpt-4o-mini),d16,quan hệ,thừa,softmax | sử_dụng | xác suất
+LLM (gpt-4o-mini),d16,quan hệ,thừa,vncorenlp | sử_dụng | rdrsegmenter
+LLM (gpt-4o-mini),d17,quan hệ,thừa,classification token | là_một | token đặc biệt
+LLM (gpt-4o-mini),d17,quan hệ,thừa,phobert | cải_tiến | biểu diễn ngữ nghĩa
+LLM (gpt-4o-mini),d17,quan hệ,thừa,phobert | liên_quan_đến | mô hình phân loại
+LLM (gpt-4o-mini),d17,quan hệ,thừa,phobert | đề_xuất | mô hình phân loại
+LLM (gpt-4o-mini),d17,quan hệ,thừa,tokenizer | thuộc_về | phobert
+LLM (gpt-4o-mini),d18,quan hệ,thừa,n-grams | liên_quan_đến | mẫu ngôn ngữ
+LLM (gpt-4o-mini),d18,quan hệ,thừa,n-grams | liên_quan_đến | ngữ cảnh
+LLM (gpt-4o-mini),d18,quan hệ,thừa,n-grams | liên_quan_đến | thuật toán học máy
+LLM (gpt-4o-mini),d18,quan hệ,thừa,n-grams | sử_dụng | phân loại câu
+LLM (gpt-4o-mini),d18,quan hệ,thừa,n-grams | sử_dụng | xử lý ngôn ngữ tự nhiên
+LLM (gpt-4o-mini),d19,quan hệ,thừa,biến đổi dữ liệu | cải_tiến | dữ liệu
+LLM (gpt-4o-mini),d19,quan hệ,thừa,biến đổi dữ liệu | sử_dụng | co giãn
+LLM (gpt-4o-mini),d19,quan hệ,thừa,dữ liệu | cải_tiến | co giãn
+LLM (gpt-4o-mini),d19,quan hệ,thừa,dữ liệu | thuộc_về | vector
+LLM (gpt-4o-mini),d19,quan hệ,thừa,hàm hạt nhân | thuộc_về | phân lớp
+LLM (gpt-4o-mini),d19,quan hệ,thừa,kiểm tra chéo | sử_dụng | tập mẫu
+LLM (gpt-4o-mini),d19,quan hệ,thừa,thuộc tính | liên_quan_đến | dữ liệu
+LLM (gpt-4o-mini),d19,quan hệ,thừa,tiền xử lí dữ liệu | cải_tiến | dữ liệu
+LLM (gpt-4o-mini),d19,quan hệ,thừa,tập mẫu | thuộc_về | huấn luyện
+LLM (gpt-4o-mini),d19,quan hệ,thừa,độ chính xác | liên_quan_đến | phân lớp
+LLM (gpt-4o-mini),d20,quan hệ,thừa,dữ liệu đầu vào | là_một | chuỗi liên tục
+LLM (gpt-4o-mini),d20,quan hệ,thừa,kết quả output | là_một | kết quả
+LLM (gpt-4o-mini),d20,quan hệ,thừa,rnn | giải_quyết | ngôn ngữ tự nhiên
+LLM (gpt-4o-mini),d20,quan hệ,thừa,rnn | là_một | mạng nơ-ron hồi quy
+LLM (gpt-4o-mini),d20,quan hệ,thừa,rnn | sử_dụng | dữ liệu đầu vào
+LLM (gpt-4o-mini),d20,quan hệ,thừa,thời điểm (t+1 | liên_quan_đến | kết quả output
+LLM (gpt-4o-mini),d20,quan hệ,thừa,thời điểm t | liên_quan_đến | kết quả output
+LLM (gpt-4o-mini),d21,quan hệ,thừa,góc | liên_quan_đến | véc-tơ
+LLM (gpt-4o-mini),d21,quan hệ,thừa,tài liệu | thuộc_về | cơ sở dữ liệu
+LLM (gpt-4o-mini),d21,quan hệ,thừa,tài liệu kiểm tra | so_sánh_với | tài liệu
+LLM (gpt-4o-mini),d21,quan hệ,thừa,tài liệu kiểm tra | sử_dụng | véc-tơ
+LLM (gpt-4o-mini),d21,quan hệ,thừa,độ đo cosine | đánh_giá_trên | sự tương đồng giữa các văn bản
+LLM (gpt-4o-mini),d22,quan hệ,thừa,baomoi | thuộc_về | bài báo
+LLM (gpt-4o-mini),d22,quan hệ,thừa,bài báo | liên_quan_đến | câu nổi bật
+LLM (gpt-4o-mini),d22,quan hệ,thừa,cnn/daily mail | thuộc_về | bài báo
+LLM (gpt-4o-mini),d22,quan hệ,thừa,câu nổi bật | liên_quan_đến | đánh giá độ chính xác
+LLM (gpt-4o-mini),d23,quan hệ,thừa,alexander m. rush | tác_giả_của | beam search optimization
+LLM (gpt-4o-mini),d23,quan hệ,thừa,beam search | thuộc_về | sequence-to-sequence
+LLM (gpt-4o-mini),d23,quan hệ,thừa,beam search optimization | đề_xuất | beam search
+LLM (gpt-4o-mini),d23,quan hệ,thừa,sam wiseman | tác_giả_của | beam search optimization
+LLM (gpt-4o-mini),d24,quan hệ,thừa,ct-bd-dn | thành_phần_của | con
+LLM (gpt-4o-mini),d24,quan hệ,thừa,ct-bd-dn | thành_phần_của | u
+LLM (gpt-4o-mini),d24,quan hệ,thừa,luận án | đề_xuất | chiến lược tìm kiếm
+LLM (gpt-4o-mini),d24,quan hệ,thừa,ngữ đoạn | thuộc_về | hành động
+LLM (gpt-4o-mini),d24,quan hệ,thừa,ngữ đoạn | thuộc_về | quá trình
+LLM (gpt-4o-mini),d24,quan hệ,thừa,ngữ đoạn | thuộc_về | trạng thái
+LLM (gpt-4o-mini),d24,quan hệ,thừa,yếu tố tiền ngữ | sử_dụng | heuristic
+LLM (gpt-4o-mini),d24,quan hệ,thừa,yếu tố tiền ngữ | sử_dụng | ràng buộc
+LLM (gpt-4o-mini),d24,quan hệ,thừa,đại từ hồi chỉ | liên_quan_đến | yếu tố tiền ngữ
+LLM (gpt-4o-mini),d25,quan hệ,thừa,lexrank | so_sánh_với | textrank
+LLM (gpt-4o-mini),d26,quan hệ,thừa,hệ thống nhận dạng tiếng nói liên tục | thành_phần_của | hệ thống nhận dạng có kích thước từ điển nhỏ
+LLM (gpt-4o-mini),d26,quan hệ,thừa,hệ thống nhận dạng tiếng nói liên tục | thành_phần_của | hệ thống nhận dạng từ liên tục
+LLM (gpt-4o-mini),d26,quan hệ,thừa,hệ thống nhận dạng tiếng nói liên tục | thành_phần_của | hệ thống nhận dạng với kích thước từ điển trung bình hoặc lớn
+LLM (gpt-4o-mini),d26,quan hệ,thừa,nhận dạng tiếng nói | liên_quan_đến | sinh lý học
+LLM (gpt-4o-mini),d26,quan hệ,thừa,nhận dạng tiếng nói | liên_quan_đến | tâm lý học ứng dụng
+LLM (gpt-4o-mini),d26,quan hệ,thừa,nhận dạng tiếng nói | liên_quan_đến | vật lý
+LLM (gpt-4o-mini),d27,quan hệ,thừa,collins | tác_giả_của | mô hình của collins
+LLM (gpt-4o-mini),d27,quan hệ,thừa,mô hình của collins | giải_quyết | thành phần trung tâm
+LLM (gpt-4o-mini),d28,quan hệ,thừa,cụm động từ | cải_tiến | mạng động từ
+LLM (gpt-4o-mini),d28,quan hệ,thừa,mạng động từ | cải_tiến | mô hình biểu diễn
+LLM (gpt-4o-mini),d28,quan hệ,thừa,mạng động từ | cải_tiến | phân tích ngữnghĩa
+LLM (gpt-4o-mini),d28,quan hệ,thừa,mạng động từ | liên_quan_đến | tiếng việt
+LLM (gpt-4o-mini),d28,quan hệ,thừa,verb-net | giải_quyết | phân loại và nhóm các động từ
+LLM (gpt-4o-mini),d28,quan hệ,thừa,verb-net | sử_dụng | vcl
+LLM (gpt-4o-mini),d29,quan hệ,thừa,cnn | giải_quyết | phân loại câu
+LLM (gpt-4o-mini),d29,quan hệ,thừa,cnn | liên_quan_đến | thị giác máy tính
+LLM (gpt-4o-mini),d29,quan hệ,thừa,cnn | sử_dụng | học sâu
+LLM (gpt-4o-mini),d29,quan hệ,thừa,cnn | đánh_giá_trên | hiệu suất
+LLM (gpt-4o-mini),d29,quan hệ,thừa,cnn | đề_xuất | phân loại câu
+LLM (gpt-4o-mini),d29,quan hệ,thừa,facebook | thuộc_về | thị giác máy tính
+LLM (gpt-4o-mini),d29,quan hệ,thừa,mạng nơ-ron tích chập | là_một | cnn
+LLM (gpt-4o-mini),d30,quan hệ,thừa,kho ngữ liệu | cải_tiến | độ chính xác
+LLM (gpt-4o-mini),d30,quan hệ,thừa,kho ngữ liệu | cải_tiến | độ đồng thuận
+LLM (gpt-4o-mini),d30,quan hệ,thừa,kho ngữ liệu | sử_dụng | vlsp 2020
+LLM (gpt-4o-mini),d30,quan hệ,thừa,kho ngữ liệu | thuộc_về | các bài báo điện tử
+LLM (gpt-4o-mini),d30,quan hệ,thừa,kho ngữ liệu | thuộc_về | github
+LLM (gpt-4o-mini),d30,quan hệ,thừa,kho ngữ liệu | thuộc_về | hoàng tử bé
+LLM (gpt-4o-mini),d30,quan hệ,thừa,kho ngữ liệu | thuộc_về | viettreebank
+LLM (gpt-4o-mini),d30,quan hệ,thừa,kho ngữ liệu | thuộc_về | đánh giá dịch vụ
+LLM (gpt-4o-mini),d30,quan hệ,thừa,kho ngữ liệu phụ thuộc | cải_tiến | kho ngữ liệu
+LLM (gpt-4o-mini),d30,quan hệ,thừa,ngữ liệu | liên_quan_đến | chú giải
+LLM (gpt-4o-mini),d30,quan hệ,thừa,ngữ liệu | liên_quan_đến | cú pháp phụ thuộc
+LLM (gpt-4o-mini),d30,quan hệ,thừa,ngữ liệu | đánh_giá_trên | 91%
+LLM (gpt-4o-mini),d30,quan hệ,thừa,ngữ liệu | đánh_giá_trên | độ chính xác và tin cậy cao
+LLM (gpt-4o-mini),d30,quan hệ,thừa,tài liệu hướng dẫn | thành_phần_của | kho ngữ liệu
+LLM (gpt-4o-mini),d30,quan hệ,thừa,viettreebank | thành_phần_của | kho ngữ liệu
+LLM (gpt-4o-mini),d02,quan hệ,thiếu,mem | giải_quyết | phân tích chủ quan
+LLM (gpt-4o-mini),d02,quan hệ,thiếu,mem | đánh_giá_trên | độ chính xác
+LLM (gpt-4o-mini),d02,quan hệ,thiếu,nb | giải_quyết | phân loại chủ quan
+LLM (gpt-4o-mini),d02,quan hệ,thiếu,svm | giải_quyết | phân loại chủ quan
+LLM (gpt-4o-mini),d02,quan hệ,thiếu,svm | đánh_giá_trên | độ chính xác
+LLM (gpt-4o-mini),d03,quan hệ,thiếu,bert | giải_quyết | phân tích thái độ người dùng
+LLM (gpt-4o-mini),d03,quan hệ,thiếu,bert | so_sánh_với | knn
+LLM (gpt-4o-mini),d03,quan hệ,thiếu,bert | so_sánh_với | lstm
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,bilstm-cnn | sử_dụng | adam
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,bilstm-cnn | sử_dụng | relu
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,cnn | là_một | học sâu
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,cnn | sử_dụng | word2vec
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,lstm | sử_dụng | word2vec
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,lstm | thành_phần_của | bilstm-cnn
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,lớp tích chập | thành_phần_của | bilstm-cnn
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,lớp tích chập | thành_phần_của | cnn
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,naïve bayers | là_một | máy học truyền thống
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,neural network | là_một | máy học truyền thống
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,svm | là_một | máy học truyền thống
+LLM (gpt-4o-mini),d04,quan hệ,thiếu,word2vec | là_một | nhúng từ
+LLM (gpt-4o-mini),d06,quan hệ,thiếu,bert | giải_quyết | trích xuất câu trả lời
+LLM (gpt-4o-mini),d06,quan hệ,thiếu,position embedding | thành_phần_của | bert
+LLM (gpt-4o-mini),d06,quan hệ,thiếu,segment embeddings | thành_phần_của | bert
+LLM (gpt-4o-mini),d06,quan hệ,thiếu,token embedding | thành_phần_của | bert
+LLM (gpt-4o-mini),d07,quan hệ,thiếu,bert | là_một | mô hình tiền huấn luyện
+LLM (gpt-4o-mini),d07,quan hệ,thiếu,bert-base-multilingual-cased | là_một | bert
+LLM (gpt-4o-mini),d07,quan hệ,thiếu,cc.vi.300.bin | là_một | fasttext
+LLM (gpt-4o-mini),d07,quan hệ,thiếu,fasttext | là_một | mô hình tiền huấn luyện
+LLM (gpt-4o-mini),d07,quan hệ,thiếu,ml-chatbot | sử_dụng | cc.vi.300.bin
+LLM (gpt-4o-mini),d07,quan hệ,thiếu,phobert | so_sánh_với | bert
+LLM (gpt-4o-mini),d07,quan hệ,thiếu,phobert | so_sánh_với | fasttext
+LLM (gpt-4o-mini),d11,quan hệ,thiếu,tf.idf | so_sánh_với | information significant score
+LLM (gpt-4o-mini),d11,quan hệ,thiếu,độ đo cục bộ | thành_phần_của | tf.idf
+LLM (gpt-4o-mini),d11,quan hệ,thiếu,độ đo toàn cục | thành_phần_của | tf.idf
+LLM (gpt-4o-mini),d12,quan hệ,thiếu,animal | là_một | lớp khái niệm
+LLM (gpt-4o-mini),d12,quan hệ,thiếu,animal | thành_phần_của | cây phân cấp ngữ nghĩa
+LLM (gpt-4o-mini),d12,quan hệ,thiếu,person | là_một | lớp khái niệm
+LLM (gpt-4o-mini),d12,quan hệ,thiếu,person | thành_phần_của | cây phân cấp ngữ nghĩa
+LLM (gpt-4o-mini),d12,quan hệ,thiếu,độ tương tự ngữ nghĩa | sử_dụng | cây phân cấp ngữ nghĩa
+LLM (gpt-4o-mini),d13,quan hệ,thiếu,maximum matching | giải_quyết | phân đoạn từ
+LLM (gpt-4o-mini),d13,quan hệ,thiếu,tên người | là_một | danh từ riêng
+LLM (gpt-4o-mini),d13,quan hệ,thiếu,địa danh | là_một | danh từ riêng
+LLM (gpt-4o-mini),d14,quan hệ,thiếu,bề mặt quyết định | sử_dụng | vectơ hỗ trợ
+LLM (gpt-4o-mini),d14,quan hệ,thiếu,svm đa nhân | cải_tiến | svm
+LLM (gpt-4o-mini),d14,quan hệ,thiếu,svm đa nhân | so_sánh_với | svm
+LLM (gpt-4o-mini),d14,quan hệ,thiếu,svm đa nhân | đánh_giá_trên | độ chính xác
+LLM (gpt-4o-mini),d15,quan hệ,thiếu,cosine | giải_quyết | phân loại văn bản
+LLM (gpt-4o-mini),d15,quan hệ,thiếu,cosine | liên_quan_đến | độ tương đồng
+LLM (gpt-4o-mini),d15,quan hệ,thiếu,cosine | so_sánh_với | tần suất chủ đề
+LLM (gpt-4o-mini),d16,quan hệ,thiếu,bpe | liên_quan_đến | từ phụ
+LLM (gpt-4o-mini),d16,quan hệ,thiếu,rdrsegmenter | thành_phần_của | vncorenlp
+LLM (gpt-4o-mini),d17,quan hệ,thiếu,classification token | thành_phần_của | phobert
+LLM (gpt-4o-mini),d17,quan hệ,thiếu,phobert | liên_quan_đến | biểu diễn ngữ nghĩa
+LLM (gpt-4o-mini),d17,quan hệ,thiếu,phobert | là_một | bộ mã hóa ngữ cảnh
+LLM (gpt-4o-mini),d17,quan hệ,thiếu,phobert | sử_dụng | self-attention
+LLM (gpt-4o-mini),d18,quan hệ,thiếu,học máy | giải_quyết | phân loại câu
+LLM (gpt-4o-mini),d18,quan hệ,thiếu,học máy | sử_dụng | vector đặc trưng
+LLM (gpt-4o-mini),d18,quan hệ,thiếu,n-grams | liên_quan_đến | đặc trưng ngữ nghĩa
+LLM (gpt-4o-mini),d18,quan hệ,thiếu,n-grams | thuộc_về | xử lý ngôn ngữ tự nhiên
+LLM (gpt-4o-mini),d18,quan hệ,thiếu,trigram | là_một | n-grams
+LLM (gpt-4o-mini),d19,quan hệ,thiếu,co giãn | thành_phần_của | tiền xử lí dữ liệu
+LLM (gpt-4o-mini),d19,quan hệ,thiếu,svm | sử_dụng | hàm hạt nhân
+LLM (gpt-4o-mini),d20,quan hệ,thiếu,mạng nơ-ron hồi quy | cải_tiến | mạng nơ-ron thông thường
+LLM (gpt-4o-mini),d21,quan hệ,thiếu,cosine | là_một | độ đo sự tương đồng
+LLM (gpt-4o-mini),d22,quan hệ,thiếu,cnn | thành_phần_của | cnn/daily mail
+LLM (gpt-4o-mini),d23,quan hệ,thiếu,alexander m. rush | đề_xuất | beam search optimization
+LLM (gpt-4o-mini),d23,quan hệ,thiếu,bộ giải mã | thành_phần_của | sequence-to-sequence
+LLM (gpt-4o-mini),d23,quan hệ,thiếu,sam wiseman | đề_xuất | beam search optimization
+LLM (gpt-4o-mini),d24,quan hệ,thiếu,yếu tố tiền ngữ | liên_quan_đến | đại từ hồi chỉ
+LLM (gpt-4o-mini),d25,quan hệ,thiếu,lexrank | sử_dụng | độ tương đồng
+LLM (gpt-4o-mini),d25,quan hệ,thiếu,lexrank | đánh_giá_trên | s30
+LLM (gpt-4o-mini),d25,quan hệ,thiếu,lexrank | đánh_giá_trên | số câu trích đúng
+LLM (gpt-4o-mini),d25,quan hệ,thiếu,phương pháp đồ thị | giải_quyết | tóm tắt văn bản
+LLM (gpt-4o-mini),d25,quan hệ,thiếu,textrank | so_sánh_với | lexrank
+LLM (gpt-4o-mini),d25,quan hệ,thiếu,textrank | sử_dụng | độ tương đồng
+LLM (gpt-4o-mini),d25,quan hệ,thiếu,textrank | đánh_giá_trên | số câu trích đúng
+LLM (gpt-4o-mini),d26,quan hệ,thiếu,nhận dạng từ liên tục | là_một | nhận dạng tiếng nói
+LLM (gpt-4o-mini),d26,quan hệ,thiếu,nhận dạng từ rời rạc | là_một | nhận dạng tiếng nói
+LLM (gpt-4o-mini),d27,quan hệ,thiếu,collins | cải_tiến | charniak
+LLM (gpt-4o-mini),d27,quan hệ,thiếu,collins | sử_dụng | thành phần trung tâm
+LLM (gpt-4o-mini),d28,quan hệ,thiếu,cụm động từ | thành_phần_của | viverb-net
+LLM (gpt-4o-mini),d28,quan hệ,thiếu,khung cú pháp | thành_phần_của | cụm động từ
+LLM (gpt-4o-mini),d28,quan hệ,thiếu,vai nghĩa | thành_phần_của | cụm động từ
+LLM (gpt-4o-mini),d28,quan hệ,thiếu,viverb-net | là_một | mạng động từ
+LLM (gpt-4o-mini),d28,quan hệ,thiếu,viverb-net | sử_dụng | vcl
+LLM (gpt-4o-mini),d28,quan hệ,thiếu,viverb-net | sử_dụng | verbnet
+LLM (gpt-4o-mini),d28,quan hệ,thiếu,vị từ ngữ nghĩa | thành_phần_của | cụm động từ
+LLM (gpt-4o-mini),d29,quan hệ,thiếu,mạng nơ-ron tích chập | giải_quyết | phân loại câu
+LLM (gpt-4o-mini),d29,quan hệ,thiếu,mạng nơ-ron tích chập | giải_quyết | phân loại hình ảnh
+LLM (gpt-4o-mini),d29,quan hệ,thiếu,mạng nơ-ron tích chập | giải_quyết | thị giác máy tính
+LLM (gpt-4o-mini),d29,quan hệ,thiếu,mạng nơ-ron tích chập | giải_quyết | xử lý ngôn ngữ tự nhiên
+LLM (gpt-4o-mini),d29,quan hệ,thiếu,mạng nơ-ron tích chập | là_một | học sâu
+LLM (gpt-4o-mini),d29,quan hệ,thiếu,phân loại câu | là_một | xử lý ngôn ngữ tự nhiên
+Luật (không LLM),d01,thực thể,thừa,youtube | METHOD
+Luật (không LLM),d02,thực thể,thừa,phân loại | TASK
+Luật (không LLM),d02,thực thể,thừa,đặc trưng | CONCEPT
+Luật (không LLM),d03,thực thể,thừa,api | CONCEPT
+Luật (không LLM),d03,thực thể,thừa,reactjs | METHOD
+Luật (không LLM),d04,thực thể,thừa,word2vec3 | METHOD
+Luật (không LLM),d06,thực thể,thừa,position embedding | METHOD
+Luật (không LLM),d06,thực thể,thừa,token embedding | METHOD
+Luật (không LLM),d06,thực thể,thừa,đặc trưng | CONCEPT
+Luật (không LLM),d07,thực thể,thừa,bert-base-multilingual-cased14 | METHOD
+Luật (không LLM),d07,thực thể,thừa,cc.vi.300.bin15 | TOOL
+Luật (không LLM),d07,thực thể,thừa,ml-chatbot | METHOD
+Luật (không LLM),d07,thực thể,thừa,n-gram | CONCEPT
+Luật (không LLM),d07,thực thể,thừa,tinh chỉnh | CONCEPT
+Luật (không LLM),d07,thực thể,thừa,tiền huấn luyện | CONCEPT
+Luật (không LLM),d10,thực thể,thừa,utf-8 | METHOD
+Luật (không LLM),d13,thực thể,thừa,nguyễn hoàng | PERSON
+Luật (không LLM),d13,thực thể,thừa,phân loại | TASK
+Luật (không LLM),d13,thực thể,thừa,trần hưng đạo | PERSON
+Luật (không LLM),d13,thực thể,thừa,võ nguyên giáp | PERSON
+Luật (không LLM),d14,thực thể,thừa,dữ liệu lớn | CONCEPT
+Luật (không LLM),d14,thực thể,thừa,phân loại | TASK
+Luật (không LLM),d15,thực thể,thừa,cosine | METRIC
+Luật (không LLM),d15,thực thể,thừa,phân loại | TASK
+Luật (không LLM),d15,thực thể,thừa,đặc trưng | CONCEPT
+Luật (không LLM),d16,thực thể,thừa,ai | CONCEPT
+Luật (không LLM),d16,thực thể,thừa,iot | METHOD
+Luật (không LLM),d16,thực thể,thừa,phân loại | TASK
+Luật (không LLM),d17,thực thể,thừa,phân loại | TASK
+Luật (không LLM),d18,thực thể,thừa,n-gram | CONCEPT
+Luật (không LLM),d18,thực thể,thừa,phân loại | TASK
+Luật (không LLM),d18,thực thể,thừa,đặc trưng | CONCEPT
+Luật (không LLM),d20,thực thể,thừa,mạng nơ-ron | CONCEPT
+Luật (không LLM),d20,thực thể,thừa,recurrent neural network | METHOD
+Luật (không LLM),d20,thực thể,thừa,rnn | METHOD
+Luật (không LLM),d21,thực thể,thừa,cosine | METRIC
+Luật (không LLM),d22,thực thể,thừa,cnn | METHOD
+Luật (không LLM),d22,thực thể,thừa,daily mail | METHOD
+Luật (không LLM),d23,thực thể,thừa,sam wiseman | METHOD
+Luật (không LLM),d26,thực thể,thừa,học máy | CONCEPT
+Luật (không LLM),d28,thực thể,thừa,phân loại | TASK
+Luật (không LLM),d28,thực thể,thừa,vcl | METHOD
+Luật (không LLM),d28,thực thể,thừa,verbnet | METHOD
+Luật (không LLM),d29,thực thể,thừa,cnn | METHOD
+Luật (không LLM),d29,thực thể,thừa,facebook | ORG
+Luật (không LLM),d29,thực thể,thừa,mạng nơ-ron | CONCEPT
+Luật (không LLM),d29,thực thể,thừa,phân loại | TASK
+Luật (không LLM),d29,thực thể,thừa,đặc trưng | CONCEPT
+Luật (không LLM),d30,thực thể,thừa,github2 | METHOD
+Luật (không LLM),d30,thực thể,thừa,ud | METHOD
+Luật (không LLM),d30,thực thể,thừa,vlsp 2020 | DATASET
+Luật (không LLM),d02,thực thể,thiếu,bigram | CONCEPT
+Luật (không LLM),d02,thực thể,thiếu,mẫu cú pháp | CONCEPT
+Luật (không LLM),d02,thực thể,thiếu,mẫu từ loại | CONCEPT
+Luật (không LLM),d02,thực thể,thiếu,nhãn từ loại | CONCEPT
+Luật (không LLM),d02,thực thể,thiếu,phân loại chủ quan | TASK
+Luật (không LLM),d02,thực thể,thiếu,phân lớp khách quan | TASK
+Luật (không LLM),d02,thực thể,thiếu,phân tích chủ quan | TASK
+Luật (không LLM),d02,thực thể,thiếu,unigram | CONCEPT
+Luật (không LLM),d02,thực thể,thiếu,độ chính xác | METRIC
+Luật (không LLM),d03,thực thể,thiếu,phân tích thái độ người dùng | TASK
+Luật (không LLM),d03,thực thể,thiếu,reactjs | TOOL
+Luật (không LLM),d03,thực thể,thiếu,selenium | TOOL
+Luật (không LLM),d04,thực thể,thiếu,adam | METHOD
+Luật (không LLM),d04,thực thể,thiếu,lớp tích chập | CONCEPT
+Luật (không LLM),d04,thực thể,thiếu,máy học truyền thống | CONCEPT
+Luật (không LLM),d04,thực thể,thiếu,naïve bayers | METHOD
+Luật (không LLM),d04,thực thể,thiếu,word2vec | METHOD
+Luật (không LLM),d06,thực thể,thiếu,position embedding | CONCEPT
+Luật (không LLM),d06,thực thể,thiếu,segment embeddings | CONCEPT
+Luật (không LLM),d06,thực thể,thiếu,token embedding | CONCEPT
+Luật (không LLM),d06,thực thể,thiếu,truy xuất | TASK
+Luật (không LLM),d06,thực thể,thiếu,trích xuất câu trả lời | TASK
+Luật (không LLM),d07,thực thể,thiếu,bert-base-multilingual-cased | METHOD
+Luật (không LLM),d07,thực thể,thiếu,cc.vi.300.bin | TOOL
+Luật (không LLM),d07,thực thể,thiếu,ml-chatbot | TOOL
+Luật (không LLM),d07,thực thể,thiếu,mô hình tiền huấn luyện | CONCEPT
+Luật (không LLM),d07,thực thể,thiếu,n-gram | METHOD
+Luật (không LLM),d08,thực thể,thiếu,câu hỏi trùng lặp | TASK
+Luật (không LLM),d09,thực thể,thiếu,gate | TOOL
+Luật (không LLM),d09,thực thể,thiếu,hệ thống nhận dạng thực thể trong văn bản tiếng việt phát triển trên mã nguồn mở gate | PAPER
+Luật (không LLM),d09,thực thể,thiếu,hệ thống nhận dạng thực thể trong văn bản tiếng việt sử dụng mô hình crf | PAPER
+Luật (không LLM),d09,thực thể,thiếu,nhận dạng thực thể định danh | TASK
+Luật (không LLM),d09,thực thể,thiếu,nhận dạng tên riêng | TASK
+Luật (không LLM),d10,thực thể,thiếu,d1 | DATASET
+Luật (không LLM),d10,thực thể,thiếu,d2 | DATASET
+Luật (không LLM),d10,thực thể,thiếu,thực thể định danh | CONCEPT
+Luật (không LLM),d10,thực thể,thiếu,utf-8 | CONCEPT
+Luật (không LLM),d11,thực thể,thiếu,makoto | PERSON
+Luật (không LLM),d11,thực thể,thiếu,rút trích | TASK
+Luật (không LLM),d11,thực thể,thiếu,độ chính xác | METRIC
+Luật (không LLM),d11,thực thể,thiếu,độ đo cục bộ | CONCEPT
+Luật (không LLM),d11,thực thể,thiếu,độ đo toàn cục | CONCEPT
+Luật (không LLM),d12,thực thể,thiếu,animal | CONCEPT
+Luật (không LLM),d12,thực thể,thiếu,cây phân cấp ngữ nghĩa | CONCEPT
+Luật (không LLM),d12,thực thể,thiếu,lớp khái niệm | CONCEPT
+Luật (không LLM),d12,thực thể,thiếu,person | CONCEPT
+Luật (không LLM),d12,thực thể,thiếu,vietlex | DATASET
+Luật (không LLM),d12,thực thể,thiếu,độ tương tự ngữ nghĩa | CONCEPT
+Luật (không LLM),d13,thực thể,thiếu,danh từ riêng | CONCEPT
+Luật (không LLM),d13,thực thể,thiếu,phân loại danh từ riêng | TASK
+Luật (không LLM),d13,thực thể,thiếu,phân đoạn từ | TASK
+Luật (không LLM),d13,thực thể,thiếu,tên người | CONCEPT
+Luật (không LLM),d13,thực thể,thiếu,địa danh | CONCEPT
+Luật (không LLM),d14,thực thể,thiếu,bề mặt quyết định | CONCEPT
+Luật (không LLM),d14,thực thể,thiếu,mặt phẳng quyết định | CONCEPT
+Luật (không LLM),d14,thực thể,thiếu,svm đa nhân | METHOD
+Luật (không LLM),d14,thực thể,thiếu,vectơ hỗ trợ | CONCEPT
+Luật (không LLM),d14,thực thể,thiếu,độ chính xác | METRIC
+Luật (không LLM),d15,thực thể,thiếu,cosine | METHOD
+Luật (không LLM),d15,thực thể,thiếu,tần suất chủ đề | CONCEPT
+Luật (không LLM),d15,thực thể,thiếu,độ chính xác | METRIC
+Luật (không LLM),d15,thực thể,thiếu,độ tương đồng | CONCEPT
+Luật (không LLM),d16,thực thể,thiếu,cls | CONCEPT
+Luật (không LLM),d16,thực thể,thiếu,sep | CONCEPT
+Luật (không LLM),d16,thực thể,thiếu,softmax | METHOD
+Luật (không LLM),d16,thực thể,thiếu,tokenizer | CONCEPT
+Luật (không LLM),d16,thực thể,thiếu,từ phụ | CONCEPT
+Luật (không LLM),d17,thực thể,thiếu,biểu diễn ngữ nghĩa | CONCEPT
+Luật (không LLM),d17,thực thể,thiếu,bộ mã hóa ngữ cảnh | CONCEPT
+Luật (không LLM),d17,thực thể,thiếu,classification token | CONCEPT
+Luật (không LLM),d17,thực thể,thiếu,tokenizer | CONCEPT
+Luật (không LLM),d18,thực thể,thiếu,bigram | CONCEPT
+Luật (không LLM),d18,thực thể,thiếu,n-grams | METHOD
+Luật (không LLM),d18,thực thể,thiếu,phân loại câu | TASK
+Luật (không LLM),d18,thực thể,thiếu,trigram | CONCEPT
+Luật (không LLM),d18,thực thể,thiếu,unigram | CONCEPT
+Luật (không LLM),d18,thực thể,thiếu,vector đặc trưng | CONCEPT
+Luật (không LLM),d18,thực thể,thiếu,đặc trưng ngữ nghĩa | CONCEPT
+Luật (không LLM),d19,thực thể,thiếu,co giãn | CONCEPT
+Luật (không LLM),d19,thực thể,thiếu,hàm hạt nhân | CONCEPT
+Luật (không LLM),d19,thực thể,thiếu,kiểm tra chéo | CONCEPT
+Luật (không LLM),d19,thực thể,thiếu,phân lớp | TASK
+Luật (không LLM),d19,thực thể,thiếu,tiền xử lí dữ liệu | CONCEPT
+Luật (không LLM),d19,thực thể,thiếu,độ chính xác | METRIC
+Luật (không LLM),d20,thực thể,thiếu,mạng nơ-ron hồi quy | METHOD
+Luật (không LLM),d20,thực thể,thiếu,mạng nơ-ron thông thường | CONCEPT
+Luật (không LLM),d21,thực thể,thiếu,cosine | METHOD
+Luật (không LLM),d21,thực thể,thiếu,không gian véc-tơ | CONCEPT
+Luật (không LLM),d21,thực thể,thiếu,độ đo sự tương đồng | CONCEPT
+Luật (không LLM),d22,thực thể,thiếu,baomoi | DATASET
+Luật (không LLM),d22,thực thể,thiếu,cnn | DATASET
+Luật (không LLM),d22,thực thể,thiếu,cnn/daily mail | DATASET
+Luật (không LLM),d22,thực thể,thiếu,độ chính xác | METRIC
+Luật (không LLM),d23,thực thể,thiếu,alexander m. rush | PERSON
+Luật (không LLM),d23,thực thể,thiếu,bộ giải mã | CONCEPT
+Luật (không LLM),d23,thực thể,thiếu,sam wiseman | PERSON
+Luật (không LLM),d23,thực thể,thiếu,xác suất có điều kiện | CONCEPT
+Luật (không LLM),d24,thực thể,thiếu,cấu trúc ngữ đoạn | CONCEPT
+Luật (không LLM),d24,thực thể,thiếu,heuristic | CONCEPT
+Luật (không LLM),d24,thực thể,thiếu,từ loại | CONCEPT
+Luật (không LLM),d24,thực thể,thiếu,yếu tố tiền ngữ | CONCEPT
+Luật (không LLM),d24,thực thể,thiếu,đại từ hồi chỉ | CONCEPT
+Luật (không LLM),d25,thực thể,thiếu,phương pháp đồ thị | CONCEPT
+Luật (không LLM),d25,thực thể,thiếu,s03 | DATASET
+Luật (không LLM),d25,thực thể,thiếu,s30 | DATASET
+Luật (không LLM),d25,thực thể,thiếu,số câu trích đúng | METRIC
+Luật (không LLM),d25,thực thể,thiếu,độ tương đồng | CONCEPT
+Luật (không LLM),d26,thực thể,thiếu,khoa học máy tính | CONCEPT
+Luật (không LLM),d26,thực thể,thiếu,lý thuyết thông tin | CONCEPT
+Luật (không LLM),d26,thực thể,thiếu,ngôn ngữ học | CONCEPT
+Luật (không LLM),d26,thực thể,thiếu,nhận dạng mẫu | CONCEPT
+Luật (không LLM),d26,thực thể,thiếu,nhận dạng tiếng nói | TASK
+Luật (không LLM),d26,thực thể,thiếu,nhận dạng tiếng nói liên tục | TASK
+Luật (không LLM),d26,thực thể,thiếu,nhận dạng từ liên tục | TASK
+Luật (không LLM),d26,thực thể,thiếu,nhận dạng từ rời rạc | TASK
+Luật (không LLM),d26,thực thể,thiếu,xử lý tín hiệu số | CONCEPT
+Luật (không LLM),d26,thực thể,thiếu,âm học | CONCEPT
+Luật (không LLM),d27,thực thể,thiếu,charniak | METHOD
+Luật (không LLM),d27,thực thể,thiếu,collins | PERSON
+Luật (không LLM),d27,thực thể,thiếu,luật cú pháp | CONCEPT
+Luật (không LLM),d27,thực thể,thiếu,thành phần trung tâm | CONCEPT
+Luật (không LLM),d28,thực thể,thiếu,cụm động từ | CONCEPT
+Luật (không LLM),d28,thực thể,thiếu,khung cú pháp | CONCEPT
+Luật (không LLM),d28,thực thể,thiếu,mạng động từ | CONCEPT
+Luật (không LLM),d28,thực thể,thiếu,phân tích ngữ nghĩa | TASK
+Luật (không LLM),d28,thực thể,thiếu,vai nghĩa | CONCEPT
+Luật (không LLM),d28,thực thể,thiếu,vcl | DATASET
+Luật (không LLM),d28,thực thể,thiếu,verbnet | DATASET
+Luật (không LLM),d28,thực thể,thiếu,viverb-net | DATASET
+Luật (không LLM),d28,thực thể,thiếu,vị từ ngữ nghĩa | CONCEPT
+Luật (không LLM),d29,thực thể,thiếu,mạng nơ-ron tích chập | METHOD
+Luật (không LLM),d29,thực thể,thiếu,phân loại câu | TASK
+Luật (không LLM),d29,thực thể,thiếu,phân loại hình ảnh | TASK
+Luật (không LLM),d29,thực thể,thiếu,thị giác máy tính | CONCEPT
+Luật (không LLM),d30,thực thể,thiếu,hoàng tử bé | DATASET
+Luật (không LLM),d30,thực thể,thiếu,phân tích cú pháp phụ thuộc | TASK
+Luật (không LLM),d30,thực thể,thiếu,ud | DATASET
+Luật (không LLM),d30,thực thể,thiếu,xử lí ngôn ngữ tự nhiên và tiếng nói tiếng việt | ORG
+Luật (không LLM),d30,thực thể,thiếu,độ đồng thuận | METRIC
+Luật (không LLM),d02,quan hệ,thừa,phân loại | liên_quan_đến | svm
+Luật (không LLM),d03,quan hệ,thừa,bert | liên_quan_đến | knn
+Luật (không LLM),d03,quan hệ,thừa,reactjs | liên_quan_đến | api
+Luật (không LLM),d04,quan hệ,thừa,học sâu | liên_quan_đến | cnn
+Luật (không LLM),d04,quan hệ,thừa,lstm | sử_dụng | nhúng từ
+Luật (không LLM),d04,quan hệ,thừa,neural network | liên_quan_đến | grid search
+Luật (không LLM),d04,quan hệ,thừa,nhúng từ | liên_quan_đến | word2vec3
+Luật (không LLM),d06,quan hệ,thừa,đặc trưng | liên_quan_đến | token embedding
+Luật (không LLM),d07,quan hệ,thừa,bert | liên_quan_đến | bert-base-multilingual-cased14
+Luật (không LLM),d07,quan hệ,thừa,bert-base-multilingual-cased14 | liên_quan_đến | tiền huấn luyện
+Luật (không LLM),d07,quan hệ,thừa,cc.vi.300.bin15 | liên_quan_đến | tiền huấn luyện
+Luật (không LLM),d07,quan hệ,thừa,facebook | liên_quan_đến | n-gram
+Luật (không LLM),d07,quan hệ,thừa,ml-chatbot | liên_quan_đến | tiền huấn luyện
+Luật (không LLM),d07,quan hệ,thừa,ml-chatbot | so_sánh_với | tinh chỉnh
+Luật (không LLM),d07,quan hệ,thừa,tinh chỉnh | liên_quan_đến | phobert
+Luật (không LLM),d07,quan hệ,thừa,tiền huấn luyện | liên_quan_đến | fasttext
+Luật (không LLM),d07,quan hệ,thừa,tiền huấn luyện | liên_quan_đến | huggingface
+Luật (không LLM),d09,quan hệ,thừa,crf | liên_quan_đến | nguyễn cẩm tú
+Luật (không LLM),d09,quan hệ,thừa,nguyễn cẩm tú | liên_quan_đến | nhận dạng thực thể
+Luật (không LLM),d09,quan hệ,thừa,nhận dạng thực thể | liên_quan_đến | crf
+Luật (không LLM),d11,quan hệ,thừa,tf.idf | liên_quan_đến | information significant score
+Luật (không LLM),d14,quan hệ,thừa,phân loại | liên_quan_đến | dữ liệu lớn
+Luật (không LLM),d14,quan hệ,thừa,phân loại | liên_quan_đến | svm
+Luật (không LLM),d14,quan hệ,thừa,svm | liên_quan_đến | phân loại
+Luật (không LLM),d15,quan hệ,thừa,cosine | liên_quan_đến | phân loại văn bản
+Luật (không LLM),d15,quan hệ,thừa,phân loại văn bản | sử_dụng | đặc trưng
+Luật (không LLM),d16,quan hệ,thừa,iot | sử_dụng | rdrsegmenter
+Luật (không LLM),d16,quan hệ,thừa,phân loại | liên_quan_đến | ai
+Luật (không LLM),d16,quan hệ,thừa,rdrsegmenter | liên_quan_đến | vncorenlp
+Luật (không LLM),d16,quan hệ,thừa,vncorenlp | giải_quyết | tách từ
+Luật (không LLM),d17,quan hệ,thừa,phobert | liên_quan_đến | phân loại
+Luật (không LLM),d17,quan hệ,thừa,phân loại | liên_quan_đến | phobert
+Luật (không LLM),d18,quan hệ,thừa,học máy | liên_quan_đến | phân loại
+Luật (không LLM),d18,quan hệ,thừa,phân loại | liên_quan_đến | đặc trưng
+Luật (không LLM),d20,quan hệ,thừa,mạng nơ-ron | liên_quan_đến | recurrent neural network
+Luật (không LLM),d20,quan hệ,thừa,mạng nơ-ron | liên_quan_đến | xử lý ngôn ngữ tự nhiên
+Luật (không LLM),d20,quan hệ,thừa,recurrent neural network | liên_quan_đến | rnn
+Luật (không LLM),d22,quan hệ,thừa,daily mail | liên_quan_đến | cnn
+Luật (không LLM),d23,quan hệ,thừa,beam search | liên_quan_đến | sequence-to-sequence
+Luật (không LLM),d23,quan hệ,thừa,beam search optimization | liên_quan_đến | sam wiseman
+Luật (không LLM),d28,quan hệ,thừa,phân cụm | liên_quan_đến | vcl
+Luật (không LLM),d29,quan hệ,thừa,cnn | giải_quyết | phân loại
+Luật (không LLM),d29,quan hệ,thừa,cnn | liên_quan_đến | học sâu
+Luật (không LLM),d29,quan hệ,thừa,cnn | liên_quan_đến | phân loại
+Luật (không LLM),d29,quan hệ,thừa,học sâu | liên_quan_đến | cnn
+Luật (không LLM),d29,quan hệ,thừa,xử lý ngôn ngữ tự nhiên | liên_quan_đến | phân loại
+Luật (không LLM),d02,quan hệ,thiếu,mem | giải_quyết | phân tích chủ quan
+Luật (không LLM),d02,quan hệ,thiếu,mem | đánh_giá_trên | độ chính xác
+Luật (không LLM),d02,quan hệ,thiếu,nb | giải_quyết | phân loại chủ quan
+Luật (không LLM),d02,quan hệ,thiếu,svm | giải_quyết | phân loại chủ quan
+Luật (không LLM),d02,quan hệ,thiếu,svm | đánh_giá_trên | độ chính xác
+Luật (không LLM),d03,quan hệ,thiếu,bert | giải_quyết | phân tích thái độ người dùng
+Luật (không LLM),d03,quan hệ,thiếu,bert | so_sánh_với | knn
+Luật (không LLM),d03,quan hệ,thiếu,bert | so_sánh_với | lstm
+Luật (không LLM),d04,quan hệ,thiếu,bilstm-cnn | sử_dụng | adam
+Luật (không LLM),d04,quan hệ,thiếu,bilstm-cnn | sử_dụng | relu
+Luật (không LLM),d04,quan hệ,thiếu,cnn | là_một | học sâu
+Luật (không LLM),d04,quan hệ,thiếu,cnn | sử_dụng | word2vec
+Luật (không LLM),d04,quan hệ,thiếu,lstm | sử_dụng | word2vec
+Luật (không LLM),d04,quan hệ,thiếu,lstm | thành_phần_của | bilstm-cnn
+Luật (không LLM),d04,quan hệ,thiếu,lớp tích chập | thành_phần_của | bilstm-cnn
+Luật (không LLM),d04,quan hệ,thiếu,lớp tích chập | thành_phần_của | cnn
+Luật (không LLM),d04,quan hệ,thiếu,naïve bayers | là_một | máy học truyền thống
+Luật (không LLM),d04,quan hệ,thiếu,neural network | là_một | máy học truyền thống
+Luật (không LLM),d04,quan hệ,thiếu,svm | là_một | máy học truyền thống
+Luật (không LLM),d04,quan hệ,thiếu,word2vec | là_một | nhúng từ
+Luật (không LLM),d06,quan hệ,thiếu,bert | giải_quyết | trích xuất câu trả lời
+Luật (không LLM),d06,quan hệ,thiếu,position embedding | thành_phần_của | bert
+Luật (không LLM),d06,quan hệ,thiếu,segment embeddings | thành_phần_của | bert
+Luật (không LLM),d06,quan hệ,thiếu,token embedding | thành_phần_của | bert
+Luật (không LLM),d07,quan hệ,thiếu,bert | là_một | mô hình tiền huấn luyện
+Luật (không LLM),d07,quan hệ,thiếu,bert-base-multilingual-cased | là_một | bert
+Luật (không LLM),d07,quan hệ,thiếu,bert-base-multilingual-cased | thuộc_về | huggingface
+Luật (không LLM),d07,quan hệ,thiếu,cc.vi.300.bin | là_một | fasttext
+Luật (không LLM),d07,quan hệ,thiếu,fasttext | là_một | mô hình tiền huấn luyện
+Luật (không LLM),d07,quan hệ,thiếu,fasttext | sử_dụng | n-gram
+Luật (không LLM),d07,quan hệ,thiếu,ml-chatbot | sử_dụng | bert
+Luật (không LLM),d07,quan hệ,thiếu,ml-chatbot | sử_dụng | cc.vi.300.bin
+Luật (không LLM),d07,quan hệ,thiếu,ml-chatbot | sử_dụng | fasttext
+Luật (không LLM),d07,quan hệ,thiếu,phobert | so_sánh_với | bert
+Luật (không LLM),d07,quan hệ,thiếu,phobert | so_sánh_với | fasttext
+Luật (không LLM),d09,quan hệ,thiếu,hệ thống nhận dạng thực thể trong văn bản tiếng việt phát triển trên mã nguồn mở gate | giải_quyết | nhận dạng thực thể định danh
+Luật (không LLM),d09,quan hệ,thiếu,hệ thống nhận dạng thực thể trong văn bản tiếng việt phát triển trên mã nguồn mở gate | sử_dụng | gate
+Luật (không LLM),d09,quan hệ,thiếu,hệ thống nhận dạng thực thể trong văn bản tiếng việt sử dụng mô hình crf | giải_quyết | nhận dạng thực thể định danh
+Luật (không LLM),d09,quan hệ,thiếu,hệ thống nhận dạng thực thể trong văn bản tiếng việt sử dụng mô hình crf | sử_dụng | crf
+Luật (không LLM),d09,quan hệ,thiếu,nguyễn bá đạt | tác_giả_của | hệ thống nhận dạng thực thể trong văn bản tiếng việt phát triển trên mã nguồn mở gate
+Luật (không LLM),d09,quan hệ,thiếu,nguyễn cẩm tú | tác_giả_của | hệ thống nhận dạng thực thể trong văn bản tiếng việt sử dụng mô hình crf
+Luật (không LLM),d11,quan hệ,thiếu,tf.idf | so_sánh_với | information significant score
+Luật (không LLM),d11,quan hệ,thiếu,độ đo cục bộ | thành_phần_của | tf.idf
+Luật (không LLM),d11,quan hệ,thiếu,độ đo toàn cục | thành_phần_của | tf.idf
+Luật (không LLM),d12,quan hệ,thiếu,animal | là_một | lớp khái niệm
+Luật (không LLM),d12,quan hệ,thiếu,animal | thành_phần_của | cây phân cấp ngữ nghĩa
+Luật (không LLM),d12,quan hệ,thiếu,person | là_một | lớp khái niệm
+Luật (không LLM),d12,quan hệ,thiếu,person | thành_phần_của | cây phân cấp ngữ nghĩa
+Luật (không LLM),d12,quan hệ,thiếu,độ tương tự ngữ nghĩa | sử_dụng | cây phân cấp ngữ nghĩa
+Luật (không LLM),d13,quan hệ,thiếu,maximum matching | giải_quyết | phân đoạn từ
+Luật (không LLM),d13,quan hệ,thiếu,tên người | là_một | danh từ riêng
+Luật (không LLM),d13,quan hệ,thiếu,địa danh | là_một | danh từ riêng
+Luật (không LLM),d14,quan hệ,thiếu,bề mặt quyết định | sử_dụng | vectơ hỗ trợ
+Luật (không LLM),d14,quan hệ,thiếu,svm đa nhân | cải_tiến | svm
+Luật (không LLM),d14,quan hệ,thiếu,svm đa nhân | so_sánh_với | svm
+Luật (không LLM),d14,quan hệ,thiếu,svm đa nhân | đánh_giá_trên | độ chính xác
+Luật (không LLM),d15,quan hệ,thiếu,cosine | giải_quyết | phân loại văn bản
+Luật (không LLM),d15,quan hệ,thiếu,cosine | liên_quan_đến | độ tương đồng
+Luật (không LLM),d15,quan hệ,thiếu,cosine | so_sánh_với | tần suất chủ đề
+Luật (không LLM),d16,quan hệ,thiếu,bpe | liên_quan_đến | từ phụ
+Luật (không LLM),d16,quan hệ,thiếu,rdrsegmenter | thành_phần_của | vncorenlp
+Luật (không LLM),d17,quan hệ,thiếu,classification token | thành_phần_của | phobert
+Luật (không LLM),d17,quan hệ,thiếu,phobert | liên_quan_đến | biểu diễn ngữ nghĩa
+Luật (không LLM),d17,quan hệ,thiếu,phobert | là_một | bộ mã hóa ngữ cảnh
+Luật (không LLM),d17,quan hệ,thiếu,phobert | sử_dụng | self-attention
+Luật (không LLM),d18,quan hệ,thiếu,bigram | là_một | n-grams
+Luật (không LLM),d18,quan hệ,thiếu,học máy | giải_quyết | phân loại câu
+Luật (không LLM),d18,quan hệ,thiếu,học máy | sử_dụng | vector đặc trưng
+Luật (không LLM),d18,quan hệ,thiếu,n-grams | giải_quyết | phân loại câu
+Luật (không LLM),d18,quan hệ,thiếu,n-grams | liên_quan_đến | đặc trưng ngữ nghĩa
+Luật (không LLM),d18,quan hệ,thiếu,n-grams | thuộc_về | xử lý ngôn ngữ tự nhiên
+Luật (không LLM),d18,quan hệ,thiếu,trigram | là_một | n-grams
+Luật (không LLM),d18,quan hệ,thiếu,unigram | là_một | n-grams
+Luật (không LLM),d19,quan hệ,thiếu,co giãn | thành_phần_của | tiền xử lí dữ liệu
+Luật (không LLM),d19,quan hệ,thiếu,svm | sử_dụng | hàm hạt nhân
+Luật (không LLM),d20,quan hệ,thiếu,mạng nơ-ron hồi quy | cải_tiến | mạng nơ-ron thông thường
+Luật (không LLM),d21,quan hệ,thiếu,cosine | là_một | độ đo sự tương đồng
+Luật (không LLM),d22,quan hệ,thiếu,cnn | thành_phần_của | cnn/daily mail
+Luật (không LLM),d23,quan hệ,thiếu,alexander m. rush | đề_xuất | beam search optimization
+Luật (không LLM),d23,quan hệ,thiếu,bộ giải mã | thành_phần_của | sequence-to-sequence
+Luật (không LLM),d23,quan hệ,thiếu,sam wiseman | đề_xuất | beam search optimization
+Luật (không LLM),d24,quan hệ,thiếu,yếu tố tiền ngữ | liên_quan_đến | đại từ hồi chỉ
+Luật (không LLM),d25,quan hệ,thiếu,lexrank | sử_dụng | độ tương đồng
+Luật (không LLM),d25,quan hệ,thiếu,lexrank | đánh_giá_trên | s30
+Luật (không LLM),d25,quan hệ,thiếu,lexrank | đánh_giá_trên | số câu trích đúng
+Luật (không LLM),d25,quan hệ,thiếu,phương pháp đồ thị | giải_quyết | tóm tắt văn bản
+Luật (không LLM),d25,quan hệ,thiếu,textrank | so_sánh_với | lexrank
+Luật (không LLM),d25,quan hệ,thiếu,textrank | sử_dụng | độ tương đồng
+Luật (không LLM),d25,quan hệ,thiếu,textrank | đánh_giá_trên | s30
+Luật (không LLM),d25,quan hệ,thiếu,textrank | đánh_giá_trên | số câu trích đúng
+Luật (không LLM),d26,quan hệ,thiếu,nhận dạng tiếng nói | liên_quan_đến | khoa học máy tính
+Luật (không LLM),d26,quan hệ,thiếu,nhận dạng tiếng nói | liên_quan_đến | lý thuyết thông tin
+Luật (không LLM),d26,quan hệ,thiếu,nhận dạng tiếng nói | liên_quan_đến | ngôn ngữ học
+Luật (không LLM),d26,quan hệ,thiếu,nhận dạng tiếng nói | liên_quan_đến | nhận dạng mẫu
+Luật (không LLM),d26,quan hệ,thiếu,nhận dạng tiếng nói | liên_quan_đến | xử lý tín hiệu số
+Luật (không LLM),d26,quan hệ,thiếu,nhận dạng tiếng nói | liên_quan_đến | âm học
+Luật (không LLM),d26,quan hệ,thiếu,nhận dạng từ liên tục | là_một | nhận dạng tiếng nói
+Luật (không LLM),d26,quan hệ,thiếu,nhận dạng từ rời rạc | là_một | nhận dạng tiếng nói
+Luật (không LLM),d27,quan hệ,thiếu,collins | cải_tiến | charniak
+Luật (không LLM),d27,quan hệ,thiếu,collins | sử_dụng | thành phần trung tâm
+Luật (không LLM),d28,quan hệ,thiếu,cụm động từ | thành_phần_của | viverb-net
+Luật (không LLM),d28,quan hệ,thiếu,khung cú pháp | thành_phần_của | cụm động từ
+Luật (không LLM),d28,quan hệ,thiếu,vai nghĩa | thành_phần_của | cụm động từ
+Luật (không LLM),d28,quan hệ,thiếu,viverb-net | là_một | mạng động từ
+Luật (không LLM),d28,quan hệ,thiếu,viverb-net | sử_dụng | vcl
+Luật (không LLM),d28,quan hệ,thiếu,viverb-net | sử_dụng | verbnet
+Luật (không LLM),d28,quan hệ,thiếu,vị từ ngữ nghĩa | thành_phần_của | cụm động từ
+Luật (không LLM),d29,quan hệ,thiếu,mạng nơ-ron tích chập | giải_quyết | phân loại câu
+Luật (không LLM),d29,quan hệ,thiếu,mạng nơ-ron tích chập | giải_quyết | phân loại hình ảnh
+Luật (không LLM),d29,quan hệ,thiếu,mạng nơ-ron tích chập | giải_quyết | thị giác máy tính
+Luật (không LLM),d29,quan hệ,thiếu,mạng nơ-ron tích chập | giải_quyết | xử lý ngôn ngữ tự nhiên
+Luật (không LLM),d29,quan hệ,thiếu,mạng nơ-ron tích chập | là_một | học sâu
+Luật (không LLM),d29,quan hệ,thiếu,phân loại câu | là_một | xử lý ngôn ngữ tự nhiên

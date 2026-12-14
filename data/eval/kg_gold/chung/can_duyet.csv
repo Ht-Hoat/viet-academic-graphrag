@@ -1,0 +1,84 @@
+﻿doan_id,loai,noi_dung,nguoi_1,nguoi_2,de_xuat,ly_do
+d04,thực thể,hàm kích hoạt,CONCEPT,không có,bỏ,"từ chung đứng trước tên riêng, không phải thực thể riêng (mục 3): ""hàm kích hoạt ReLU"""
+d04,thực thể,hàm tối ưu,CONCEPT,không có,bỏ,"từ chung đứng trước tên riêng, không phải thực thể riêng (mục 3): ""hàm tối ưu Adam"""
+d04,thực thể,mạng hồi quy 2 chiều,CONCEPT,không có,bỏ,"từ chung đứng trước tên riêng, không phải thực thể riêng (mục 3): ""mạng hồi quy 2 chiều LSTM"""
+d07,thực thể,mô hình tiền huấn luyện,CONCEPT,không có,"giữ, loại CONCEPT","thuật ngữ chuyên môn; văn bản nêu rõ BERT, FastText là hai mô hình tiền huấn luyện"
+d07,thực thể,tinh chỉnh,CONCEPT,không có,bỏ,"từ chung đứng trước tên riêng, không phải thực thể riêng (mục 3): ""mô hình tinh chỉnh PhoBERT"""
+d07,thực thể,tiền huấn luyện,không có,CONCEPT,bỏ,"trùng ý với ""mô hình tiền huấn luyện"", văn bản viết đủ cụm ""mô hình tiền huấn luyện"""
+d09,thực thể,nhận dạng thực thể,không có,TASK,"giữ, loại TASK",tên bài toán xuất hiện nguyên văn trong đoạn
+d09,thực thể,nhận dạng tên riêng,không có,TASK,"giữ, loại TASK",tên bài toán xuất hiện nguyên văn trong đoạn
+d11,thực thể,độ đo cục bộ,CONCEPT,không có,"giữ, loại CONCEPT",thuật ngữ chuyên môn; văn bản nói TF.IDF kết hợp độ đo cục bộ và toàn cục
+d11,thực thể,độ đo toàn cục,CONCEPT,không có,"giữ, loại CONCEPT",như trên
+d12,thực thể,lớp khái niệm,CONCEPT,không có,"giữ, loại CONCEPT",thuật ngữ chuyên môn của phương pháp (lớp khái niệm trong từ điển)
+d13,thực thể,Nguyễn Hoàng,không có,PERSON,"giữ, loại PERSON","tên người được nêu trong đoạn (ví dụ); có loại PERSON nên gán, khác địa danh không có loại"
+d13,thực thể,phân loại danh từ riêng,TASK,không có,"giữ, loại TASK","bài toán được nêu: ""nhận biết, phân loại danh từ riêng"""
+d13,thực thể,Trần Hưng Đạo,không có,PERSON,"giữ, loại PERSON",như trên
+d13,thực thể,Võ Nguyên Giáp,không có,PERSON,"giữ, loại PERSON",như trên
+d16,thực thể,huấn luyện trước,không có,CONCEPT,bỏ,"từ chung đứng trước tên riêng, không phải thực thể riêng (mục 3): ""mô hình huấn luyện trước của PhoBERT"""
+d16,thực thể,tokenizer,CONCEPT,không có,"giữ, loại CONCEPT",thuật ngữ chuyên môn
+d17,thực thể,tokenizer,CONCEPT,không có,"giữ, loại CONCEPT",thuật ngữ chuyên môn (thống nhất với d16)
+d18,thực thể,đặc trưng ngữ nghĩa,CONCEPT,không có,"giữ, loại CONCEPT",thuật ngữ chuyên môn; văn bản nói N-grams tạo ra đặc trưng ngữ nghĩa
+d20,thực thể,mạng nơ-ron,không có,CONCEPT,bỏ,"văn bản viết ""mạng nơ-ron thông thường""; ghi tên như trong văn bản"
+d20,thực thể,mạng nơ-ron thông thường,CONCEPT,không có,"giữ, loại CONCEPT",tên như trong văn bản
+d23,thực thể,xác suất có điều kiện,CONCEPT,không có,"giữ, loại CONCEPT",thuật ngữ chuyên môn
+d25,thực thể,S03,không có,DATASET,"giữ, loại DATASET",tên xuất hiện nguyên văn (có thể là lỗi gõ của S30 trong bản gốc); ghi như trong văn bản
+d25,thực thể,số câu trích đúng,METRIC,không có,"giữ, loại METRIC",dùng làm tiêu chí so sánh các phương pháp trong đoạn
+d26,thực thể,nhận dạng tiếng nói liên tục,không có,TASK,"giữ, loại TASK",bài toán được nêu nguyên văn
+d26,thực thể,sinh lý học,không có,CONCEPT,bỏ,không phải thuật ngữ NLP / học máy (mục 3)
+d26,thực thể,tâm lý học ứng dụng,không có,CONCEPT,bỏ,không phải thuật ngữ NLP / học máy (mục 3)
+d26,thực thể,vật lý,không có,CONCEPT,bỏ,không phải thuật ngữ NLP / học máy (mục 3)
+d27,thực thể,Collins,METHOD,PERSON,"giữ, loại PERSON","""Collins lấy xác suất…"" — tên người; mô hình được gọi là ""mô hình của Collins"""
+d28,thực thể,kho từ vựng,CONCEPT,không có,bỏ,"từ chung đứng trước tên riêng, không phải thực thể riêng (mục 3): ""kho từ vựng VCL"""
+d30,thực thể,GitHub,TOOL,ORG,"giữ, loại TOOL","nền tảng phần mềm lưu mã nguồn, gần TOOL hơn ORG"
+d30,thực thể,Kho ngữ liệu phụ thuộc,DATASET,không có,bỏ,"mô tả chung, không có tên riêng (mục 3: không gán danh từ chung không có tên)"
+d02,quan hệ,MEM | giải_quyết | phân tích chủ quan,có,không có,giữ,văn bản: phương pháp cho phân tích chủ quan sử dụng bộ phân loại MEM
+d04,quan hệ,Adam | là_một | hàm tối ưu,có,không có,bỏ,đầu mút là thực thể đã bỏ
+d04,quan hệ,BiLSTM-CNN | sử_dụng | Adam,không có,có,giữ,"đoạn mô tả cấu hình của mô hình BiLSTM-CNN, gồm hàm tối ưu Adam"
+d04,quan hệ,BiLSTM-CNN | sử_dụng | ReLU,không có,có,giữ,"đoạn mô tả cấu hình của mô hình BiLSTM-CNN, gồm hàm kích hoạt ReLU"
+d04,quan hệ,LSTM | là_một | mạng hồi quy 2 chiều,có,không có,bỏ,đầu mút là thực thể đã bỏ
+d04,quan hệ,lớp tích chập | thành_phần_của | BiLSTM-CNN,có,không có,giữ,văn bản nêu số bộ lọc trong mỗi lớp tích chập của mô hình kết hợp
+d04,quan hệ,lớp tích chập | thành_phần_của | CNN,có,không có,giữ,văn bản: mô hình CNN dùng 3 lớp tích chập
+d04,quan hệ,ReLU | là_một | hàm kích hoạt,có,không có,bỏ,đầu mút là thực thể đã bỏ
+d06,quan hệ,BERT | là_một | học sâu,có,không có,bỏ,"suy ra từ hai câu khác nhau, văn bản không nói thẳng"
+d07,quan hệ,BERT | là_một | mô hình tiền huấn luyện,có,không có,giữ,văn bản: hai mô hình tiền huấn luyện (1) BERT (2) FastText
+d07,quan hệ,BERT | là_một | tiền huấn luyện,không có,có,bỏ,đầu mút là thực thể đã bỏ
+d07,quan hệ,BERT | so_sánh_với | PhoBERT,có,không có,bỏ,so_sánh_với ghi theo thứ tự xuất hiện (mục 4): PhoBERT đứng trước
+d07,quan hệ,FastText | là_một | mô hình tiền huấn luyện,có,không có,giữ,như BERT
+d07,quan hệ,FastText | là_một | tiền huấn luyện,không có,có,bỏ,đầu mút là thực thể đã bỏ
+d07,quan hệ,FastText | so_sánh_với | PhoBERT,có,không có,bỏ,so_sánh_với ghi theo thứ tự xuất hiện (mục 4): PhoBERT đứng trước
+d07,quan hệ,PhoBERT | so_sánh_với | BERT,không có,có,giữ,đúng thứ tự xuất hiện trong câu
+d07,quan hệ,PhoBERT | so_sánh_với | FastText,không có,có,giữ,đúng thứ tự xuất hiện trong câu
+d11,quan hệ,độ đo cục bộ | thành_phần_của | TF.IDF,có,không có,giữ,văn bản: phương pháp kết hợp độ đo cục bộ và toàn cục (TF.IDF)
+d11,quan hệ,độ đo toàn cục | thành_phần_của | TF.IDF,có,không có,giữ,như trên
+d12,quan hệ,Animal | là_một | lớp khái niệm,có,không có,giữ,văn bản: tìm lớp khái niệm mà từ thuộc vào — lớp Animal
+d12,quan hệ,Animal | thành_phần_của | cây phân cấp ngữ nghĩa,không có,có,giữ,văn bản: khoảng cách giữa các lớp trên cây phân cấp ngữ nghĩa
+d12,quan hệ,Person | là_một | lớp khái niệm,có,không có,giữ,như Animal
+d12,quan hệ,Person | thành_phần_của | cây phân cấp ngữ nghĩa,không có,có,giữ,như Animal
+d13,quan hệ,Nguyễn Hoàng | là_một | Tên người,không có,có,giữ,văn bản: … thuộc lớp Tên người
+d13,quan hệ,Trần Hưng Đạo | là_một | Tên người,không có,có,giữ,như trên
+d13,quan hệ,Võ Nguyên Giáp | là_một | Tên người,không có,có,giữ,như trên
+d14,quan hệ,bề mặt quyết định | sử_dụng | vectơ hỗ trợ,có,không có,giữ,văn bản: bề mặt quyết định được xác định bởi các vectơ hỗ trợ (dựa trên → sử_dụng)
+d15,quan hệ,Cosine | liên_quan_đến | độ tương đồng,có,không có,giữ,văn bản: dùng hệ số Cosine để tính độ tương đồng; không nhãn nào hợp hơn
+d16,quan hệ,BPE | liên_quan_đến | từ phụ,có,không có,giữ,văn bản: dùng BPE để mã hoá câu dưới dạng từ phụ
+d17,quan hệ,PhoBERT | liên_quan_đến | biểu diễn ngữ nghĩa,có,không có,giữ,văn bản: PhoBERT được dùng để xây dựng biểu diễn ngữ nghĩa
+d18,quan hệ,N-grams | liên_quan_đến | đặc trưng ngữ nghĩa,có,không có,giữ,văn bản: N-grams được dùng để tạo ra đặc trưng ngữ nghĩa
+d19,quan hệ,co giãn | thành_phần_của | Tiền xử lí dữ liệu,không có,có,giữ,văn bản: bước tiền xử lý thường co giãn (scaling) dữ liệu
+d19,quan hệ,SVM | sử_dụng | hàm hạt nhân,không có,có,giữ,"đoạn liệt kê các bước của phương pháp SVM, có bước chọn hàm hạt nhân"
+d20,quan hệ,mạng nơ-ron hồi quy | cải_tiến | mạng nơ-ron,không có,có,bỏ,đầu mút là thực thể đã bỏ
+d20,quan hệ,mạng nơ-ron hồi quy | cải_tiến | mạng nơ-ron thông thường,có,không có,giữ,văn bản: dùng RNN để khắc phục nhược điểm của mạng nơ-ron thông thường
+d25,quan hệ,LexRank | đánh_giá_trên | số câu trích đúng,có,không có,giữ,văn bản nêu số câu trích đúng của từng thuật toán
+d25,quan hệ,TextRank | đánh_giá_trên | số câu trích đúng,có,không có,giữ,như trên
+d26,quan hệ,nhận dạng tiếng nói | liên_quan_đến | sinh lý học,không có,có,bỏ,đầu mút là thực thể đã bỏ
+d26,quan hệ,nhận dạng tiếng nói | liên_quan_đến | tâm lý học ứng dụng,không có,có,bỏ,đầu mút là thực thể đã bỏ
+d26,quan hệ,nhận dạng tiếng nói | liên_quan_đến | vật lý,không có,có,bỏ,đầu mút là thực thể đã bỏ
+d27,quan hệ,Charniak | cải_tiến | PCFG,không có,có,bỏ,"câu mở đầu bằng ""Phương pháp này"" và dùng ""kế thừa"" (gần sử_dụng hơn cải_tiến) — không chắc, để nhóm quyết"
+d28,quan hệ,cụm động từ | thành_phần_của | viVerb-Net,có,không có,giữ,văn bản: xây dựng viVerb-Net từ 100 cụm động từ
+d28,quan hệ,VCL | là_một | kho từ vựng,có,không có,bỏ,đầu mút là thực thể đã bỏ
+d28,quan hệ,VerbNet | là_một | kho từ vựng,có,không có,bỏ,đầu mút là thực thể đã bỏ
+d30,quan hệ,Kho ngữ liệu phụ thuộc | giải_quyết | phân tích cú pháp phụ thuộc,có,không có,bỏ,đầu mút là thực thể đã bỏ
+d30,quan hệ,Kho ngữ liệu phụ thuộc | liên_quan_đến | GitHub,có,không có,bỏ,đầu mút là thực thể đã bỏ
+d30,quan hệ,Kho ngữ liệu phụ thuộc | sử_dụng | Hoàng tử bé,có,không có,bỏ,đầu mút là thực thể đã bỏ
+d30,quan hệ,Kho ngữ liệu phụ thuộc | sử_dụng | VietTreebank,có,không có,bỏ,đầu mút là thực thể đã bỏ
+d30,quan hệ,Kho ngữ liệu phụ thuộc | thành_phần_của | UD,có,không có,bỏ,đầu mút là thực thể đã bỏ
+d30,quan hệ,Kho ngữ liệu phụ thuộc | đánh_giá_trên | độ đồng thuận,có,không có,bỏ,đầu mút là thực thể đã bỏ
+d30,quan hệ,Xử lí ngôn ngữ tự nhiên và tiếng nói tiếng Việt | sử_dụng | Kho ngữ liệu phụ thuộc,có,không có,bỏ,đầu mút là thực thể đã bỏ
