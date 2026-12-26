@@ -227,6 +227,21 @@ def cmd_evaluate(args):
                                                          "trong answers.jsonl" if errors else ""))
 
 
+def cmd_pool_check(args):
+    from src.evaluation.pool_check import check_pools, pool_table
+    from src.evaluation.questions import load_questions
+    from src.pipelines.factory import build_pipelines
+
+    _need_llm()  # phân tích câu hỏi (1 lượt mỗi câu); không sinh câu trả lời, không chạy reranker
+    pipelines = build_pipelines("naive,naive12,rerank30,graph30,graph_loc")
+    rows = check_pools(pipelines, load_questions(args.questions))
+    out = config.RESULTS_DIR / "ung_vien.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(pool_table(rows))
+    print(f"\nĐã ghi từng câu vào {out}")
+
+
 def _print_bad_cells(bad: list):
     if bad:
         shown = ", ".join(f"{name + ' ' if name else ''}dòng {line}: '{value}'" for name, line, value in bad[:10])
@@ -463,6 +478,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--retrieval-only", action="store_true", help="Chỉ đo truy hồi, không gọi LLM")
     p.add_argument("--ragas", action="store_true", help="Chấm thêm bằng RAGAS (tốn lượt gọi LLM)")
     p.set_defaults(func=cmd_evaluate)
+
+    p = sub.add_parser("pool-check", help="Đo bằng chứng có trong tập ứng viên của các bản thí nghiệm")
+    p.add_argument("--questions", help="File câu hỏi (mặc định data/eval/questions.json)")
+    p.set_defaults(func=cmd_pool_check)
 
     p = sub.add_parser("grade-blind", help="Tạo file chấm tay đổi tên phương pháp thành A/B/C")
     p.add_argument("--seed", type=int, default=0, help="Hạt xáo thứ tự A/B/C và chọn mẫu (mặc định 0)")

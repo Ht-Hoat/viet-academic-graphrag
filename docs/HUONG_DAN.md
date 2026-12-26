@@ -314,13 +314,19 @@ Ví dụ E3 có sẵn trên kho mẫu: câu m02 trong `sample_questions.json`.
 ## 8. Demo
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-- Tab **Hỏi đáp**: chọn 1–3 phương pháp, xem câu trả lời cạnh nhau, nguồn, đường quan hệ, đồ thị con
-  (thực thể xuất phát viền đậm).
-- Tab **Đồ thị tri thức**: các cụm Leiden, tóm tắt, vẽ đồ thị từng cụm.
-- Tab **Kết quả đánh giá**: bảng và biểu đồ từ `results/summary.json`.
+Gọi Streamlit qua `python -m` (trong môi trường `.venv`): Windows có thể chặn file `streamlit.exe`.
+Màu, kiểu chữ và việc tắt tự tải lại khi sửa code nằm ở `.streamlit/config.toml`; sửa code xong thì Ctrl+C rồi chạy lại.
+
+- Tab **Hỏi đáp**: gõ câu hỏi hoặc bấm câu hỏi mẫu, chọn 1–3 phương pháp, xem câu trả lời cạnh nhau. Mỗi khung có
+  thời gian, nguồn, quan hệ lấy từ đồ thị, hình đồ thị con (thực thể xuất phát viền đậm) và đoạn văn đưa cho LLM.
+- Tab **Đồ thị tri thức**: tìm một thực thể để xem các quan hệ quanh nó (1 hoặc 2 bước), hoặc chọn một cụm Leiden
+  để đọc tóm tắt và xem hình.
+- Tab **Kết quả đánh giá**: bảng chỉ số, biểu đồ theo loại câu hỏi (từ `results/summary.json`) và xem lại từng câu
+  hỏi cùng điểm chấm tay (từ `results/answers.jsonl` và `results/manual_grading.csv`). Không gọi API.
+- Tab **Hướng dẫn**: giải thích cách dùng và trạng thái hệ thống, kể cả khi Windows chặn PyTorch.
 
 Quay sẵn video demo phòng khi mạng / API lỗi lúc trình bày.
 

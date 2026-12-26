@@ -160,9 +160,21 @@ GLOBAL_MIN_SCORE = 20                             # bỏ ý trả lời một ph
 # "auto": LLM phân loại từng câu hỏi; "local" / "global": ép một chế độ (thí nghiệm tách lỗi định tuyến khỏi chất
 # lượng Global search). Global không cụm nào đủ điểm thì vẫn quay về Local.
 GRAPH_SEARCH_MODE = _env("GRAPH_SEARCH_MODE", "auto").lower()
+# Thực thể có mặt ở từ tỉ lệ tài liệu này trở lên và thường viết thường bị coi là chung chung (src/graph/generic.py).
+# Chỉ các phương pháp thí nghiệm dùng bộ lọc; GraphRAG gốc giữ nguyên để kết quả đã công bố chạy lại được.
+GENERIC_DOC_RATIO = _float("GENERIC_DOC_RATIO", 0.25)
 
 # ===== Đánh giá =====
 METHODS = {"naive": "Naive RAG", "rerank": "RAG + Re-ranking", "graph": "GraphRAG"}
+# Bản thí nghiệm: không nằm trong "all", chỉ chạy khi gọi đích danh (evaluate --methods graph_loc,rerank30,...)
+EXPERIMENTS = {"naive12": "Naive RAG (12 đoạn)",
+               "graph_loc": "GraphRAG (lọc từ chung)",
+               "rerank30": "Re-ranking 30 (vector)",
+               "graph30": "Re-ranking 30 (vector + đồ thị)",
+               "graph60": "Re-ranking 50 + đồ thị 10",
+               "graph30_facts": "Re-ranking 30 (vector + đồ thị + quan hệ)"}
+EXPERIMENT_POOL = 30                              # số ứng viên đưa vào reranker, bằng nhau ở mọi bản
+EXPERIMENT_GRAPH_CHUNKS = 10                      # trong đó tối đa bấy nhiêu đoạn lấy qua đồ thị
 QUESTION_TYPES = ("single-hop", "multi-hop", "global")
 RAGAS_METRICS = ("faithfulness", "answer_relevancy", "context_precision", "context_recall")
 RAGAS_MAX_WORKERS = _int("RAGAS_MAX_WORKERS", 2)  # chấm song song ít thôi để không dính giới hạn API

@@ -1,0 +1,991 @@
+{
+ "Câu \"Ông già đi nhanh quá\" được dùng để minh hoạ bài toán nào của tiếng Việt, và câu này có thể được phân tách theo những cách nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Ông già đi nhanh quá"
+  ]
+ },
+ "Theo bài viết của Hồ Tú Bảo và Lương Chi Mai, công nghệ xử lý văn bản gồm những tầng (bước) cơ bản nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Hồ Tú Bảo",
+   "Lương Chi Mai",
+   "công nghệ xử lý văn bản"
+  ]
+ },
+ "Câu \"Tôi nhìn thấy anh Hải ở tầng hai\" minh hoạ loại nhập nhằng cú pháp nào và có những cách hiểu nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "anh Hải",
+   "tầng hai"
+  ]
+ },
+ "Hồ Tú Bảo và Lương Chi Mai nêu những hạn chế chính nào trong hoạt động xử lý ngôn ngữ ở Việt Nam?": {
+  "type": "LOCAL",
+  "entities": [
+   "Hồ Tú Bảo",
+   "Lương Chi Mai"
+  ]
+ },
+ "Trong bộ phân tích cú pháp LPCFG cho tiếng Việt, xác suất luật được làm trơn bằng phương pháp nào và hệ số Hs được chọn bằng bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "bộ phân tích cú pháp LPCFG",
+   "phương pháp làm trơn",
+   "hệ số Hs"
+  ]
+ },
+ "Trong luận án của Hà Mỹ Linh, mô hình phân tích cú pháp thành phần tiếng Việt nào cho kết quả tốt nhất và đạt F1 bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "Hà Mỹ Linh",
+   "mô hình phân tích cú pháp thành phần tiếng Việt"
+  ]
+ },
+ "Từ điển tiếng Việt dùng cho máy tính (VCL) chứa bao nhiêu mục từ và biểu diễn những loại thông tin nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Từ điển tiếng Việt dùng cho máy tính (VCL)"
+  ]
+ },
+ "Khi sinh biểu diễn ngữ nghĩa (AMR) cho văn bản tiếng Việt, cấu hình nào đạt điểm Smatch cao nhất trong luận án của Hà Mỹ Linh?": {
+  "type": "LOCAL",
+  "entities": [
+   "biểu diễn ngữ nghĩa",
+   "AMR",
+   "văn bản tiếng Việt",
+   "cấu hình",
+   "điểm Smatch",
+   "luận án",
+   "Hà Mỹ Linh"
+  ]
+ },
+ "Theo bài trích rút danh từ riêng cho kho ngữ liệu, mô hình CRF khắc phục điểm yếu nào của MEMM và có hạn chế gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "mô hình CRF",
+   "MEMM"
+  ]
+ },
+ "Giải pháp trích rút danh từ riêng cho kho ngữ liệu của Đặng Đại Thọ và cộng sự kết hợp những kỹ thuật nào, và đạt độ chính xác trung bình bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "Đặng Đại Thọ",
+   "giải pháp trích rút danh từ riêng",
+   "kho ngữ liệu"
+  ]
+ },
+ "Vì sao trong bài nhận dạng thực thể bằng CRF++ dữ liệu huấn luyện phải được chuyển sang dạng mã Telex?": {
+  "type": "LOCAL",
+  "entities": [
+   "CRF++"
+  ]
+ },
+ "Hệ thống nhận dạng thực thể định danh dựa trên CRF++ của Võ Trung Hùng và cộng sự được đánh giá thế nào và đạt kết quả bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "Hệ thống nhận dạng thực thể định danh",
+   "CRF++",
+   "Võ Trung Hùng",
+   "cộng sự"
+  ]
+ },
+ "Hệ thống nhận dạng thực thể định danh dựa trên tập luật của Nguyễn Lê Trung Thành được xây dựng trên nền tảng nào và dùng những công cụ tiền xử lý gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "Nguyễn Lê Trung Thành",
+   "hệ thống nhận dạng thực thể định danh",
+   "tập luật"
+  ]
+ },
+ "Trong hệ thống EMIS, cách tính độ quan trọng của câu nào cho kết quả tốt nhất, và kết quả của hệ thống khớp với người đánh giá đến mức nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "EMIS"
+  ]
+ },
+ "Hệ thống rút trích ý chính EMIS tách từ tiếng Việt bằng cách nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Hệ thống rút trích ý chính EMIS",
+   "tiếng Việt"
+  ]
+ },
+ "Hệ thống nhận dạng thực thể định danh dựa trên tập luật của Trường ĐH Sư phạm Huế đạt kết quả thế nào trên tập kiểm tra?": {
+  "type": "LOCAL",
+  "entities": [
+   "Hệ thống nhận dạng thực thể định danh",
+   "Trường ĐH Sư phạm Huế",
+   "tập kiểm tra"
+  ]
+ },
+ "Theo bài khảo sát các mô hình phân loại văn bản tiếng Việt, có những cách nào để chuyển dữ liệu nhiều nhãn thành dữ liệu một nhãn, và cách nào thường tốt nhất?": {
+  "type": "LOCAL",
+  "entities": [
+   "bài khảo sát",
+   "mô hình phân loại văn bản tiếng Việt"
+  ]
+ },
+ "Hệ thống trích rút quan hệ bằng lan truyền nhãn của Lê Thanh Hương và cộng sự xét những loại quan hệ nào, và dữ liệu thử nghiệm được xây dựng ra sao?": {
+  "type": "LOCAL",
+  "entities": [
+   "Hệ thống trích rút quan hệ bằng lan truyền nhãn",
+   "Lê Thanh Hương",
+   "cộng sự"
+  ]
+ },
+ "Ba biến thể Naive Bayes được nêu trong bài khảo sát phân loại văn bản là gì và mỗi biến thể phù hợp với loại dữ liệu nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Naive Bayes",
+   "bài khảo sát phân loại văn bản"
+  ]
+ },
+ "Phương pháp lan truyền nhãn cho trích rút quan hệ tiếng Việt so với SVM và SVM kết hợp Bootstrapping thế nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "phương pháp lan truyền nhãn",
+   "trích rút quan hệ tiếng Việt",
+   "SVM",
+   "SVM kết hợp Bootstrapping"
+  ]
+ },
+ "Bài phân loại nội dung tài liệu web tiếng Việt dùng thuật toán LDA để làm gì, và dùng công cụ nào để chạy LDA?": {
+  "type": "LOCAL",
+  "entities": [
+   "thuật toán LDA",
+   "công cụ chạy LDA"
+  ]
+ },
+ "Bài gom cụm bài báo theo chủ đề dùng dữ liệu nào và chia thành những chủ đề nào?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Trong bài phân loại tài liệu web tiếng Việt bằng LDA, phương pháp phân loại nào tốt hơn, và vì sao nhóm tác giả kết luận hệ thống đạt độ chính xác khoảng 90%?": {
+  "type": "LOCAL",
+  "entities": [
+   "LDA",
+   "phân loại tài liệu web tiếng Việt",
+   "nhóm tác giả",
+   "độ chính xác khoảng 90%"
+  ]
+ },
+ "Khi phân loại bài báo hội nghị FAIR theo chủ đề, PhoBERT và BERT cho kết quả khác nhau thế nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "BERT",
+   "bài báo hội nghị FAIR"
+  ]
+ },
+ "Trong bài toán phân loại 5 mức cảm xúc từ phản hồi sinh viên Đại học Duy Tân, PhoBERT và Naive Bayes đạt F1 bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "Naive Bayes",
+   "Đại học Duy Tân"
+  ]
+ },
+ "Nghiên cứu so sánh PhoBERT và Naive Bayes trên phản hồi của sinh viên Đại học Duy Tân dùng dữ liệu và hệ nhãn như thế nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "Naive Bayes",
+   "Đại học Duy Tân"
+  ]
+ },
+ "Đề án thạc sĩ về phân loại câu bằng mô hình học sâu thực nghiệm trên những bộ dữ liệu nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "đề án thạc sĩ",
+   "phân loại câu",
+   "mô hình học sâu",
+   "bộ dữ liệu"
+  ]
+ },
+ "Hai mô hình CNN trong đề án phân loại câu đạt độ chính xác bao nhiêu trên MR và SST-2?": {
+  "type": "LOCAL",
+  "entities": [
+   "CNN",
+   "MR",
+   "SST-2"
+  ]
+ },
+ "Bài báo dùng BERT phân tích thái độ người dùng qua bình luận Shopee của nhãn hàng Unilever xây dựng bộ dữ liệu ra sao?": {
+  "type": "LOCAL",
+  "entities": [
+   "BERT",
+   "bình luận Shopee",
+   "nhãn hàng Unilever",
+   "bộ dữ liệu"
+  ]
+ },
+ "Trong bài phân tích thái độ người dùng qua bình luận Shopee, KNN, LSTM, BERT và PhoBERT đạt kết quả thế nào và mô hình nào được đưa vào ứng dụng?": {
+  "type": "LOCAL",
+  "entities": [
+   "KNN",
+   "LSTM",
+   "BERT",
+   "PhoBERT",
+   "bình luận Shopee"
+  ]
+ },
+ "Trong nghiên cứu phân tích cảm xúc phụ đề YouTube tiếng Việt, mô hình nào cho kết quả tốt nhất và các mô hình còn lại đạt bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "mô hình phân tích cảm xúc",
+   "YouTube",
+   "tiếng Việt"
+  ]
+ },
+ "Nghiên cứu phân tích cảm xúc phụ đề YouTube tiếng Việt của Trường ĐH Kỹ thuật Lê Quý Đôn xây dựng bộ dữ liệu như thế nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Trường ĐH Kỹ thuật Lê Quý Đôn",
+   "bộ dữ liệu",
+   "phân tích cảm xúc",
+   "phụ đề YouTube tiếng Việt"
+  ]
+ },
+ "Theo bài tổng quan của HUFLIT về phân tích cảm xúc tiếng Việt, một quan điểm/cảm xúc được B. Liu định nghĩa gồm những thành phần nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "bài tổng quan của HUFLIT",
+   "B. Liu"
+  ]
+ },
+ "Bộ dữ liệu phân tích ý kiến theo khía cạnh trên phản hồi của sinh viên (Phân hiệu ĐH Nội vụ Hà Nội tại TP.HCM) được xây dựng như thế nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Bộ dữ liệu phân tích ý kiến theo khía cạnh",
+   "Phân hiệu ĐH Nội vụ Hà Nội tại TP.HCM"
+  ]
+ },
+ "Bài tổng quan phân tích cảm xúc tiếng Việt liệt kê những tài nguyên nào cho bài toán này?": {
+  "type": "LOCAL",
+  "entities": [
+   "bài tổng quan phân tích cảm xúc tiếng Việt",
+   "tài nguyên"
+  ]
+ },
+ "Mô hình BiLSTM-CNN cho phân tích ý kiến theo khía cạnh trên phản hồi sinh viên đạt kết quả thế nào so với các mô hình khác?": {
+  "type": "LOCAL",
+  "entities": [
+   "BiLSTM-CNN",
+   "phân tích ý kiến",
+   "phản hồi sinh viên",
+   "các mô hình khác"
+  ]
+ },
+ "Chương trình tính độ tương đồng cosine của Trường ĐH Mỏ - Địa chất được cài đặt thế nào và cho kết quả gì trên các ví dụ thử nghiệm?": {
+  "type": "LOCAL",
+  "entities": [
+   "Trường ĐH Mỏ - Địa chất",
+   "độ tương đồng cosine"
+  ]
+ },
+ "Vì sao bài so sánh độ tương đồng văn bản bằng độ đo cosine cho rằng phương pháp so khớp chuỗi chưa đủ, và vì sao văn bản tiếng Việt khó so sánh hơn?": {
+  "type": "LOCAL",
+  "entities": [
+   "bài so sánh độ tương đồng văn bản",
+   "độ đo cosine",
+   "phương pháp so khớp chuỗi",
+   "văn bản tiếng Việt"
+  ]
+ },
+ "Phương pháp tóm tắt kết hợp BERT, CNN, seq2seq, Deep Q-Learning và MMR được đánh giá trên dữ liệu nào và đạt kết quả ra sao?": {
+  "type": "LOCAL",
+  "entities": [
+   "BERT",
+   "CNN",
+   "seq2seq",
+   "Deep Q-Learning",
+   "MMR"
+  ]
+ },
+ "Phương pháp tóm tắt văn bản hướng trích rút kết hợp học sâu và học tăng cường của nhóm ĐH Bách khoa Hà Nội gồm những thành phần nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "phương pháp tóm tắt văn bản",
+   "học sâu",
+   "học tăng cường",
+   "nhóm ĐH Bách khoa Hà Nội"
+  ]
+ },
+ "Bài tóm tắt văn bản tiếng Việt bằng Sequence-to-Sequence dùng tập dữ liệu nào và đạt điểm ROUGE bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "Sequence-to-Sequence",
+   "tập dữ liệu",
+   "điểm ROUGE"
+  ]
+ },
+ "Mô hình tóm tắt văn bản tiếng Việt của Trường ĐH Cần Thơ dùng Sequence-to-Sequence hoạt động như thế nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "mô hình tóm tắt văn bản tiếng Việt",
+   "Trường ĐH Cần Thơ",
+   "Sequence-to-Sequence"
+  ]
+ },
+ "Kiểm tra chính tả và kiểm tra từ viết tắt giúp cải thiện tách từ trên dữ liệu Microblog tiếng Việt như thế nào?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Luận án của Nguyễn Thị Xuân Hương (ĐH Công nghệ, ĐHQGHN, 2018) đạt kết quả gì trong bài toán phân loại chủ quan?": {
+  "type": "LOCAL",
+  "entities": [
+   "Nguyễn Thị Xuân Hương",
+   "ĐH Công nghệ",
+   "ĐHQGHN",
+   "2018",
+   "phân loại chủ quan"
+  ]
+ },
+ "Theo luận án của Trần Trung, vì sao tóm tắt theo hướng trích xuất khó đảm bảo tính mạch lạc?": {
+  "type": "LOCAL",
+  "entities": [
+   "Trần Trung"
+  ]
+ },
+ "Luận án tóm tắt văn bản báo mạng tiếng Việt của Lê Ngọc Thắng (2025) xây dựng những kho ngữ liệu nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Luận án tóm tắt văn bản báo mạng tiếng Việt",
+   "Lê Ngọc Thắng",
+   "2025"
+  ]
+ },
+ "Luận án \"Tóm tắt đoạn văn bản tiếng Việt dựa trên cách tiếp cận tạo sinh\" của Trần Trung giải quyết bài toán theo hướng nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Luận án \"Tóm tắt đoạn văn bản tiếng Việt dựa trên cách tiếp cận tạo sinh\"",
+   "Trần Trung"
+  ]
+ },
+ "Các phương pháp tóm tắt văn bản báo mạng tiếng Việt do Lê Ngọc Thắng đề xuất cải thiện kết quả bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "Lê Ngọc Thắng"
+  ]
+ },
+ "Hệ thống tự động giải đáp thắc mắc về quy định học tập của Trường ĐH Công nghiệp TP.HCM tìm câu trả lời qua những bước nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Trường ĐH Công nghiệp TP.HCM"
+  ]
+ },
+ "Chatbot thông tin khách sạn của Đại học Huế được xây dựng trên nền tảng nào và với dữ liệu ra sao?": {
+  "type": "LOCAL",
+  "entities": [
+   "Chatbot thông tin khách sạn",
+   "Đại học Huế"
+  ]
+ },
+ "Hệ thống tìm câu hỏi tương đồng trong diễn đàn dùng FAISS như thế nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "FAISS"
+  ]
+ },
+ "Trong bài toán phân loại ý định cho chatbot khách sạn, PhoBERT tinh chỉnh vượt BERT và FastText bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "BERT",
+   "FastText"
+  ]
+ },
+ "Hệ thống hỏi đáp quy định học tập của Trường ĐH Công nghiệp TP.HCM dùng dữ liệu nào và mô hình nào cho kết quả tốt nhất?": {
+  "type": "LOCAL",
+  "entities": [
+   "Hệ thống hỏi đáp quy định học tập của Trường ĐH Công nghiệp TP.HCM",
+   "dữ liệu",
+   "mô hình"
+  ]
+ },
+ "Naive Bayes, SVM và LSTM đạt độ chính xác kiểm thử bao nhiêu trong bài phát hiện tin giả trên VFND và FRN?": {
+  "type": "LOCAL",
+  "entities": [
+   "Naive Bayes",
+   "SVM",
+   "LSTM",
+   "VFND",
+   "FRN"
+  ]
+ },
+ "PhoBERT tinh chỉnh so với TF-IDF kết hợp cosine trong bài toán nhận diện câu hỏi tương đồng đạt kết quả thế nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "TF-IDF",
+   "cosine",
+   "nhận diện câu hỏi tương đồng"
+  ]
+ },
+ "Bài tổng quan \"Phát hiện tự động tin giả: thành tựu và thách thức\" thử nghiệm SVM, CNN, RNN trên dữ liệu nào và kết quả ra sao?": {
+  "type": "LOCAL",
+  "entities": [
+   "Bài tổng quan \"Phát hiện tự động tin giả: thành tựu và thách thức\"",
+   "SVM",
+   "CNN",
+   "RNN",
+   "dữ liệu"
+  ]
+ },
+ "Bài phát hiện tin tức giả mạo tiếng Việt của Trường ĐH Công nghiệp Thực phẩm TP.HCM dùng những bộ dữ liệu nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Bài phát hiện tin tức giả mạo tiếng Việt",
+   "Trường ĐH Công nghiệp Thực phẩm TP.HCM"
+  ]
+ },
+ "Theo bài tổng quan về phát hiện tự động tin giả, việc phát hiện tin giả cho tiếng Việt đang gặp những thách thức nào?": {
+  "type": "GLOBAL",
+  "entities": [
+   "phát hiện tự động tin giả",
+   "tiếng Việt",
+   "thách thức"
+  ]
+ },
+ "Nguyễn Lê Minh xuất hiện với những vai trò nào trong các luận án tiến sĩ có trong kho tài liệu?": {
+  "type": "LOCAL",
+  "entities": [
+   "Nguyễn Lê Minh"
+  ]
+ },
+ "Lê Anh Cường tham gia những luận án nào trong kho tài liệu và với vai trò gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "Lê Anh Cường"
+  ]
+ },
+ "Lê Thanh Hương (ĐH Bách khoa Hà Nội) là tác giả của những nghiên cứu nào trong kho, thuộc những bài toán nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Lê Thanh Hương",
+   "ĐH Bách khoa Hà Nội"
+  ]
+ },
+ "Nguyễn Thị Minh Huyền được nhắc đến ở những tài liệu nào và gắn với hoạt động gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "Nguyễn Thị Minh Huyền"
+  ]
+ },
+ "Võ Trung Hùng (Đại học Đà Nẵng) là tác giả của những bài nào trong kho, về chủ đề gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "Võ Trung Hùng",
+   "Đại học Đà Nẵng"
+  ]
+ },
+ "Những nghiên cứu nào trong kho có tác giả thuộc Trường Đại học Lạc Hồng, và mỗi nghiên cứu giải quyết bài toán gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "Trường Đại học Lạc Hồng"
+  ]
+ },
+ "Công cụ tách từ vnTokenizer được những nghiên cứu nào trong kho sử dụng, cho bài toán gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "vnTokenizer"
+  ]
+ },
+ "Bộ công cụ VnCoreNLP được dùng vào những việc gì trong các nghiên cứu của kho?": {
+  "type": "LOCAL",
+  "entities": [
+   "VnCoreNLP"
+  ]
+ },
+ "PhoBERT có quan hệ gì với RoBERTa, và trong hệ thống hỏi đáp quy chế của Trường ĐH Công nghiệp TP.HCM hai mô hình này cho kết quả thế nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "RoBERTa",
+   "Trường ĐH Công nghiệp TP.HCM"
+  ]
+ },
+ "Trong các nghiên cứu so sánh trực tiếp PhoBERT với BERT trong kho, PhoBERT có luôn tốt hơn không?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "BERT"
+  ]
+ },
+ "Theo các tài liệu, PhoBERT được tiền huấn luyện trên bao nhiêu dữ liệu và văn bản cần xử lý thế nào trước khi đưa vào PhoBERT?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT"
+  ]
+ },
+ "Các bộ dữ liệu phân tích cảm xúc theo khía cạnh về nhà hàng, khách sạn (VLSP 2018, SemEval 2016) được những tài liệu nào nhắc đến hoặc sử dụng?": {
+  "type": "LOCAL",
+  "entities": [
+   "VLSP 2018",
+   "SemEval 2016"
+  ]
+ },
+ "So sánh hai nghiên cứu phân tích phản hồi của sinh viên trong kho về dữ liệu, hệ nhãn và mô hình tốt nhất.": {
+  "type": "LOCAL",
+  "entities": [
+   "hai nghiên cứu phân tích phản hồi của sinh viên",
+   "dữ liệu",
+   "hệ nhãn",
+   "mô hình tốt nhất"
+  ]
+ },
+ "Những tài nguyên nào được bài tổng quan phân tích cảm xúc tiếng Việt liệt kê cũng được bài phân tích ý kiến theo khía cạnh trên phản hồi sinh viên sử dụng trực tiếp?": {
+  "type": "LOCAL",
+  "entities": [
+   "bài tổng quan phân tích cảm xúc tiếng Việt",
+   "bài phân tích ý kiến",
+   "khía cạnh trên phản hồi sinh viên"
+  ]
+ },
+ "Trong hai hệ thống nhận dạng thực thể định danh tiếng Việt (dùng CRF++ và dùng tập luật trên GATE), loại thực thể nào khó nhận dạng nhất và mỗi hệ thống đạt bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "CRF++",
+   "GATE"
+  ]
+ },
+ "Ba nghiên cứu về trích rút và nhận dạng tên riêng tiếng Việt trong kho dùng những cách tiếp cận nào và đạt kết quả ra sao?": {
+  "type": "LOCAL",
+  "entities": [
+   "trích rút",
+   "nhận dạng tên riêng tiếng Việt",
+   "ba nghiên cứu"
+  ]
+ },
+ "Thuật toán so khớp tối đa (Maximum Matching) xuất hiện trong những nghiên cứu nào của kho và được dùng để làm gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "Thuật toán so khớp tối đa",
+   "Maximum Matching"
+  ]
+ },
+ "Mô hình chủ đề ẩn LDA được dùng trong những nghiên cứu nào của kho và đóng vai trò gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "mô hình chủ đề ẩn LDA"
+  ]
+ },
+ "Các công trình của Nguyễn Cẩm Tú được những bài nào trong kho nhắc đến hoặc sử dụng?": {
+  "type": "LOCAL",
+  "entities": [
+   "Nguyễn Cẩm Tú"
+  ]
+ },
+ "Độ đo cosine được dùng trong những nghiên cứu nào của kho, và kết quả ra sao?": {
+  "type": "LOCAL",
+  "entities": [
+   "độ đo cosine"
+  ]
+ },
+ "Hệ thống rút trích ý chính EMIS và chương trình đo độ tương đồng văn bản bằng cosine xử lý bước tách từ tiếng Việt như thế nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "EMIS",
+   "cosine"
+  ]
+ },
+ "Hai nghiên cứu phát hiện tin giả trong kho đưa ra nhận định khác nhau thế nào về mạng hồi quy (LSTM/RNN)?": {
+  "type": "LOCAL",
+  "entities": [
+   "tin giả",
+   "mạng hồi quy",
+   "LSTM",
+   "RNN",
+   "hai nghiên cứu"
+  ]
+ },
+ "Các nghiên cứu tóm tắt văn bản tiếng Việt trong kho dùng những bộ dữ liệu báo chí nào và quy mô ra sao?": {
+  "type": "LOCAL",
+  "entities": [
+   "tóm tắt văn bản tiếng Việt",
+   "bộ dữ liệu báo chí"
+  ]
+ },
+ "Trang Baomoi.com được nhắc đến trong những tài liệu nào của kho và với vai trò gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "Baomoi.com"
+  ]
+ },
+ "Từ điển tiếng Việt dùng cho máy tính (VCL) được nhắc đến trong những tài liệu nào và với quy mô ra sao?": {
+  "type": "LOCAL",
+  "entities": [
+   "Từ điển tiếng Việt dùng cho máy tính (VCL)"
+  ]
+ },
+ "Các nghiên cứu tóm tắt văn bản trong kho chia thành hướng trích rút và hướng tóm lược (trừu tượng) như thế nào?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Phân tích cú pháp thành phần tiếng Việt trong kho đã thay đổi thế nào từ bộ phân tích LPCFG của Nguyễn Quốc Thể – Lê Thanh Hương đến luận án của Hà Mỹ Linh?": {
+  "type": "LOCAL",
+  "entities": [
+   "bộ phân tích LPCFG của Nguyễn Quốc Thể",
+   "Lê Thanh Hương",
+   "luận án của Hà Mỹ Linh"
+  ]
+ },
+ "Công trình \"Một giải pháp tóm tắt văn bản tiếng Việt tự động\" (Hội thảo quốc gia lần thứ XV, 2012) được những tài liệu nào nhắc lại, và kết quả của nó so với phương pháp mới ra sao?": {
+  "type": "LOCAL",
+  "entities": [
+   "Công trình \"Một giải pháp tóm tắt văn bản tiếng Việt tự động\"",
+   "Hội thảo quốc gia lần thứ XV",
+   "2012"
+  ]
+ },
+ "Bộ nhúng từ GloVe được dùng trong những nghiên cứu nào của kho, và việc dùng GloVe có giúp mô hình vượt trội không?": {
+  "type": "LOCAL",
+  "entities": [
+   "GloVe"
+  ]
+ },
+ "Bộ tách từ mà hệ thống nhận dạng thực thể định danh tiếng Việt dùng tập luật trên GATE sử dụng đạt độ chính xác bao nhiêu, theo bài phân loại nội dung tài liệu web bằng LDA?": {
+  "type": "LOCAL",
+  "entities": [
+   "hệ thống nhận dạng thực thể định danh tiếng Việt",
+   "tập luật trên GATE",
+   "bài phân loại nội dung tài liệu web",
+   "LDA"
+  ]
+ },
+ "Gói công cụ tách từ trong bài tóm tắt văn bản tiếng Việt bằng mô hình sequence-to-sequence có thành phần n-gram được huấn luyện trên kho ngữ liệu nào, gồm bao nhiêu câu?": {
+  "type": "LOCAL",
+  "entities": [
+   "gói công cụ tách từ",
+   "bài tóm tắt văn bản tiếng Việt",
+   "mô hình sequence-to-sequence",
+   "thành phần n-gram",
+   "kho ngữ liệu"
+  ]
+ },
+ "Bài khảo sát các mô hình phân loại văn bản nhắc đến một phương pháp phân loại tiếng Việt kết hợp TextRank với một hệ số tương tự. Khi dùng chính độ đo đó để tính độ tương đồng câu, mô hình PageRank cải tiến đạt precision bao nhiêu trên kho VNNEWS.25?": {
+  "type": "LOCAL",
+  "entities": [
+   "Bài khảo sát các mô hình phân loại văn bản",
+   "TextRank",
+   "PageRank",
+   "VNNEWS.25"
+  ]
+ },
+ "Hai thuật toán xếp hạng trên đồ thị mà luận án tóm tắt báo mạng điện tử của Lê Ngọc Thắng dựa vào đạt ROUGE-1 bao nhiêu trên bộ dữ liệu Baomoi trong bài tóm tắt kết hợp học sâu và học tăng cường?": {
+  "type": "LOCAL",
+  "entities": [
+   "thuật toán xếp hạng trên đồ thị",
+   "luận án tóm tắt báo mạng điện tử của Lê Ngọc Thắng",
+   "ROUGE-1",
+   "bộ dữ liệu Baomoi",
+   "bài tóm tắt kết hợp học sâu và học tăng cường"
+  ]
+ },
+ "Mô hình được chọn để triển khai trong hệ thống trả lời câu hỏi về quy chế học tập của Trường ĐH Công nghiệp TP.HCM do công ty nào giới thiệu và vào năm nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Trường ĐH Công nghiệp TP.HCM",
+   "công ty"
+  ]
+ },
+ "Mô hình cho kết quả tốt nhất khi phân tích cảm xúc bình luận về nhãn hàng Unilever trên Shopee được viện nghiên cứu nào thực hiện và trình bày vào thời gian nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "Unilever",
+   "Shopee"
+  ]
+ },
+ "Mô hình có độ chính xác thấp nhất trong ba mô hình phát hiện tin giả được thử trên bộ VFND và Fake or real news đạt accuracy bao nhiêu khi phân tích cảm xúc trên dữ liệu YouTube?": {
+  "type": "LOCAL",
+  "entities": [
+   "mô hình phát hiện tin giả",
+   "VFND",
+   "Fake or real news",
+   "dữ liệu YouTube"
+  ]
+ },
+ "Thuật toán có F1 thấp nhất trong thí nghiệm phân tích bình luận Shopee có thể dùng những loại khoảng cách nào giữa hai điểm dữ liệu, theo bài tổng quan về phát hiện tự động tin giả?": {
+  "type": "LOCAL",
+  "entities": [
+   "F1",
+   "thí nghiệm phân tích bình luận Shopee",
+   "bài tổng quan về phát hiện tự động tin giả"
+  ]
+ },
+ "Thư viện được dùng để tách từ trong nghiên cứu phân tích cảm xúc trên dữ liệu YouTube là của tác giả nào, theo bài cải tiến PhoBERT cho chatbot thông tin khách sạn?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "chatbot thông tin khách sạn",
+   "dữ liệu YouTube"
+  ]
+ },
+ "Tại hội nghị cung cấp dữ liệu cho nghiên cứu gom cụm bài báo khoa học bằng PhoBERT, tác giả luận án về tóm tắt văn bản báo mạng điện tử đã công bố bài nào năm 2020?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "tác giả luận án về tóm tắt văn bản báo mạng điện tử",
+   "bài nào",
+   "2020"
+  ]
+ },
+ "Trang báo điện tử cung cấp dữ liệu cho nghiên cứu phân loại tài liệu web bằng LDA đóng góp bao nhiêu văn bản trong kho ngữ liệu VNNEWS.100.2018?": {
+  "type": "LOCAL",
+  "entities": [
+   "VNNEWS.100.2018",
+   "LDA"
+  ]
+ },
+ "Nền tảng mã nguồn mở mà hệ thống nhận dạng thực thể của Nguyễn Bá Đạt được phát triển trên đó cũng là nền của một hệ thống nhận dạng thực thể khác có bài báo trong kho. Hệ thống đó đạt độ đo F tổng thể bao nhiêu, trên tập kiểm tra gồm bao nhiêu bài báo?": {
+  "type": "LOCAL",
+  "entities": [
+   "Nguyễn Bá Đạt",
+   "hệ thống nhận dạng thực thể",
+   "bài báo",
+   "độ đo F tổng thể",
+   "tập kiểm tra"
+  ]
+ },
+ "Mô hình BERT đa ngôn ngữ được huấn luyện trên bao nhiêu ngôn ngữ theo bài về chatbot thông tin khách sạn, và có bao nhiêu chiều, bao nhiêu tham số theo bài tóm tắt trích rút dùng học tăng cường?": {
+  "type": "LOCAL",
+  "entities": [
+   "BERT",
+   "chatbot thông tin khách sạn",
+   "học tăng cường"
+  ]
+ },
+ "Tác giả đứng đầu bài nhận dạng thực thể định danh tiếng Việt bằng CRF++ cũng đứng đầu một bài khác trong kho. Trong bài đó, phương pháp nào đạt F1 cao nhất ở lĩnh vực chính trị và bằng bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "CRF++"
+  ]
+ },
+ "Kho ngữ liệu dùng để huấn luyện mô hình n-gram của công cụ vnTokenizer đóng góp bao nhiêu câu trong kho ngữ liệu gán nhãn vai nghĩa ở luận án của Hà Mỹ Linh?": {
+  "type": "LOCAL",
+  "entities": [
+   "vnTokenizer",
+   "mô hình n-gram",
+   "Hà Mỹ Linh",
+   "kho ngữ liệu gán nhãn vai nghĩa"
+  ]
+ },
+ "Tác giả liên hệ của bài tóm tắt trích rút kết hợp học sâu và học tăng cường là tác giả đứng đầu của một bài khác trong kho. Bài đó thu thập bao nhiêu văn bản từ các trang web và trích chọn được bao nhiêu câu để thử nghiệm?": {
+  "type": "LOCAL",
+  "entities": [
+   "tác giả liên hệ",
+   "bài tóm tắt trích rút kết hợp học sâu và học tăng cường",
+   "bài khác trong kho",
+   "văn bản từ các trang web",
+   "câu để thử nghiệm"
+  ]
+ },
+ "Thư viện dùng để tách từ cho PhoBERT trong nghiên cứu chatbot thông tin khách sạn do ai phát triển, theo luận án tóm tắt văn bản báo mạng điện tử?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "chatbot thông tin khách sạn",
+   "luận án tóm tắt văn bản báo mạng điện tử"
+  ]
+ },
+ "Mô hình có F1 thấp nhất trong bốn mô hình được thử cho hệ thống trả lời câu hỏi về quy chế của Trường ĐH Công nghiệp TP.HCM đã được tiền huấn luyện trên khoảng bao nhiêu dữ liệu và lấy từ những nguồn nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "F1",
+   "bốn mô hình",
+   "hệ thống trả lời câu hỏi",
+   "quy chế",
+   "Trường ĐH Công nghiệp TP.HCM",
+   "tiền huấn luyện",
+   "dữ liệu",
+   "nguồn"
+  ]
+ },
+ "Bộ dữ liệu mà bài về các khái niệm phân tích cảm xúc tiếng Việt cho biết do N.L.T. Ngan và cộng sự cung cấp đã được một nghiên cứu khác trong kho kế thừa. Nghiên cứu đó xây dựng được bao nhiêu câu, gán nhãn theo bao nhiêu khía cạnh?": {
+  "type": "LOCAL",
+  "entities": [
+   "bài về các khái niệm phân tích cảm xúc tiếng Việt",
+   "N.L.T. Ngan",
+   "nghiên cứu khác"
+  ]
+ },
+ "Bộ nhúng từ dùng cho hai mô hình CNN và LSTM trong nghiên cứu phân tích cảm xúc YouTube có số chiều bao nhiêu khi được dùng trong đề án phân loại câu của Trường ĐH Công nghiệp Hà Nội?": {
+  "type": "LOCAL",
+  "entities": [
+   "Bộ nhúng từ",
+   "CNN",
+   "LSTM",
+   "phân tích cảm xúc YouTube",
+   "đề án phân loại câu",
+   "Trường ĐH Công nghiệp Hà Nội"
+  ]
+ },
+ "CNN có tốt hơn LSTM ở cả nghiên cứu phân tích cảm xúc YouTube lẫn bài toán phát hiện khía cạnh trong phản hồi sinh viên không? Chênh lệch là bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "CNN",
+   "LSTM",
+   "phân tích cảm xúc YouTube",
+   "phát hiện khía cạnh",
+   "phản hồi sinh viên"
+  ]
+ },
+ "Naive Bayes và SVM xếp hạng thế nào về accuracy trong nghiên cứu phân tích cảm xúc YouTube (đặc trưng TF-IDF) và trong nghiên cứu phát hiện tin giả (bộ Fake or real news, tập kiểm thử)?": {
+  "type": "LOCAL",
+  "entities": [
+   "Naive Bayes",
+   "SVM",
+   "accuracy",
+   "phân tích cảm xúc YouTube",
+   "TF-IDF",
+   "phát hiện tin giả",
+   "Fake or real news",
+   "tập kiểm thử"
+  ]
+ },
+ "Khi tinh chỉnh PhoBERT, nghiên cứu gom cụm bài báo khoa học và nghiên cứu chatbot thông tin khách sạn đặt tốc độ học, batch size và số epoch khác nhau thế nào?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "bài báo khoa học",
+   "chatbot thông tin khách sạn",
+   "tốc độ học",
+   "batch size",
+   "số epoch"
+  ]
+ },
+ "F1 của LSTM trong nghiên cứu bình luận Shopee và trong bài toán phát hiện khía cạnh ở phản hồi sinh viên là bao nhiêu, và LSTM đứng ở vị trí nào so với các mô hình khác trong mỗi nghiên cứu?": {
+  "type": "LOCAL",
+  "entities": [
+   "F1",
+   "LSTM",
+   "bình luận Shopee",
+   "phát hiện khía cạnh",
+   "phản hồi sinh viên",
+   "các mô hình khác"
+  ]
+ },
+ "Giữa TextRank và LexRank bản gốc, thuật toán nào tốt hơn trên bộ Baomoi (ROUGE-1) và trên kho VNNEWS.100.2018 (precision)?": {
+  "type": "LOCAL",
+  "entities": [
+   "TextRank",
+   "LexRank",
+   "Baomoi",
+   "VNNEWS.100.2018",
+   "ROUGE-1",
+   "precision"
+  ]
+ },
+ "PhoBERT tinh chỉnh cao hơn phương pháp truyền thống bao nhiêu điểm F1 trong nghiên cứu tìm câu hỏi tương đồng và trong nhiệm vụ phân loại cảm xúc ở chủ đề giảng dạy của phản hồi sinh viên? Phương pháp truyền thống trong mỗi nghiên cứu là gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "phương pháp truyền thống",
+   "nghiên cứu tìm câu hỏi tương đồng",
+   "nhiệm vụ phân loại cảm xúc",
+   "chủ đề giảng dạy",
+   "phản hồi sinh viên"
+  ]
+ },
+ "Hệ thống trả lời câu hỏi về quy chế học tập và hệ thống tìm câu hỏi tương đồng dùng PhoBERT chọn nội dung liên quan đến câu hỏi bằng kỹ thuật nào, và hai cách đó khác nhau ở điểm gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "quy chế học tập",
+   "hệ thống tìm câu hỏi tương đồng"
+  ]
+ },
+ "Thuật toán phân cụm nào được dùng cùng với K-means trong công trình của Trieu Hai Nguyen (được bài chatbot khách sạn trích dẫn) và trong luận án của Hà Mỹ Linh, và mỗi công trình phân cụm đối tượng gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "K-means",
+   "Trieu Hai Nguyen",
+   "Hà Mỹ Linh"
+  ]
+ },
+ "Kho tài liệu bao gồm những nhóm bài toán xử lý ngôn ngữ tự nhiên tiếng Việt nào?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Ba nghiên cứu có tinh chỉnh PhoBERT trên Google Colab, gồm hệ thống trả lời câu hỏi về quy chế học tập, phân loại phản hồi sinh viên so sánh với Naive Bayes, và gom cụm bài báo khoa học, dùng GPU nào? GPU nào có bộ nhớ lớn nhất?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT",
+   "Google Colab",
+   "hệ thống trả lời câu hỏi về quy chế học tập",
+   "phân loại phản hồi sinh viên",
+   "Naive Bayes",
+   "gom cụm bài báo khoa học",
+   "GPU"
+  ]
+ },
+ "Trong bài toán phân tích quan điểm theo khía cạnh gồm cả khía cạnh và cảm xúc, mô hình tốt nhất của luận án Nguyễn Thị Xuân Hương và của nghiên cứu về phản hồi sinh viên là gì, trên dữ liệu nào và đạt F1 bao nhiêu?": {
+  "type": "LOCAL",
+  "entities": [
+   "luận án Nguyễn Thị Xuân Hương",
+   "nghiên cứu về phản hồi sinh viên",
+   "dữ liệu",
+   "F1"
+  ]
+ },
+ "Các phương pháp được dùng trong kho tài liệu thay đổi thế nào theo thời gian, từ luật và thống kê đến học sâu và mô hình tiền huấn luyện?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Các công cụ tách từ và tiền xử lý tiếng Việt nào được dùng trong các nghiên cứu của kho?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Các tài liệu trong kho nhắc đến những khó khăn đặc thù nào của tiếng Việt?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Các độ đo đánh giá nào được dùng phổ biến trong kho tài liệu và cho loại bài toán nào?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Những bộ dữ liệu nào được các nghiên cứu trong kho sử dụng hoặc tự xây dựng?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "PhoBERT được dùng trong những nghiên cứu nào của kho và cho bài toán gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "PhoBERT"
+  ]
+ },
+ "Phân tích cảm xúc/quan điểm tiếng Việt trong kho được tiếp cận ở những mức độ nào và bằng phương pháp gì?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Các nghiên cứu tóm tắt văn bản tiếng Việt trong kho đi theo những hướng nào và được đánh giá ra sao?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Theo các tài liệu, những hạn chế chung của nghiên cứu NLP tiếng Việt và các hướng phát triển được đề xuất là gì?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Học máy truyền thống (Naive Bayes, SVM, Random Forest…) còn được dùng ở đâu trong kho và so với học sâu thì thế nào?": {
+  "type": "GLOBAL",
+  "entities": [
+   "Naive Bayes",
+   "SVM",
+   "Random Forest"
+  ]
+ },
+ "Những tài liệu nào trong kho liên quan đến hỏi đáp và truy hồi thông tin, và mỗi tài liệu giải quyết bước truy hồi/so khớp như thế nào?": {
+  "type": "GLOBAL",
+  "entities": []
+ },
+ "Kho tài liệu có những luận án/đề án nào, của ai, ở cơ sở nào và về chủ đề gì?": {
+  "type": "LOCAL",
+  "entities": [
+   "luận án",
+   "đề án",
+   "cơ sở",
+   "chủ đề"
+  ]
+ }
+}

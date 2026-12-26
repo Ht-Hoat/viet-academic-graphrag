@@ -14,10 +14,11 @@ def parse_methods(value) -> list[str]:
         return list(METHOD_KEYS)
     items = value.split(",") if isinstance(value, str) else list(value)
     keys = [item.strip().lower() for item in items if item.strip()]
-    unknown = [key for key in keys if key not in config.METHODS]
+    known = (*METHOD_KEYS, *config.EXPERIMENTS)
+    unknown = [key for key in keys if key not in known]
     if unknown:
-        raise ValueError(f"Phương pháp không hợp lệ: {', '.join(unknown)} (chọn trong {', '.join(METHOD_KEYS)}, all)")
-    return [key for key in METHOD_KEYS if key in keys]
+        raise ValueError(f"Phương pháp không hợp lệ: {', '.join(unknown)} (chọn trong {', '.join(known)}, all)")
+    return [key for key in known if key in keys]
 
 
 def resolve_llm(llm="auto"):
@@ -76,4 +77,36 @@ def build_pipelines(methods="all", llm="auto", embedder=None, vectorstore=None, 
         store = store or get_store()
         pipelines["graph"] = GraphRAG(store, llm, vectorstore=vectorstore, embedder=embedder,
                                       communities=load_communities() if communities is None else communities)
+    if any(key in keys for key in config.EXPERIMENTS):
+        pipelines.update(_experiments(keys, llm, embedder, vectorstore, reranker, store, communities))
     return pipelines
+
+
+def _experiments(keys, llm, embedder, vectorstore, reranker, store, communities) -> dict:
+    """Các bản thí nghiệm dùng chung một GraphRAG đã lọc từ chung và một reranker nhớ điểm."""
+    from src.graph.communities import load_communities
+    from src.graph.generic import generic_entity_keys
+    from src.graph.store import get_store
+    from src.pipelines.graph_rag import GraphRAG
+    from src.pipelines.graph_rerank import CachedReranker, PoolRerankRAG
+    from src.pipelines.naive_rag import NaiveRAG
+    from src.retrieval.reranker import get_reranker
+
+    built = {}
+    if "naive12" in keys:
+        built["naive12"] = NaiveRAG(vectorstore, llm, top_k=12)
+        built["naive12"].method = config.EXPERIMENTS["naive12"]
+    graph = None
+    if any(key in keys for key in ("graph_loc", "graph30", "graph60", "graph30_facts")):
+        store = store or get_store()
+        graph = GraphRAG(store, llm, vectorstore=vectorstore, embedder=embedder,
+                         communities=load_communities() if communities is None else communities,
+                         exclude=generic_entity_keys(store.entity_index(), vectorstore.chunks),
+                         method=config.EXPERIMENTS["graph_loc"])
+    if "graph_loc" in keys:
+        built["graph_loc"] = graph
+    shared = CachedReranker(reranker or get_reranker("lexical" if is_offline(embedder) else None))
+    for key in ("rerank30", "graph30", "graph60", "graph30_facts"):
+        if key in keys:
+            built[key] = PoolRerankRAG(key, vectorstore, shared, llm, graph=None if key == "rerank30" else graph)
+    return built

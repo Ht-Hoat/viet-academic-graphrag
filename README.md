@@ -26,7 +26,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python -m src.cli demo --offline
 python -m src.cli --data-dir data/demo ask "Tổ chức nào phát triển mô hình mà PhoBERT dựa trên?" --retrieval-only
-streamlit run app.py -- --data-dir data/demo
+python -m streamlit run app.py -- --data-dir data/demo
 ```
 
 `demo --offline` chạy toàn bộ quy trình trên kho mẫu 7 tài liệu (`data/sample_corpus/`) với embedding giả lập —
@@ -48,7 +48,7 @@ python -m src.cli communities
 python -m src.cli ask "câu hỏi" --method all
 python -m src.cli evaluate --ragas         # cần data/eval/questions.json (xem mẫu data/eval/sample_questions.json)
 python -m src.cli summarize                # sau khi chấm tay results/manual_grading.csv
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 Chi tiết từng bước, cách viết bộ câu hỏi và giải thích từng thành phần (để bảo vệ): [docs/HUONG_DAN.md](docs/HUONG_DAN.md).

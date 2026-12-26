@@ -3,13 +3,15 @@
 - source_hit: trong các chunk truy hồi có chunk nào đến từ đúng tài liệu (và đúng trang, nếu có) chứa đáp án không.
 - evidence_hit: tỉ lệ cụm từ bằng chứng ("evidence") xuất hiện trong ngữ cảnh truy hồi.
 - latency: thời gian trả lời trung bình và trung vị.
+- answer_f1 / answer_recall: số âm tiết chung giữa câu trả lời và đáp án chuẩn (token-F1, và phần đáp án được nhắc tới).
 Cộng thêm (nếu đã chạy) điểm RAGAS và điểm chấm tay.
 """
-from collections import defaultdict
+import re
+from collections import Counter, defaultdict
 from statistics import mean, median
 
 from src import config
-from src.text import nfc
+from src.text import nfc, words
 
 
 def source_hit(result: dict, references: list[tuple[str, int | None]]) -> float | None:
@@ -36,6 +38,19 @@ def evidence_hit(result: dict, evidence: list[str]) -> float | None:
     return round(sum(nfc(item).lower() in haystack for item in evidence) / len(evidence), 3)
 
 
+def answer_overlap(answer: str, truth: str) -> tuple[float, float] | None:
+    """(token-F1, recall đáp án) theo âm tiết, bỏ số trích dẫn [1]. Không cần LLM, không thay được chấm tay."""
+    got = Counter(words(re.sub(r"\[\d+\]", " ", answer or "")))
+    want = Counter(words(truth))
+    if not want:
+        return None
+    common = sum((got & want).values())
+    recall = common / sum(want.values())
+    precision = common / sum(got.values()) if got else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if common else 0.0
+    return round(f1, 3), round(recall, 3)
+
+
 def _avg(values) -> float | None:
     values = [v for v in values if v is not None]
     return round(mean(values), 3) if values else None
@@ -49,7 +64,7 @@ def summarize(rows: list[dict], grades: dict | None = None) -> list[dict]:
         groups[(row["method"], row.get("type") or "?")].append(row)
         groups[(row["method"], "all")].append(row)
 
-    method_order = list(config.METHODS.values())
+    method_order = [*config.METHODS.values(), *config.EXPERIMENTS.values()]
     type_order = [*config.QUESTION_TYPES, "all"]
     summary = []
     for (method, qtype), items in sorted(groups.items(), key=lambda kv: (
@@ -67,6 +82,9 @@ def summarize(rows: list[dict], grades: dict | None = None) -> list[dict]:
             "latency_mean": round(mean(latencies), 3) if latencies else None,
             "latency_median": round(median(latencies), 3) if latencies else None,
         }
+        overlaps = [answer_overlap(r["answer"], r.get("ground_truth", "")) for r in ok if r.get("answer")]
+        entry["answer_f1"] = _avg(o[0] for o in overlaps if o)
+        entry["answer_recall"] = _avg(o[1] for o in overlaps if o)
         for metric in config.RAGAS_METRICS:
             entry[metric] = _avg((r.get("ragas") or {}).get(metric) for r in ok)
         graded = [grades[(r["question_id"], method)] for r in items if (r["question_id"], method) in grades]
@@ -78,6 +96,7 @@ def summarize(rows: list[dict], grades: dict | None = None) -> list[dict]:
 
 COLUMNS = [("method", "Phương pháp"), ("type", "Loại câu"), ("n", "Số câu"), ("errors", "Lỗi"),
            ("source_hit", "Đúng nguồn"), ("evidence_hit", "Có bằng chứng"),
+           ("answer_f1", "Token-F1"), ("answer_recall", "Recall đáp án"),
            ("faithfulness", "Faithfulness"), ("answer_relevancy", "Answer Rel."),
            ("context_precision", "Ctx Precision"), ("context_recall", "Ctx Recall"),
            ("manual_accuracy", "Chấm tay"), ("latency_mean", "Latency TB (s)")]

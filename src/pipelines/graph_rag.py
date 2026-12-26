@@ -200,8 +200,9 @@ class EntityLinker:
     """Nối tên trong câu hỏi với thực thể trong đồ thị: khớp tên / tên gọi khác → tìm theo từ (fulltext) →
     cosine embedding; kèm quét các tên thực thể xuất hiện nguyên văn trong câu hỏi (phòng khi LLM bỏ sót)."""
 
-    def __init__(self, store, embedder=None):
+    def __init__(self, store, embedder=None, exclude=None):
         self.store = store
+        self.exclude = set(exclude or ())  # key thực thể chung chung, không dùng làm điểm xuất phát
         self.embedder = embedder
         self._entities = None
         self._alias_to_key = {}
@@ -228,12 +229,12 @@ class EntityLinker:
         keys = []
         for mention in mentions:
             key = self._match_mention(mention)
-            if key and key not in keys:
+            if key and key not in keys and key not in self.exclude:
                 keys.append(key)
         if self._pattern:
             for match in self._pattern.finditer(nfc(question)):
                 key = self._alias_to_key.get(entity_key(match.group()))
-                if key and key not in keys:
+                if key and key not in keys and key not in self.exclude:
                     keys.append(key)
         return [self._entities[key] for key in keys[:limit or config.MAX_SEED_ENTITIES] if key in self._entities]
 
@@ -281,17 +282,28 @@ class GraphRAG(Pipeline):
     key = "graph"
     method = config.METHODS["graph"]
 
-    def __init__(self, store, llm=None, vectorstore=None, embedder=None, communities=None):
+    def __init__(self, store, llm=None, vectorstore=None, embedder=None, communities=None, exclude=None,
+                 method: str | None = None):
         super().__init__(llm)
+        self.method = method or self.method
+        self._analysis = None if exclude is None else {}  # chỉ bản thí nghiệm nhớ kết quả phân tích
         self.store = store
         self.vectorstore = vectorstore
         self.embedder = embedder if embedder is not None else getattr(vectorstore, "embedder", None)
         self.communities = communities or []
-        self.linker = EntityLinker(store, self.embedder)
+        self.linker = EntityLinker(store, self.embedder, exclude)
         self._community_vectors = None
 
     # ===== Phân tích câu hỏi =====
     def analyze(self, question: str) -> dict:
+        """Nhớ kết quả theo câu hỏi: các bản thí nghiệm dùng chung một GraphRAG nên phải xuất phát từ cùng thực thể."""
+        if self._analysis is None:
+            return self._analyze(question)
+        if question not in self._analysis:
+            self._analysis[question] = self._analyze(question)
+        return dict(self._analysis[question])
+
+    def _analyze(self, question: str) -> dict:
         """Gộp phân loại LOCAL/GLOBAL và trích thực thể vào 1 lượt gọi LLM; lỗi thì quay về luật từ khoá."""
         fallback = {"type": heuristic_type(question), "entities": []}
         if self.llm is None:
@@ -308,10 +320,8 @@ class GraphRAG(Pipeline):
                 "entities": [e for e in raw_entities if isinstance(e, str) and e.strip()]}
 
     # ===== Local search =====
-    def retrieve(self, question: str, mentions: list[str] | None = None) -> dict:
-        """Truy hồi local (không sinh câu trả lời): thực thể xuất phát → đường quan hệ → chunk bằng chứng,
-        gộp với top-k vector."""
-        start = time.perf_counter()
+    def find_paths(self, question: str, mentions: list[str] | None = None) -> tuple[list[dict], list[dict]]:
+        """Thực thể xuất phát và các đường quan hệ đã xếp hạng."""
         seeds = self.linker.link(question, mentions or [])
         seed_keys = [seed["key"] for seed in seeds]
         paths = []
@@ -328,6 +338,14 @@ class GraphRAG(Pipeline):
                                                  config.PATHS_PER_SEED, end_types=sorted(type_hints))
         paths = rank_paths(paths, set(seed_keys), type_hints,
                            question_relation_hints(question))[:config.MAX_GRAPH_PATHS]
+        return seeds, paths
+
+    def retrieve(self, question: str, mentions: list[str] | None = None) -> dict:
+        """Truy hồi local (không sinh câu trả lời): thực thể xuất phát → đường quan hệ → chunk bằng chứng,
+        gộp với top-k vector."""
+        start = time.perf_counter()
+        seeds, paths = self.find_paths(question, mentions)
+        seed_keys = [seed["key"] for seed in seeds]
         graph_chunks = self._graph_chunks(paths, seed_keys)
         graph_time = time.perf_counter() - start
 

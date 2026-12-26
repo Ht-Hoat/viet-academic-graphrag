@@ -27,6 +27,7 @@ neo4j>=5.20                  # chỉ cần khi GRAPH_BACKEND=neo4j
 # ===== Đánh giá =====
 ragas>=0.2,<0.4
 pandas>=2.0
+openpyxl>=3.1                # file Excel chấm tay cho nhóm
 
 # ===== Giao diện demo =====
 streamlit>=1.35

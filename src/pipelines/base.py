@@ -31,18 +31,21 @@ DOC_CONTEXT_HEADER = "=== Trích đoạn tài liệu ==="
 GRAPH_FACT_PREFIX = "Quan hệ trong đồ thị tri thức: "
 
 
-def build_context(chunks: list[Chunk], facts: list[str] | None = None) -> str:
+def build_context(chunks: list[Chunk], facts: list[str] | None = None, facts_last: bool = False) -> str:
     parts = []
     if facts:
         parts.append(GRAPH_CONTEXT_HEADER + "\n" + "\n".join(f"- {fact}" for fact in facts))
     if chunks:
         parts.append(DOC_CONTEXT_HEADER + "\n" + "\n\n".join(
             f"[{i}] Nguồn: {source_label(c.source, c.page)}\n{c.text}" for i, c in enumerate(chunks, 1)))
+    if facts_last:
+        parts.reverse()
     return "\n\n".join(parts) or "(Không tìm thấy ngữ cảnh liên quan)"
 
 
-def answer_prompt(question: str, chunks: list[Chunk], facts: list[str] | None = None) -> str:
-    return ANSWER_PROMPT.format(not_found=NOT_FOUND, context=build_context(chunks, facts), question=question)
+def answer_prompt(question: str, chunks: list[Chunk], facts: list[str] | None = None, facts_last: bool = False) -> str:
+    return ANSWER_PROMPT.format(not_found=NOT_FOUND, context=build_context(chunks, facts, facts_last),
+                                question=question)
 
 
 class Pipeline:
@@ -67,10 +70,11 @@ class Pipeline:
         timings = dict(retrieved.pop("timings", {}))
         chunks = retrieved.pop("chunks")
         facts = retrieved.pop("facts", [])
+        facts_last = retrieved.pop("facts_last", False)
         answer = ""
         if generate:
             t = time.perf_counter()
-            answer = self.complete(answer_prompt(question, chunks, facts))
+            answer = self.complete(answer_prompt(question, chunks, facts, facts_last))
             timings["generate"] = time.perf_counter() - t
         return self.make_result(question, answer, chunks, facts, timings, start, **retrieved)
 

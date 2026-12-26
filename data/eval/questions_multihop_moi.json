@@ -1,0 +1,435 @@
+[
+  {
+    "id": "m030",
+    "question": "Bộ tách từ mà hệ thống nhận dạng thực thể định danh tiếng Việt dùng tập luật trên GATE sử dụng đạt độ chính xác bao nhiêu, theo bài phân loại nội dung tài liệu web bằng LDA?",
+    "ground_truth": "Bộ tách từ đó là vnTokenizer; theo bài phân loại tài liệu web, nó đạt độ chính xác trên 97%.",
+    "type": "multi-hop",
+    "sources": [
+      "ne02_ner_hue.pdf#2",
+      "pl02_phan_loai_web.pdf#3"
+    ],
+    "evidence": [
+      "bộ tách từ được sử dụng là vnTokenizer",
+      "độ chính xác trên 97"
+    ]
+  },
+  {
+    "id": "m031",
+    "question": "Gói công cụ tách từ trong bài tóm tắt văn bản tiếng Việt bằng mô hình sequence-to-sequence có thành phần n-gram được huấn luyện trên kho ngữ liệu nào, gồm bao nhiêu câu?",
+    "ground_truth": "Gói công cụ đó là vnTokenizer; mô hình n-gram của nó được huấn luyện trên VietTreebank, gồm 70.000 câu đã được tách từ.",
+    "type": "multi-hop",
+    "sources": [
+      "tm02_seq2seq.pdf#7",
+      "pl02_phan_loai_web.pdf#3"
+    ],
+    "evidence": [
+      "gói công cụ vnTokenizer",
+      "VietTreebank (70.000 câu"
+    ]
+  },
+  {
+    "id": "m032",
+    "question": "Hai thuật toán xếp hạng trên đồ thị mà luận án tóm tắt báo mạng điện tử của Lê Ngọc Thắng dựa vào đạt ROUGE-1 bao nhiêu trên bộ dữ liệu Baomoi trong bài tóm tắt kết hợp học sâu và học tăng cường?",
+    "ground_truth": "Hai thuật toán là TextRank và LexRank; trên Baomoi, TextRank đạt ROUGE-1 44,7 và LexRank đạt 38,5.",
+    "type": "multi-hop",
+    "sources": [
+      "tm06_tomtat_la_le_ngoc_thang.pdf#12",
+      "tm01_trich_rut_hoc_tang_cuong.pdf#6"
+    ],
+    "evidence": [
+      "thuật toán LexRank được giới thiệu bởi",
+      "38,5 17,0 28,9 TextRank 26,0 7,3 19,2 44,7"
+    ]
+  },
+  {
+    "id": "m033",
+    "question": "Bài khảo sát các mô hình phân loại văn bản nhắc đến một phương pháp phân loại tiếng Việt kết hợp TextRank với một hệ số tương tự. Khi dùng chính độ đo đó để tính độ tương đồng câu, mô hình PageRank cải tiến đạt precision bao nhiêu trên kho VNNEWS.25?",
+    "ground_truth": "Hệ số đó là Jaccard; mô hình PageRank dùng Jaccard đạt precision 52,0 trên VNNEWS.25, cao nhất trong ba độ đo được thử (Jaro 46,4; Contrast Model 51,4).",
+    "type": "multi-hop",
+    "sources": [
+      "pl01_khao_sat_phan_loai.pdf#7",
+      "tm06_tomtat_la_le_ngoc_thang.pdf#15"
+    ],
+    "evidence": [
+      "hệ số tương tự Jaccard",
+      "52.0"
+    ]
+  },
+  {
+    "id": "m034",
+    "question": "Mô hình được chọn để triển khai trong hệ thống trả lời câu hỏi về quy chế học tập của Trường ĐH Công nghiệp TP.HCM do công ty nào giới thiệu và vào năm nào?",
+    "ground_truth": "Mô hình được chọn là RoBERTa (F1 75,59%); RoBERTa do Facebook giới thiệu năm 2019.",
+    "type": "multi-hop",
+    "sources": [
+      "hd01_quy_dinh_hoc_tap_bert.pdf#1",
+      "pl04_gom_cum_phobert.pdf#4"
+    ],
+    "evidence": [
+      "Mô hình RoBERTa được lựa chọn",
+      "giới thiệu bởi Facebook trong năm 2019"
+    ]
+  },
+  {
+    "id": "m035",
+    "question": "Mô hình cho kết quả tốt nhất khi phân tích cảm xúc bình luận về nhãn hàng Unilever trên Shopee được viện nghiên cứu nào thực hiện và trình bày vào thời gian nào?",
+    "ground_truth": "Mô hình tốt nhất là PhoBERT (F1 71%, accuracy 74%); PhoBERT do Nguyen và cộng sự thực hiện ở viện nghiên cứu VinAI, trình bày vào tháng 03/2020.",
+    "type": "multi-hop",
+    "sources": [
+      "cx08_hcmue_phobert.pdf#6",
+      "pl04_gom_cum_phobert.pdf#4"
+    ],
+    "evidence": [
+      "mô hình PhoBERT cho kết quả tốt nhất",
+      "VinAI Việt Nam vào tháng 03/2020"
+    ]
+  },
+  {
+    "id": "m036",
+    "question": "Thuật toán có F1 thấp nhất trong thí nghiệm phân tích bình luận Shopee có thể dùng những loại khoảng cách nào giữa hai điểm dữ liệu, theo bài tổng quan về phát hiện tự động tin giả?",
+    "ground_truth": "Thuật toán đó là KNN (F1 29%); theo bài tổng quan về tin giả, KNN có thể dùng khoảng cách Euclidean, Manhattan hoặc Minkowski.",
+    "type": "multi-hop",
+    "sources": [
+      "cx08_hcmue_phobert.pdf#6",
+      "tg03_tong_quan_tin_gia.pdf#5"
+    ],
+    "evidence": [
+      "KNN 32% 43% 29% 42%",
+      "Manhattan"
+    ]
+  },
+  {
+    "id": "m037",
+    "question": "Mô hình có độ chính xác thấp nhất trong ba mô hình phát hiện tin giả được thử trên bộ VFND và Fake or real news đạt accuracy bao nhiêu khi phân tích cảm xúc trên dữ liệu YouTube?",
+    "ground_truth": "Mô hình đó là LSTM (accuracy kiểm thử 0,565 trên VFND và 0,5 trên Fake or real news); trong bài phân tích cảm xúc YouTube, LSTM dùng GloVe đạt accuracy 78,33%.",
+    "type": "multi-hop",
+    "sources": [
+      "tg01_tin_gia_hcmue.pdf#11",
+      "cx02_cam_xuc_youtube.pdf#10"
+    ],
+    "evidence": [
+      "0.565",
+      "LSTM GloVe 5,888 0,7864 0,7833"
+    ]
+  },
+  {
+    "id": "m038",
+    "question": "Thư viện được dùng để tách từ trong nghiên cứu phân tích cảm xúc trên dữ liệu YouTube là của tác giả nào, theo bài cải tiến PhoBERT cho chatbot thông tin khách sạn?",
+    "ground_truth": "Thư viện đó là underthesea; bài về chatbot khách sạn ghi đây là thư viện của Vu Anh.",
+    "type": "multi-hop",
+    "sources": [
+      "cx02_cam_xuc_youtube.pdf#5",
+      "hd02_phobert_chatbot_khach_san.pdf#3"
+    ],
+    "evidence": [
+      "bộ tách từ của underthesea",
+      "UnderTheSea của Vu Anh"
+    ]
+  },
+  {
+    "id": "m039",
+    "question": "Tại hội nghị cung cấp dữ liệu cho nghiên cứu gom cụm bài báo khoa học bằng PhoBERT, tác giả luận án về tóm tắt văn bản báo mạng điện tử đã công bố bài nào năm 2020?",
+    "ground_truth": "Hội nghị đó là FAIR (Hội nghị khoa học quốc gia về Nghiên cứu cơ bản và ứng dụng CNTT); năm 2020 Lê Ngọc Thắng cùng Lê Quang Minh và Phạm Bảo Sơn công bố bài “Tóm tắt báo mạng điện tử tiếng Việt sử dụng TextRank”.",
+    "type": "multi-hop",
+    "sources": [
+      "pl04_gom_cum_phobert.pdf#1",
+      "tm06_tomtat_la_le_ngoc_thang.pdf#27"
+    ],
+    "evidence": [
+      "hội nghị khoa học FAIR",
+      "Tóm tắt báo mạng điện tử tiếng Việt sử dụng TextRank"
+    ]
+  },
+  {
+    "id": "m040",
+    "question": "Trang báo điện tử cung cấp dữ liệu cho nghiên cứu phân loại tài liệu web bằng LDA đóng góp bao nhiêu văn bản trong kho ngữ liệu VNNEWS.100.2018?",
+    "ground_truth": "Trang đó là vnexpress.net; trang này đóng góp 55 trong tổng số 100 văn bản của kho VNNEWS.100.2018.",
+    "type": "multi-hop",
+    "sources": [
+      "pl02_phan_loai_web.pdf#7",
+      "tm06_tomtat_la_le_ngoc_thang.pdf#11"
+    ],
+    "evidence": [
+      "trang báo điện tử vnexpress.net",
+      "https://vnexpress.net: 55 văn bản"
+    ]
+  },
+  {
+    "id": "m041",
+    "question": "Nền tảng mã nguồn mở mà hệ thống nhận dạng thực thể của Nguyễn Bá Đạt được phát triển trên đó cũng là nền của một hệ thống nhận dạng thực thể khác có bài báo trong kho. Hệ thống đó đạt độ đo F tổng thể bao nhiêu, trên tập kiểm tra gồm bao nhiêu bài báo?",
+    "ground_truth": "Nền tảng đó là GATE; hệ thống còn lại là hệ thống dùng tập luật của Nguyễn Lê Trung Thành, đạt độ đo F 80,64% trên tập kiểm tra D2 gồm 50 bài báo.",
+    "type": "multi-hop",
+    "sources": [
+      "ne01_ner_crf.pdf#3",
+      "ne02_ner_hue.pdf#4",
+      "ne02_ner_hue.pdf#5"
+    ],
+    "evidence": [
+      "mã nguồn mở Gate",
+      "gồm 50 bài báo",
+      "80,64%"
+    ]
+  },
+  {
+    "id": "m042",
+    "question": "Kho ngữ liệu dùng để huấn luyện mô hình n-gram của công cụ vnTokenizer đóng góp bao nhiêu câu trong kho ngữ liệu gán nhãn vai nghĩa ở luận án của Hà Mỹ Linh?",
+    "ground_truth": "Kho đó là VietTreebank; nó đóng góp 1.000 câu trong tổng số 2.570 câu của kho gán nhãn vai nghĩa (1.570 câu còn lại từ Hoàng tử bé).",
+    "type": "multi-hop",
+    "sources": [
+      "pl02_phan_loai_web.pdf#3",
+      "tt03_tomtat_la_ha_my_linh.pdf#16"
+    ],
+    "evidence": [
+      "VietTreebank (70.000 câu",
+      "2,570 câu",
+      "1,000"
+    ]
+  },
+  {
+    "id": "m043",
+    "question": "Mô hình BERT đa ngôn ngữ được huấn luyện trên bao nhiêu ngôn ngữ theo bài về chatbot thông tin khách sạn, và có bao nhiêu chiều, bao nhiêu tham số theo bài tóm tắt trích rút dùng học tăng cường?",
+    "ground_truth": "Theo bài về chatbot khách sạn, BERT đa ngôn ngữ (bert-base-multilingual-cased) được huấn luyện trên 104 ngôn ngữ; theo bài tóm tắt trích rút, mBERT có 768 chiều và 110 triệu tham số (cả hai bài đều ghi 12 lớp).",
+    "type": "multi-hop",
+    "sources": [
+      "hd02_phobert_chatbot_khach_san.pdf#9",
+      "tm01_trich_rut_hoc_tang_cuong.pdf#3"
+    ],
+    "evidence": [
+      "104 ngôn ngữ",
+      "110 triệu tham số"
+    ]
+  },
+  {
+    "id": "m044",
+    "question": "Tác giả liên hệ của bài tóm tắt trích rút kết hợp học sâu và học tăng cường là tác giả đứng đầu của một bài khác trong kho. Bài đó thu thập bao nhiêu văn bản từ các trang web và trích chọn được bao nhiêu câu để thử nghiệm?",
+    "ground_truth": "Tác giả đó là Lê Thanh Hương; bài trích rút quan hệ bằng lan truyền nhãn thu thập 950 văn bản từ các trang web và trích chọn được 1.200 câu.",
+    "type": "multi-hop",
+    "sources": [
+      "tm01_trich_rut_hoc_tang_cuong.pdf#1",
+      "ne06_trich_rut_quan_he_lan_truyen_nhan.pdf#1",
+      "ne06_trich_rut_quan_he_lan_truyen_nhan.pdf#10"
+    ],
+    "evidence": [
+      "Lê Thanh Hương1*",
+      "LÊ THANH HƯƠNG1",
+      "950 văn bản",
+      "1200 câu"
+    ]
+  },
+  {
+    "id": "m045",
+    "question": "Tác giả đứng đầu bài nhận dạng thực thể định danh tiếng Việt bằng CRF++ cũng đứng đầu một bài khác trong kho. Trong bài đó, phương pháp nào đạt F1 cao nhất ở lĩnh vực chính trị và bằng bao nhiêu?",
+    "ground_truth": "Tác giả đó là Võ Trung Hùng; trong bài tổng quan về tin giả, RNN đạt F1 cao nhất ở lĩnh vực chính trị là 0,77 (SVM 0,67; CNN 0,68).",
+    "type": "multi-hop",
+    "sources": [
+      "ne01_ner_crf.pdf#1",
+      "tg03_tong_quan_tin_gia.pdf#1",
+      "tg03_tong_quan_tin_gia.pdf#7"
+    ],
+    "evidence": [
+      "Võ Trung Hùng1",
+      "Võ Trung Hùng1",
+      "0,78 0,77 0,77"
+    ]
+  },
+  {
+    "id": "m046",
+    "question": "Thư viện dùng để tách từ cho PhoBERT trong nghiên cứu chatbot thông tin khách sạn do ai phát triển, theo luận án tóm tắt văn bản báo mạng điện tử?",
+    "ground_truth": "Thư viện đó là VnCoreNLP; luận án của Lê Ngọc Thắng ghi công cụ này được phát triển bởi Thành Vũ và cộng sự.",
+    "type": "multi-hop",
+    "sources": [
+      "hd02_phobert_chatbot_khach_san.pdf#9",
+      "tm06_tomtat_la_le_ngoc_thang.pdf#11"
+    ],
+    "evidence": [
+      "theo thư viện VnCoreNLP",
+      "phát triển bởi Thành Vũ"
+    ]
+  },
+  {
+    "id": "m047",
+    "question": "Mô hình có F1 thấp nhất trong bốn mô hình được thử cho hệ thống trả lời câu hỏi về quy chế của Trường ĐH Công nghiệp TP.HCM đã được tiền huấn luyện trên khoảng bao nhiêu dữ liệu và lấy từ những nguồn nào?",
+    "ground_truth": "Mô hình đó là PhoBERT (F1 45,13%); PhoBERT được huấn luyện trên khoảng 20GB dữ liệu, gồm 1GB Wikipedia tiếng Việt và 19GB ngữ liệu tin tức tiếng Việt.",
+    "type": "multi-hop",
+    "sources": [
+      "hd01_quy_dinh_hoc_tap_bert.pdf#1",
+      "pl04_gom_cum_phobert.pdf#4"
+    ],
+    "evidence": [
+      "PhoBERT là 45.13%",
+      "1GB dữ liệu trên Wikipedia"
+    ]
+  },
+  {
+    "id": "m048",
+    "question": "Bộ nhúng từ dùng cho hai mô hình CNN và LSTM trong nghiên cứu phân tích cảm xúc YouTube có số chiều bao nhiêu khi được dùng trong đề án phân loại câu của Trường ĐH Công nghiệp Hà Nội?",
+    "ground_truth": "Bộ nhúng đó là GloVe; trong đề án phân loại câu, mỗi từ được biểu diễn bằng vector nhúng 200 chiều.",
+    "type": "multi-hop",
+    "sources": [
+      "cx02_cam_xuc_youtube.pdf#10",
+      "pl09_phan_loai_cau_haui.pdf#82"
+    ],
+    "evidence": [
+      "CNN GloVe",
+      "vector nhúng 200 chiều"
+    ]
+  },
+  {
+    "id": "m049",
+    "question": "Bộ dữ liệu mà bài về các khái niệm phân tích cảm xúc tiếng Việt cho biết do N.L.T. Ngan và cộng sự cung cấp đã được một nghiên cứu khác trong kho kế thừa. Nghiên cứu đó xây dựng được bao nhiêu câu, gán nhãn theo bao nhiêu khía cạnh?",
+    "ground_truth": "Bộ dữ liệu đó là UIT-VSFC; nghiên cứu kế thừa đã xây dựng 5.010 câu phản hồi được gán nhãn theo 11 khía cạnh và 3 trạng thái cảm xúc.",
+    "type": "multi-hop",
+    "sources": [
+      "cx12_khai_niem_phan_tich_cam_xuc.pdf#5",
+      "cx09_tnu_5101.pdf#3"
+    ],
+    "evidence": [
+      "Ngan",
+      "UIT-VSFC",
+      "5010 câu"
+    ]
+  },
+  {
+    "id": "m050",
+    "question": "Naive Bayes và SVM xếp hạng thế nào về accuracy trong nghiên cứu phân tích cảm xúc YouTube (đặc trưng TF-IDF) và trong nghiên cứu phát hiện tin giả (bộ Fake or real news, tập kiểm thử)?",
+    "ground_truth": "Thứ hạng đảo ngược: với TF-IDF trên dữ liệu YouTube, Naive Bayes (80,41%) cao hơn SVM (76,66%); trên Fake or real news, SVM (0,89) cao hơn Naive Bayes (0,84).",
+    "type": "multi-hop",
+    "sources": [
+      "cx02_cam_xuc_youtube.pdf#10",
+      "tg01_tin_gia_hcmue.pdf#11"
+    ],
+    "evidence": [
+      "0,8020 0,8041",
+      "0.89"
+    ]
+  },
+  {
+    "id": "m051",
+    "question": "CNN có tốt hơn LSTM ở cả nghiên cứu phân tích cảm xúc YouTube lẫn bài toán phát hiện khía cạnh trong phản hồi sinh viên không? Chênh lệch là bao nhiêu?",
+    "ground_truth": "Có, nhưng chênh lệch nhỏ ở cả hai: trên YouTube, CNN đạt accuracy 80,25% so với 78,33% của LSTM (hơn 1,92 điểm); ở bài toán phát hiện khía cạnh, CNN đạt F1 76,11% so với 75,50% (hơn 0,61 điểm).",
+    "type": "multi-hop",
+    "sources": [
+      "cx02_cam_xuc_youtube.pdf#10",
+      "cx09_tnu_5101.pdf#7"
+    ],
+    "evidence": [
+      "LSTM GloVe 5,888 0,7864 0,7833",
+      "LSTM 73,25 77,90 75,50 CNN 72,60 79,98 76,11"
+    ]
+  },
+  {
+    "id": "m052",
+    "question": "F1 của LSTM trong nghiên cứu bình luận Shopee và trong bài toán phát hiện khía cạnh ở phản hồi sinh viên là bao nhiêu, và LSTM đứng ở vị trí nào so với các mô hình khác trong mỗi nghiên cứu?",
+    "ground_truth": "Ở nghiên cứu Shopee, LSTM đạt F1 34%, chỉ cao hơn KNN (29%) và kém xa BERT (65%) và PhoBERT (71%). Ở bài toán phát hiện khía cạnh, LSTM đạt F1 75,50%, đứng thứ ba trong sáu mô hình, sau BiLSTM-CNN (78,93%) và CNN (76,11%).",
+    "type": "multi-hop",
+    "sources": [
+      "cx08_hcmue_phobert.pdf#6",
+      "cx09_tnu_5101.pdf#7"
+    ],
+    "evidence": [
+      "LSTM 35% 34% 34% 37%",
+      "LSTM 73,25 77,90 75,50"
+    ]
+  },
+  {
+    "id": "m053",
+    "question": "Khi tinh chỉnh PhoBERT, nghiên cứu gom cụm bài báo khoa học và nghiên cứu chatbot thông tin khách sạn đặt tốc độ học, batch size và số epoch khác nhau thế nào?",
+    "ground_truth": "Nghiên cứu gom cụm bài báo dùng tốc độ học 2e-5, batch size 32, 10 epoch; nghiên cứu chatbot khách sạn dùng tốc độ học 1e-5, batch size 8, 20 epoch.",
+    "type": "multi-hop",
+    "sources": [
+      "pl04_gom_cum_phobert.pdf#9",
+      "hd02_phobert_chatbot_khach_san.pdf#8"
+    ],
+    "evidence": [
+      "2e-5 32 256 10",
+      "epochs=20"
+    ]
+  },
+  {
+    "id": "m054",
+    "question": "Ba nghiên cứu có tinh chỉnh PhoBERT trên Google Colab, gồm hệ thống trả lời câu hỏi về quy chế học tập, phân loại phản hồi sinh viên so sánh với Naive Bayes, và gom cụm bài báo khoa học, dùng GPU nào? GPU nào có bộ nhớ lớn nhất?",
+    "ground_truth": "Hệ thống hỏi đáp quy chế dùng Tesla P100-PCIE-16GB, nghiên cứu phản hồi sinh viên dùng NVIDIA Tesla T4 (16 GB), nghiên cứu gom cụm bài báo dùng A100-SXM4-40GB. A100 có bộ nhớ lớn nhất (40GB).",
+    "type": "multi-hop",
+    "sources": [
+      "hd01_quy_dinh_hoc_tap_bert.pdf#9",
+      "pl07_phobert_naive_bayes.pdf#7",
+      "pl04_gom_cum_phobert.pdf#8"
+    ],
+    "evidence": [
+      "Tesla P100-PCIE-16GB",
+      "NVIDIA Tesla T4",
+      "A100-SXM4-40GB"
+    ]
+  },
+  {
+    "id": "m055",
+    "question": "Giữa TextRank và LexRank bản gốc, thuật toán nào tốt hơn trên bộ Baomoi (ROUGE-1) và trên kho VNNEWS.100.2018 (precision)?",
+    "ground_truth": "Kết quả ngược nhau: trên Baomoi, TextRank tốt hơn (ROUGE-1 44,7 so với 38,5); trên VNNEWS.100.2018, LexRank nhỉnh hơn (precision 65,0 so với 64,0).",
+    "type": "multi-hop",
+    "sources": [
+      "tm01_trich_rut_hoc_tang_cuong.pdf#6",
+      "tm06_tomtat_la_le_ngoc_thang.pdf#15"
+    ],
+    "evidence": [
+      "38,5 17,0 28,9 TextRank 26,0 7,3 19,2 44,7",
+      "LexRank based Sim VNNEWS.100.2018 65,0"
+    ]
+  },
+  {
+    "id": "m056",
+    "question": "PhoBERT tinh chỉnh cao hơn phương pháp truyền thống bao nhiêu điểm F1 trong nghiên cứu tìm câu hỏi tương đồng và trong nhiệm vụ phân loại cảm xúc ở chủ đề giảng dạy của phản hồi sinh viên? Phương pháp truyền thống trong mỗi nghiên cứu là gì?",
+    "ground_truth": "Ở bài câu hỏi tương đồng, PhoBERT đạt F1 0,8365 so với 0,7556 của TF-IDF + Cosine Similarity (hơn khoảng 8,1 điểm phần trăm). Ở phân loại cảm xúc chủ đề giảng dạy, PhoBERT đạt F1 82,6% so với 72,1% của Naive Bayes (hơn 10,5 điểm).",
+    "type": "multi-hop",
+    "sources": [
+      "hd08_tuong_dong_cau_hoi.pdf#9",
+      "pl07_phobert_naive_bayes.pdf#8"
+    ],
+    "evidence": [
+      "0,7556 PhoBERT",
+      "72.1 (±1.9) PhoBERT"
+    ]
+  },
+  {
+    "id": "m057",
+    "question": "Hệ thống trả lời câu hỏi về quy chế học tập và hệ thống tìm câu hỏi tương đồng dùng PhoBERT chọn nội dung liên quan đến câu hỏi bằng kỹ thuật nào, và hai cách đó khác nhau ở điểm gì?",
+    "ground_truth": "Hệ thống hỏi đáp quy chế dùng BM25, tính mức độ liên quan của đoạn văn theo từ khoá; hệ thống tìm câu hỏi tương đồng dùng FAISS để tìm trên các vector ngữ nghĩa do PhoBERT sinh ra.",
+    "type": "multi-hop",
+    "sources": [
+      "hd01_quy_dinh_hoc_tap_bert.pdf#5",
+      "hd08_tuong_dong_cau_hoi.pdf#5"
+    ],
+    "evidence": [
+      "BM25 để tạo véc tơ",
+      "thư viện FAISS được triển khai"
+    ]
+  },
+  {
+    "id": "m058",
+    "question": "Thuật toán phân cụm nào được dùng cùng với K-means trong công trình của Trieu Hai Nguyen (được bài chatbot khách sạn trích dẫn) và trong luận án của Hà Mỹ Linh, và mỗi công trình phân cụm đối tượng gì?",
+    "ground_truth": "Công trình của Trieu Hai Nguyen dùng K-Means và DBSCAN để phân nhóm dữ liệu văn bản dựa trên các nhúng của PhoBERT; luận án của Hà Mỹ Linh dùng K-means và HCA để phân cụm động từ tiếng Việt (1.000 cụm).",
+    "type": "multi-hop",
+    "sources": [
+      "hd02_phobert_chatbot_khach_san.pdf#4",
+      "tt03_tomtat_la_ha_my_linh.pdf#20"
+    ],
+    "evidence": [
+      "K-Means và DBSCAN",
+      "K-means và HCA"
+    ]
+  },
+  {
+    "id": "m059",
+    "question": "Trong bài toán phân tích quan điểm theo khía cạnh gồm cả khía cạnh và cảm xúc, mô hình tốt nhất của luận án Nguyễn Thị Xuân Hương và của nghiên cứu về phản hồi sinh viên là gì, trên dữ liệu nào và đạt F1 bao nhiêu?",
+    "ground_truth": "Luận án của Nguyễn Thị Xuân Hương dùng CNN có thêm đặc trưng bên ngoài trên dữ liệu nhà hàng ABSA 2016, đạt F1 77,84; nghiên cứu phản hồi sinh viên dùng BiLSTM-CNN trên 5.010 câu phản hồi, đạt F1 73,78%. Hai kết quả ở hai bộ dữ liệu khác nhau nên không so sánh trực tiếp được.",
+    "type": "multi-hop",
+    "sources": [
+      "cx06_tomtat_la_xuan_huong.pdf#20",
+      "cx06_tomtat_la_xuan_huong.pdf#21",
+      "cx09_tnu_5101.pdf#7"
+    ],
+    "evidence": [
+      "ABSA 2016",
+      "77.84",
+      "73,64 73,93 73,78"
+    ]
+  }
+]

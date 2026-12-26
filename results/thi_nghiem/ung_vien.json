@@ -1,0 +1,4983 @@
+[
+ {
+  "id": "s001",
+  "type": "single-hop",
+  "seeds": [
+   "Hồ Tú Bảo",
+   "Lương Chi Mai",
+   "công cụ cơ bản tiền xử lý văn bản",
+   "bài viết",
+   "công nghệ"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 6,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s002",
+  "type": "single-hop",
+  "seeds": [
+   "Ông già đi nhanh quá"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s003",
+  "type": "single-hop",
+  "seeds": [
+   "Hồ Tú Bảo",
+   "Lương Chi Mai",
+   "Việt Nam"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s004",
+  "type": "single-hop",
+  "seeds": [
+   "anh Hải",
+   "tầng hai",
+   "nhập nhằng"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s005",
+  "type": "single-hop",
+  "seeds": [
+   "bộ phân tích cú pháp",
+   "phương pháp làm trơn nội suy tuyến tính",
+   "hệ số cao nhất",
+   "LPCFG",
+   "xác suất luật"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s006",
+  "type": "single-hop",
+  "seeds": [
+   "Hà Mỹ Linh",
+   "mô hình phân tích cú pháp phụthuộc tiếng Việt",
+   "luận án",
+   "mô hình phân tích cú pháp",
+   "F1"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s007",
+  "type": "single-hop",
+  "seeds": [
+   "biểu diễn ngữ nghĩa",
+   "AMR",
+   "cấu trúc cơ bản của mô hình",
+   "bài toán phân loại quan điểm",
+   "luận án"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s008",
+  "type": "single-hop",
+  "seeds": [
+   "Từ điển tiếng Việt dùng cho máy tính",
+   "VCL",
+   "mục từ"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s009",
+  "type": "single-hop",
+  "seeds": [
+   "Đặng Đại Thọ",
+   "giải pháp nhận diện danh từ riêng",
+   "trích rút",
+   "danh từ riêng",
+   "độ chính xác trung bình"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s010",
+  "type": "single-hop",
+  "seeds": [
+   "CRF",
+   "MEMM",
+   "trích rút",
+   "danh từ riêng"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s011",
+  "type": "single-hop",
+  "seeds": [
+   "hệ thống nhận dạng thực thể định danh",
+   "CRF++",
+   "Võ Trung Hùng"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s012",
+  "type": "single-hop",
+  "seeds": [
+   "CRF++",
+   "nhận dạng thực thể"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 6,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s013",
+  "type": "single-hop",
+  "seeds": [
+   "NGUYỄN LÊ TRUNG THÀNH",
+   "hệ thống nhận dạng thực thể định danh",
+   "tập luật"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s014",
+  "type": "single-hop",
+  "seeds": [
+   "hệ thống nhận dạng thực thể định danh",
+   "Trường Đại học Sư phạm Huế",
+   "tập kiểm tra",
+   "tập luật",
+   "Huế"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s015",
+  "type": "single-hop",
+  "seeds": [
+   "hệ thống rút trích ý chính",
+   "EMIS",
+   "tách từ tiếng Việt"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 0.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 0.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 0.0
+   }
+  }
+ },
+ {
+  "id": "s016",
+  "type": "single-hop",
+  "seeds": [
+   "EMIS",
+   "độ quan trọng của câu"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 5,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s017",
+  "type": "single-hop",
+  "seeds": [
+   "LÊ THANH HƯƠNG",
+   "trích rút quan hệ",
+   "lan truyền nhãn"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s018",
+  "type": "single-hop",
+  "seeds": [
+   "phương pháp lan truyền nhãn",
+   "bài toán trích rút mối quan hệ",
+   "SVM",
+   "SVM kết hợp Bootstrapping",
+   "trích rút quan hệ"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s019",
+  "type": "single-hop",
+  "seeds": [
+   "bài trả lời khảo sát",
+   "Hệ thống nhận dạng thực thể trong văn bản tiếng Việt sử dụng mô hình CRF",
+   "phân loại văn bản tiếng Việt",
+   "nhiều nhãn"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s020",
+  "type": "single-hop",
+  "seeds": [
+   "Naive Bayes",
+   "bộ phân loại văn bản"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 6,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s021",
+  "type": "single-hop",
+  "seeds": [
+   "LDA",
+   "Bàn là công cụ học tập",
+   "phân loại nội dung tài liệu web"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s022",
+  "type": "single-hop",
+  "seeds": [
+   "LDA",
+   "bài toán phân loại dữ liệu tiếng Việt",
+   "hy sinh độ chính xác",
+   "phân loại tài liệu",
+   "kết luận"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s023",
+  "type": "single-hop",
+  "seeds": [
+   "gom cụm"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s024",
+  "type": "single-hop",
+  "seeds": [
+   "PhoBERT",
+   "BERT",
+   "hội nghị khoa học FAIR",
+   "FAIR"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s025",
+  "type": "single-hop",
+  "seeds": [
+   "PhoBERT",
+   "Naive Bayes",
+   "Đại học Duy Tân",
+   "nghiên cứu so sánh",
+   "phản hồi của sinh viên"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 1.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s026",
+  "type": "single-hop",
+  "seeds": [
+   "PhoBERT",
+   "Naive Bayes",
+   "Đại học Duy Tân",
+   "5 mức cảm xúc",
+   "phản hồi sinh viên"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s027",
+  "type": "single-hop",
+  "seeds": [
+   "Đề án tốt nghiệp thạc sĩ hệ thống thông tin",
+   "đề án"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector30": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector50": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s028",
+  "type": "single-hop",
+  "seeds": [
+   "CNN",
+   "MR",
+   "SST-2",
+   "đề án"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s029",
+  "type": "single-hop",
+  "seeds": [
+   "Trường Đại học Kỹ thuật Lê Quý Đôn",
+   "phân loại dữ liệu phụ đề Tiếng Việt",
+   "phụ đề YouTube"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s030",
+  "type": "single-hop",
+  "seeds": [
+   "mô hình phân tích cảm xúc",
+   "YouTube",
+   "phụ đề YouTube"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s031",
+  "type": "single-hop",
+  "seeds": [
+   "BERT",
+   "1020 bình luận trung lập",
+   "Unilever",
+   "phân tích thái độ người dùng",
+   "Shopee"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s032",
+  "type": "single-hop",
+  "seeds": [
+   "KNN",
+   "LSTM",
+   "BERT",
+   "PhoBERT",
+   "1020 bình luận trung lập"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s033",
+  "type": "single-hop",
+  "seeds": [
+   "Phân tích ý kiến theo khía cạnh",
+   "phản hồi của sinh viên",
+   "Hà Nội"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s034",
+  "type": "single-hop",
+  "seeds": [
+   "BiLSTM-CNN",
+   "phân tích ý kiến",
+   "phản hồi sinh viên",
+   "các mô hình khác",
+   "Phân tích ý kiến theo khía cạnh"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s035",
+  "type": "single-hop",
+  "seeds": [
+   "bài toán có quan hệ phức tạp",
+   "B. Liu",
+   "HUFLIT",
+   "phân tích cảm xúc tiếng Việt"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s036",
+  "type": "single-hop",
+  "seeds": [
+   "phân tích cảm xúc tiếng Việt"
+  ],
+  "graph_added": 2,
+  "graph_outside_top50": 2,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s037",
+  "type": "single-hop",
+  "seeds": [
+   "Nghiên cứu phương pháp so sánh độ tương đồng văn bản bằng độ đo cosine",
+   "độ đo cosine",
+   "giải pháp kết hợp thuật toán so khớp tối đa",
+   "so sánh độ tương đồng văn bản"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s038",
+  "type": "single-hop",
+  "seeds": [
+   "Trường Đại học Mỏ - Địa chất",
+   "độ tương đồng cosine",
+   "tính độ tương đồng",
+   "Cosine",
+   "ví dụ"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s039",
+  "type": "single-hop",
+  "seeds": [
+   "phương pháp tóm tắt văn bản",
+   "học tăng cường",
+   "ĐH Bách khoa Hà Nội",
+   "trích rút"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s040",
+  "type": "single-hop",
+  "seeds": [
+   "BERT",
+   "CNN",
+   "seq2seq",
+   "Deep Q-Learning",
+   "MMR"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s041",
+  "type": "single-hop",
+  "seeds": [
+   "mô hình hệ thống tóm tắt văn bản báo mạng Tiếng Việt",
+   "Trường Đại học Cần Thơ",
+   "Sequence-to-Sequence",
+   "mô hình tóm tắt văn bản"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s042",
+  "type": "single-hop",
+  "seeds": [
+   "Sequence-to-Sequence",
+   "Điểm ROUGE",
+   "tóm tắt văn bản tiếng Việt"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s043",
+  "type": "single-hop",
+  "seeds": [
+   "Nguyễn Thị Xuân Hương",
+   "Trường ĐH Công nghệ",
+   "ĐHQG Hà Nội",
+   "2018",
+   "phân loại chủ quan"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s044",
+  "type": "single-hop",
+  "seeds": [
+   "kiểm tra chính tả",
+   "dữ liệu Microblog tiếng Việt"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s045",
+  "type": "single-hop",
+  "seeds": [
+   "Tóm tắt đoạn văn bản tiếng Việt dựa trên cách tiếp cận tạo sinh",
+   "Trần Trung",
+   "luận án"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 6,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s046",
+  "type": "single-hop",
+  "seeds": [
+   "Trần Trung",
+   "luận án",
+   "tính mạch lạc"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s047",
+  "type": "single-hop",
+  "seeds": [
+   "bài toán tóm tắt văn bản báo mạng Tiếng Việt",
+   "Lê Ngọc Thắng",
+   "2025",
+   "luận án",
+   "tóm tắt văn bản báo mạng Tiếng Việt"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 5,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s048",
+  "type": "single-hop",
+  "seeds": [
+   "Lê Ngọc Thắng",
+   "phương pháp tóm tắt văn bản báo mạng Tiếng Việt"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s049",
+  "type": "single-hop",
+  "seeds": [
+   "Trường Đại học Công Nghiệp TP.HCM",
+   "hệ thống tự động",
+   "quy định học tập",
+   "câu trả lời"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 5,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s050",
+  "type": "single-hop",
+  "seeds": [
+   "quy định học tập"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s051",
+  "type": "single-hop",
+  "seeds": [
+   "chatbot thông tin khách sạn",
+   "Đại học Huế"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s052",
+  "type": "single-hop",
+  "seeds": [
+   "PhoBERT",
+   "BERT",
+   "FastText",
+   "ý định",
+   "chatbot"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s053",
+  "type": "single-hop",
+  "seeds": [
+   "FAISS",
+   "câu hỏi tương đồng",
+   "diễn đàn"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s054",
+  "type": "single-hop",
+  "seeds": [
+   "PhoBERT",
+   "TF-IDF",
+   "Cosine",
+   "nhận diện cặp câu hỏi tương đồng",
+   "bài toán nhận diện"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s055",
+  "type": "single-hop",
+  "seeds": [
+   "MỘT SỐ PHƯƠNG PHÁP PHÁT HIỆN TIN TỨC GIẢ MẠO TRONG NGÔN NGỮ TIẾNG VIỆT",
+   "Trường Đại học Công nghiệp Thực phẩm Thành phố Hồ Chí Minh",
+   "phát hiện tin tức giả"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s056",
+  "type": "single-hop",
+  "seeds": [
+   "Naive Bayes",
+   "SVM",
+   "LSTM",
+   "VFND",
+   "FRN"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s057",
+  "type": "single-hop",
+  "seeds": [
+   "SVM",
+   "CNN",
+   "RNN",
+   "PHÁT HIỆN TỰ ĐỘNG TIN GIẢ"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "s058",
+  "type": "single-hop",
+  "seeds": [
+   "PHÁT HIỆN TỰ ĐỘNG TIN GIẢ",
+   "phát hiện tin giả"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 6,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m001",
+  "type": "multi-hop",
+  "seeds": [
+   "Nguyễn Lê Minh",
+   "luận án tiến sĩ"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m002",
+  "type": "multi-hop",
+  "seeds": [
+   "Lê Anh Cường",
+   "luận án"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m003",
+  "type": "multi-hop",
+  "seeds": [
+   "LÊ THANH HƯƠNG",
+   "ĐH Bách khoa Hà Nội"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector30": {
+    "evidence": 0.25,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m004",
+  "type": "multi-hop",
+  "seeds": [
+   "Nguyễn Thị Minh Huyền"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 1.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m005",
+  "type": "multi-hop",
+  "seeds": [
+   "Võ Trung Hùng",
+   "Đại học Đà Nẵng"
+  ],
+  "graph_added": 3,
+  "graph_outside_top50": 3,
+  "graph_only_evidence": 0.333,
+  "pools": {
+   "vector5": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m006",
+  "type": "multi-hop",
+  "seeds": [
+   "Trường Đại học Lạc Hồng"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.333,
+  "pools": {
+   "vector5": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.667,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m007",
+  "type": "multi-hop",
+  "seeds": [
+   "vnTokenizer",
+   "công cụ tách từ"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.333,
+  "pools": {
+   "vector5": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m008",
+  "type": "multi-hop",
+  "seeds": [
+   "VnCoreNLP"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 1.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m009",
+  "type": "multi-hop",
+  "seeds": [
+   "PhoBERT",
+   "RoBERTa",
+   "Trường Đại học Công Nghiệp TP.HCM",
+   "quy chế"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.667,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m010",
+  "type": "multi-hop",
+  "seeds": [
+   "PhoBERT",
+   "BERT"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m011",
+  "type": "multi-hop",
+  "seeds": [
+   "PhoBERT"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m012",
+  "type": "multi-hop",
+  "seeds": [
+   "VLSP 2018 datasets",
+   "SemEval 2016",
+   "nhà hàng",
+   "khách sạn",
+   "VLSP"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m013",
+  "type": "multi-hop",
+  "seeds": [
+   "phân tích cảm xúc tiếng Việt",
+   "phân tích ý kiến",
+   "bài toán phân tích cảm xúc phản hồi sinh viên",
+   "Phân tích ý kiến theo khía cạnh",
+   "phản hồi sinh viên"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m014",
+  "type": "multi-hop",
+  "seeds": [
+   "bài toán phân tích cảm xúc phản hồi sinh viên",
+   "gán nhãn quan hệ",
+   "mô hình tối ưu nhất",
+   "phân tích phản hồi"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.333,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m015",
+  "type": "multi-hop",
+  "seeds": [
+   "CRF++",
+   "GATE",
+   "hệ thống nhận dạng thực thể định danh",
+   "tập luật"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m016",
+  "type": "multi-hop",
+  "seeds": [
+   "trích rút",
+   "Hệ thống nhận dạng thực thể trong văn bản tiếng Việt phát triển trên mã nguồn mở Gate",
+   "Bài báo nghiên cứu",
+   "nhận dạng tên riêng"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.333,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.667,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m017",
+  "type": "multi-hop",
+  "seeds": [
+   "thuật toán so khớp tối đa",
+   "Maximum Matching"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 1.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m018",
+  "type": "multi-hop",
+  "seeds": [
+   "Nguyễn Cẩm Tú"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m019",
+  "type": "multi-hop",
+  "seeds": [
+   "mô hình phân tích chủ đề ẩn",
+   "mô hình chủ đề",
+   "LDA"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 5,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m020",
+  "type": "multi-hop",
+  "seeds": [
+   "độ đo cosine"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.333,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.667,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m021",
+  "type": "multi-hop",
+  "seeds": [
+   "EMIS",
+   "Cosine",
+   "hệ thống rút trích ý chính",
+   "độ tương đồng văn bản",
+   "tách từ tiếng Việt"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m022",
+  "type": "multi-hop",
+  "seeds": [
+   "tin giả",
+   "Mạng hồi quy",
+   "LSTM",
+   "RNN",
+   "Bài báo nghiên cứu"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m023",
+  "type": "multi-hop",
+  "seeds": [
+   "tóm tắt văn bản tiếng Việt",
+   "bộ dữ liệu các bài báo tin tức"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m024",
+  "type": "multi-hop",
+  "seeds": [
+   "Baomoi.com"
+  ],
+  "graph_added": 8,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 1.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m025",
+  "type": "multi-hop",
+  "seeds": [
+   "Từ điển tiếng Việt dùng cho máy tính",
+   "VCL"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.667,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m026",
+  "type": "multi-hop",
+  "seeds": [
+   "LÊ THANH HƯƠNG",
+   "Hà Mỹ Linh",
+   "phân tích cú pháp thành phần",
+   "LPCFG",
+   "Nguyễn Quốc Thể"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m027",
+  "type": "multi-hop",
+  "seeds": [
+   "Một giải pháp tóm tắt văn bản tiếng Việt tự động",
+   "Hội thảo quốc gia lần thứ XV",
+   "Genest và Lapalme 2012",
+   "phương pháp mới"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m028",
+  "type": "multi-hop",
+  "seeds": [
+   "trích rút",
+   "tóm lược",
+   "trừu tượng"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m029",
+  "type": "multi-hop",
+  "seeds": [
+   "GloVe",
+   "bộ nhúng từ"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m030",
+  "type": "multi-hop",
+  "seeds": [
+   "Hệ thống nhận dạng thực thể định danh trong văn bản tiếng Việt",
+   "cách tiếp cận dựa trên tập luật",
+   "phân loại nội dung tài liệu web",
+   "LDA",
+   "bộ tách từ"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m031",
+  "type": "multi-hop",
+  "seeds": [
+   "công cụ tách từ",
+   "bài toán tóm tắt văn bản báo mạng Tiếng Việt",
+   "TÓM TẮT VĂN BẢN TIẾNG VIỆT TỰ ĐỘNG VỚI MÔ HÌNH SEQUENCE-TO-SEQUENCE",
+   "các thành phần như vai nghĩa",
+   "tóm tắt văn bản tiếng Việt"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m032",
+  "type": "multi-hop",
+  "seeds": [
+   "bài toán tóm tắt báo mạng điện tử",
+   "Rouge-1",
+   "Baomoi",
+   "luận án",
+   "báo mạng điện tử"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m033",
+  "type": "multi-hop",
+  "seeds": [
+   "mô hình phân loại bài báo khoa học",
+   "TextRank",
+   "PageRank",
+   "VNNEWS.25",
+   "tính độ tương đồng"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m034",
+  "type": "multi-hop",
+  "seeds": [
+   "Trường Đại học Công Nghiệp TP.HCM",
+   "các công ty lớn",
+   "hệ thống trả lời câu hỏi",
+   "quy chế"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m035",
+  "type": "multi-hop",
+  "seeds": [
+   "Unilever",
+   "Shopee"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m036",
+  "type": "multi-hop",
+  "seeds": [
+   "F1",
+   "phân tích thái độ bình luận",
+   "hệ thống phát hiện tự động tin giả",
+   "Shopee",
+   "điểm dữ liệu"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m037",
+  "type": "multi-hop",
+  "seeds": [
+   "bài toán phát hiện tin thật giả",
+   "VFND",
+   "Fake or real news (FRN",
+   "bộ dữ liệu phụ đề YouTube",
+   "phát hiện tin giả"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m038",
+  "type": "multi-hop",
+  "seeds": [
+   "PhoBERT",
+   "chatbot thông tin khách sạn",
+   "bộ dữ liệu phụ đề YouTube",
+   "YouTube"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m039",
+  "type": "multi-hop",
+  "seeds": [
+   "PhoBERT",
+   "kho ngữ liệu tóm tắt văn bản báo mạng điện tử",
+   "300 bài báo",
+   "bầu cử tổng thống Mỹ năm 2020",
+   "gom cụm"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m040",
+  "type": "multi-hop",
+  "seeds": [
+   "VNNEWS.100.2018",
+   "LDA",
+   "phân loại tài liệu"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m041",
+  "type": "multi-hop",
+  "seeds": [
+   "Nguyễn Bá Đạt",
+   "hệ thống nhận dạng thực thể",
+   "các nghiên cứu tổng quan về nhận dạng thực thể",
+   "tập kiểm tra",
+   "mã nguồn mở"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m042",
+  "type": "multi-hop",
+  "seeds": [
+   "vnTokenizer",
+   "Mô hình ngôn ngữ- n-gram",
+   "Hà Mỹ Linh",
+   "kho ngữ liệu gán nhãn vai nghĩa",
+   "luận án"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m043",
+  "type": "multi-hop",
+  "seeds": [
+   "BERT",
+   "chatbot thông tin khách sạn",
+   "học tăng cường",
+   "Tóm tắt trích rút"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m044",
+  "type": "multi-hop",
+  "seeds": [
+   "các cấu trúc mối quan hệ nội tại và liên câu",
+   "các loại văn bản khác nhau",
+   "dữ liệu để thử nghiệm",
+   "Tóm tắt trích rút",
+   "học tăng cường"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.75,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.75,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m045",
+  "type": "multi-hop",
+  "seeds": [
+   "CRF++",
+   "nhận dạng thực thể định danh",
+   "F1",
+   "Chính trị"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.667,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m046",
+  "type": "multi-hop",
+  "seeds": [
+   "PhoBERT",
+   "chatbot thông tin khách sạn",
+   "kho ngữ liệu tóm tắt văn bản báo mạng điện tử",
+   "AI",
+   "luận án"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m047",
+  "type": "multi-hop",
+  "seeds": [
+   "F1",
+   "chất lượng của mô hình",
+   "hệ thống trả lời câu hỏi",
+   "quy chế",
+   "Trường Đại học Công Nghiệp TP.HCM"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.5,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m048",
+  "type": "multi-hop",
+  "seeds": [
+   "bộ nhúng từ",
+   "CNN",
+   "LSTM",
+   "bài toán phân tích cảm xúc phản hồi sinh viên",
+   "67,348 câu kèm theo nhãn phân loại tương ứng"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m049",
+  "type": "multi-hop",
+  "seeds": [
+   "các bài toán phân tích cảm xúc",
+   "N.L.T. Ngan",
+   "tài liệu nghiên cứu khác",
+   "phân tích cảm xúc tiếng Việt"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.333,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m050",
+  "type": "multi-hop",
+  "seeds": [
+   "Naive Bayes",
+   "SVM",
+   "Accuracy",
+   "bài toán phân tích cảm xúc phản hồi sinh viên",
+   "TF-IDF"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 6,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m051",
+  "type": "multi-hop",
+  "seeds": [
+   "CNN",
+   "LSTM",
+   "bài toán phân tích cảm xúc phản hồi sinh viên",
+   "phát hiện khía cạnh",
+   "phản hồi sinh viên"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 8,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m052",
+  "type": "multi-hop",
+  "seeds": [
+   "F1",
+   "LSTM",
+   "1020 bình luận trung lập",
+   "phát hiện khía cạnh",
+   "phản hồi sinh viên"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m053",
+  "type": "multi-hop",
+  "seeds": [
+   "PhoBERT",
+   "bài báo khoa học",
+   "chatbot thông tin khách sạn",
+   "tốc độ học tập",
+   "Batch Size"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m054",
+  "type": "multi-hop",
+  "seeds": [
+   "PhoBERT",
+   "Google Colab",
+   "hệ thống câu hỏi và trả lời tự động",
+   "bài toán phân tích cảm xúc phản hồi sinh viên",
+   "Naive Bayes"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 5,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.667,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m055",
+  "type": "multi-hop",
+  "seeds": [
+   "TextRank",
+   "LexRank",
+   "Baomoi",
+   "VNNEWS.100.2018",
+   "Rouge-1"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 6,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m056",
+  "type": "multi-hop",
+  "seeds": [
+   "PhoBERT",
+   "phương pháp truyền thống",
+   "bài toán so sánh độ tương đồng giữa các câu hỏi",
+   "bài toán phân loại cảm xúc",
+   "các chủ đề giảng dạy"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 6,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m057",
+  "type": "multi-hop",
+  "seeds": [
+   "PhoBERT",
+   "quy chế tuyển sinh đại học",
+   "hệ thống so sánh độ tương đồng của hai câu hỏi",
+   "hệ thống trả lời câu hỏi",
+   "quy chế"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.5,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 0.0
+   },
+   "vector30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m058",
+  "type": "multi-hop",
+  "seeds": [
+   "K-Means",
+   "Trieu Hai Nguyen",
+   "Hà Mỹ Linh",
+   "chatbot",
+   "khách sạn"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.5,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "m059",
+  "type": "multi-hop",
+  "seeds": [
+   "Nguyễn Thị Xuân Hương",
+   "bài toán phân tích cảm xúc phản hồi sinh viên",
+   "F1",
+   "Bài toán phân tích quan điểm",
+   "luận án"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": 0.0,
+  "pools": {
+   "vector5": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 0.333,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 0.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 0.333,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "g001",
+  "type": "global",
+  "seeds": [
+   "xử lý ngôn ngữ tự nhiên tiếng Việt"
+  ],
+  "graph_added": 3,
+  "graph_outside_top50": 3,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": null
+   },
+   "vector12": {
+    "evidence": null,
+    "source": null
+   },
+   "vector30": {
+    "evidence": null,
+    "source": null
+   },
+   "vector50": {
+    "evidence": null,
+    "source": null
+   },
+   "graph30": {
+    "evidence": null,
+    "source": null
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": null
+   }
+  }
+ },
+ {
+  "id": "g002",
+  "type": "global",
+  "seeds": [
+   "mô hình tiền huấn luyện"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": null
+   },
+   "vector12": {
+    "evidence": null,
+    "source": null
+   },
+   "vector30": {
+    "evidence": null,
+    "source": null
+   },
+   "vector50": {
+    "evidence": null,
+    "source": null
+   },
+   "graph30": {
+    "evidence": null,
+    "source": null
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": null
+   }
+  }
+ },
+ {
+  "id": "g003",
+  "type": "global",
+  "seeds": [],
+  "graph_added": 0,
+  "graph_outside_top50": 0,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": 0.0
+   },
+   "vector12": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "g004",
+  "type": "global",
+  "seeds": [],
+  "graph_added": 0,
+  "graph_outside_top50": 0,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "g005",
+  "type": "global",
+  "seeds": [],
+  "graph_added": 0,
+  "graph_outside_top50": 0,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": null
+   },
+   "vector12": {
+    "evidence": null,
+    "source": null
+   },
+   "vector30": {
+    "evidence": null,
+    "source": null
+   },
+   "vector50": {
+    "evidence": null,
+    "source": null
+   },
+   "graph30": {
+    "evidence": null,
+    "source": null
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": null
+   }
+  }
+ },
+ {
+  "id": "g006",
+  "type": "global",
+  "seeds": [
+   "PhoBERT"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 6,
+  "graph_only_evidence": 1.0,
+  "pools": {
+   "vector5": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": 1.0,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": 1.0,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "g007",
+  "type": "global",
+  "seeds": [],
+  "graph_added": 0,
+  "graph_outside_top50": 0,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": null
+   },
+   "vector12": {
+    "evidence": null,
+    "source": null
+   },
+   "vector30": {
+    "evidence": null,
+    "source": null
+   },
+   "vector50": {
+    "evidence": null,
+    "source": null
+   },
+   "graph30": {
+    "evidence": null,
+    "source": null
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": null
+   }
+  }
+ },
+ {
+  "id": "g008",
+  "type": "global",
+  "seeds": [],
+  "graph_added": 0,
+  "graph_outside_top50": 0,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "g009",
+  "type": "global",
+  "seeds": [
+   "tóm tắt văn bản tiếng Việt"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "g010",
+  "type": "global",
+  "seeds": [
+   "NLP"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 9,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": null
+   },
+   "vector12": {
+    "evidence": null,
+    "source": null
+   },
+   "vector30": {
+    "evidence": null,
+    "source": null
+   },
+   "vector50": {
+    "evidence": null,
+    "source": null
+   },
+   "graph30": {
+    "evidence": null,
+    "source": null
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": null
+   }
+  }
+ },
+ {
+  "id": "g011",
+  "type": "global",
+  "seeds": [
+   "Naive Bayes",
+   "SVM",
+   "Random Forest"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 7,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "g012",
+  "type": "global",
+  "seeds": [],
+  "graph_added": 0,
+  "graph_outside_top50": 0,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": 1.0
+   }
+  }
+ },
+ {
+  "id": "g013",
+  "type": "global",
+  "seeds": [
+   "luận án",
+   "đề án",
+   "AI"
+  ],
+  "graph_added": 10,
+  "graph_outside_top50": 10,
+  "graph_only_evidence": null,
+  "pools": {
+   "vector5": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector12": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "graph30": {
+    "evidence": null,
+    "source": 1.0
+   },
+   "vector50_graph": {
+    "evidence": null,
+    "source": 1.0
+   }
+  }
+ }
+]

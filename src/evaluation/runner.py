@@ -12,7 +12,8 @@ from src import config
 from src.evaluation.metrics import evidence_hit, source_hit, summarize, to_markdown
 
 KEEP_FIELDS = ("answer", "contexts", "sources", "chunks", "latency", "timings", "search_type", "seed_entities",
-               "graph_paths", "communities", "initial_ranks", "map_filtered")
+               "graph_paths", "communities", "initial_ranks", "map_filtered", "candidates", "graph_candidates",
+               "graph_chunks_used")
 
 
 def run_questions(pipelines: dict, questions: list[dict], generate: bool = True, progress: bool = True) -> list[dict]:
