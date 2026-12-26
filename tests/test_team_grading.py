@@ -2,7 +2,7 @@
 import pytest
 from openpyxl import load_workbook
 
-from src.evaluation.team_grading import assign, make_files, merge_files
+from src.evaluation.team_grading import assign, make_files, merge_files, summarize
 
 
 def _rows():
@@ -35,3 +35,12 @@ def test_giau_ten_gop_cau_giong_va_ghep_diem(tmp_path):
     merged = merge_files(tmp_path)
     assert merged["grades"][("q0", "M1")] == merged["grades"][("q0", "M2")] == 1.0
     assert merged["pairs"] == 4 and len(merged["conflicts"]) == 2 and merged["agreement"] == 0.5
+
+
+def test_tong_hop_chi_tinh_cau_du_diem_va_uoc_luong_ca_bo():
+    grades = {("a", "M1"): 1.0, ("a", "M2"): 0.0, ("b", "M1"): 0.5, ("b", "M2"): 1.0,
+              ("c", "M1"): 0.0, ("c", "M2"): 0.0, ("d", "M1"): 1.0}
+    result = summarize(grades, {"moi": ["a"], "doi_dap_an": ["b"], "mau_30_cau_cu": ["c", "d"]}, total_old=2)
+    assert result["questions"] == 3
+    assert result["table"]["M1"]["all"] == 0.5 and result["table"]["M1"]["uoc_luong_ca_bo"] == 0.375
+    assert result["table"]["M2"]["uoc_luong_ca_bo"] == 0.25

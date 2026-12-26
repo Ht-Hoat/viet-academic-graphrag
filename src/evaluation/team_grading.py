@@ -129,3 +129,58 @@ def merge_files(directory) -> dict:
     return {"grades": grades, "missing": {k: v for k, v in missing.items() if v}, "bad": bad, "conflicts": conflicts,
             "pairs": len(pairs), "agreement": sum(a == b for a, b in pairs) / len(pairs) if pairs else None,
             "kappa": _kappa(pairs) if pairs else None}
+
+
+def summarize(grades: dict, groups: dict | None = None, total_old: int = 86) -> dict:
+    """Điểm trung bình mỗi phương pháp, chỉ trên các câu mà MỌI phương pháp đều đã có điểm (để so công bằng).
+
+    groups (khoa/nhom_cau.json): thêm ước lượng cho cả bộ câu hỏi — 30 câu mẫu đại diện cho `total_old` câu cũ không đổi.
+    """
+    methods = sorted({m for _, m in grades})
+    qids = [q for q in dict.fromkeys(q for q, _ in grades) if all((q, m) in grades for m in methods)]
+
+    def mean(method, subset):
+        values = [grades[(q, method)] for q in subset]
+        return sum(values) / len(values) if values else None
+
+    table = {}
+    for method in methods:
+        row = {"all": mean(method, qids)}
+        if groups:
+            sizes = {"moi": len(groups["moi"]), "doi_dap_an": len(groups["doi_dap_an"]), "mau_30_cau_cu": total_old}
+            parts = {name: mean(method, [q for q in qids if q in set(groups[name])]) for name in sizes}
+            row.update(parts)
+            row["uoc_luong_ca_bo"] = (None if None in parts.values()
+                                      else sum(parts[n] * sizes[n] for n in sizes) / sum(sizes.values()))
+        table[method] = row
+    return {"questions": len(qids), "table": table}
+
+
+def main(directory="results/thi_nghiem/cham_4_nguoi") -> None:
+    """python -m src.evaluation.team_grading [thư mục] — ghép các file đã chấm và in kết quả."""
+    folder = Path(directory)
+    if not (folder / KEY_PATH).exists():
+        raise SystemExit(f"Thiếu {folder / KEY_PATH}: xin thư mục khoa từ người tạo file chấm.")
+    merged = merge_files(folder)
+    print("Dòng chưa có điểm:", merged["missing"] or "không")
+    for name, line, value in merged["bad"]:
+        print(f"Điểm không hợp lệ: {name} dòng {line}: {value!r}")
+    if merged["missing"] or merged["bad"]:
+        print("→ Chưa đủ điểm, bảng dưới chỉ là TẠM THỜI.")
+    if merged["pairs"]:
+        print(f"Chấm chéo: {merged['pairs']} dòng, trùng nhau {merged['agreement']:.1%}, kappa {merged['kappa']}")
+    print(f"Hai người chấm lệch (chưa tính vào bảng): {len(merged['conflicts'])}")
+    for qid, label, people in merged["conflicts"]:
+        print(f"  {qid} {label}: " + ", ".join(f"{k}={v:g}" for k, v in people.items()))
+    groups_path = folder / KEY_PATH.parent / "nhom_cau.json"
+    result = summarize(merged["grades"], json.loads(groups_path.read_text(encoding="utf-8")) if groups_path.exists() else None)
+    print(f"\nĐiểm trung bình (đúng 1, một phần 0,5, sai 0) trên {result['questions']} câu đủ điểm mọi phương pháp")
+    for method, row in result["table"].items():
+        print(f"- {method}: " + ", ".join(f"{k} {'—' if v is None else format(v, '.3f')}" for k, v in row.items()))
+
+
+if __name__ == "__main__":
+    import sys
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    main(*sys.argv[1:2])
