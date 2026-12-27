@@ -864,3 +864,9 @@ Công cụ dùng: Claude Code (Anthropic). gpt-4o-mini (OpenAI) là thành phầ
   python -m src.cli kg-sample
   python -m src.cli kg-eval
   ```
+
+## Đồ thị ngoại tuyến và đánh giá bổ sung
+
+- [Dựng và xem đồ thị ngoại tuyến](KG_OFFLINE.md) và [hướng dẫn tái lập](TAI_LAP.md).
+- [Mục 16](MUC16_NGOAI_KHO.md) kiểm tra từ chối trên 18 câu ngoài kho, tách riêng khỏi 130 câu chính.
+- [Mục 17](MUC17_TOKEN_F1.md) trình bày Token-F1 và chấm mù lịch sử. Các bảng 100 câu dùng bộ đáp án khác với bộ chính. Naive mặc định lấy 30 đoạn.

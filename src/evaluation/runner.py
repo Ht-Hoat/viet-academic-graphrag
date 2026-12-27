@@ -17,7 +17,8 @@ from src.evaluation.metrics import evidence_hit, source_metrics, summarize, to_m
 
 KEEP_FIELDS = ("answer", "naive_top_k", "contexts", "sources", "chunks", "latency", "timings", "search_type", "seed_entities",
                "graph_paths", "communities", "initial_ranks", "map_filtered", "candidates", "graph_candidates",
-               "graph_chunks_used", "analysis_fallback")
+               "rerank_scores", "vector_candidates", "path_candidates", "reranker_model",
+               "reranker_backend", "graph_chunks_used", "analysis_fallback")
 
 
 def prompt_hash() -> str:
@@ -27,7 +28,13 @@ def prompt_hash() -> str:
     return hashlib.sha256(json.dumps(templates, ensure_ascii=False).encode()).hexdigest()
 
 
-def run_questions(pipelines: dict, questions: list[dict], generate: bool = True, progress: bool = True) -> list[dict]:
+def run_questions(
+    pipelines: dict,
+    questions: list[dict],
+    generate: bool = True,
+    progress: bool = True,
+    run_meta: dict | None = None,
+) -> list[dict]:
     """Mỗi câu hỏi chạy qua mọi pipeline. Một câu lỗi không làm dừng cả lượt — lỗi được ghi vào dòng đó."""
     jobs = [(q, key, p) for q in questions for key, p in pipelines.items()]
     if progress:
@@ -40,6 +47,8 @@ def run_questions(pipelines: dict, questions: list[dict], generate: bool = True,
         row = {"question_id": question["id"], "question": question["question"], "type": question["type"],
                "ground_truth": question["ground_truth"], "method": pipeline.method, "method_key": key,
                "prompt_hash": digest}
+        if run_meta:
+            row.update(run_meta)
         try:
             with capture_usage() as calls:
                 result = pipeline.query(question["question"], generate=generate)

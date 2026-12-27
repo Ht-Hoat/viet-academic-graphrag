@@ -1,0 +1,168 @@
+﻿type,alias,canonical,reason,canonical_type
+METHOD,svm,support vector machine,abbreviation,METHOD
+METHOD,support vector machines,support vector machine,plural,METHOD
+METHOD,máy vector hỗ trợ,support vector machine,translation,METHOD
+METHOD,cnn,convolutional neural network,abbreviation,METHOD
+METHOD,convolutional neural networks,convolutional neural network,plural,METHOD
+METHOD,mạng nơ-ron tích chập,convolutional neural network,translation,METHOD
+METHOD,mạng nơ ron tích chập,convolutional neural network,translation,METHOD
+METHOD,rnn,recurrent neural network,abbreviation,METHOD
+METHOD,recurrent neural networks,recurrent neural network,plural,METHOD
+METHOD,lstm,long short-term memory,abbreviation,METHOD
+METHOD,long short term memory,long short-term memory,spelling,METHOD
+METHOD,bi-lstm,bilstm,spelling,METHOD
+METHOD,bidirectional long short-term memory,bilstm,expansion,METHOD
+METHOD,crf,conditional random fields,abbreviation,METHOD
+METHOD,knn,k-nearest neighbors,abbreviation,METHOD
+METHOD,naïve bayes,naive bayes,spelling,METHOD
+METHOD,hồi quy logistic,logistic regression,translation,METHOD
+METHOD,mạng nơ ron,mạng nơ-ron,spelling,METHOD
+METHOD,mạng nơ ron hồi quy,recurrent neural network,translation,METHOD
+METHOD,mạng nơron nhân tạo,mạng nơ-ron nhân tạo,spelling,METHOD
+CONCEPT,machine learning,học máy,translation,CONCEPT
+CONCEPT,nlp,xử lý ngôn ngữ tự nhiên,abbreviation,CONCEPT
+CONCEPT,natural language processing,xử lý ngôn ngữ tự nhiên,translation,CONCEPT
+CONCEPT,ngữcảnh,ngữ cảnh,spelling,CONCEPT
+METHOD,tf.idf,tf-idf,spelling,METHOD
+METHOD,tfidf,tf-idf,spelling,METHOD
+TASK,phân loại tính chủquan,phân loại tính chủ quan,spelling,TASK
+DATASET,micro-blogs,microblog,spelling,DATASET
+TASK,phân loại chủquan,phân loại chủ quan,spelling,TASK
+DATASET,ngữliệu,ngữ liệu,spelling,DATASET
+CONCEPT,sựkiện,sự kiện,spelling,CONCEPT
+DATASET,kho ngữliệu,kho ngữ liệu,spelling,DATASET
+METHOD,phobert base,phobert-base,spelling,METHOD
+METHOD,phobertbase,phobert-base,spelling,METHOD
+METRIC,macro-average f1-score,macro average f1-score,spelling,METRIC
+CONCEPT,cú pháp phụthuộc,cú pháp phụ thuộc,spelling,CONCEPT
+METHOD,feedforward neural network,feed-forward neural network,spelling,METHOD
+CONCEPT,từ khoá,từ khóa,spelling,CONCEPT
+CONCEPT,véc tơ,vector,equivalent-name,CONCEPT
+ORG,đại học công nghiệp tphcm,đại học công nghiệp tp hcm,spelling,ORG
+TASK,phân tích ngữnghĩa,phân tích ngữ nghĩa,spelling,TASK
+CONCEPT,ngữnghĩa,ngữ nghĩa,spelling,CONCEPT
+ORG,đại học quốc gia tp hcm,đại học quốc gia tp.hcm,spelling,ORG
+METHOD,bagging-bootstrapping,bagging bootstrapping,spelling,METHOD
+CONCEPT,từloại,từ loại,spelling,CONCEPT
+DATASET,viet treebank,viettreebank,spelling,DATASET
+CONCEPT,inputlayer,input layer,spelling,CONCEPT
+CONCEPT,trật tự an toàn – xã hội,trật tự an toàn xã hội,spelling,CONCEPT
+DATASET,cnn/-dailymail,cnn/daily mail,spelling,DATASET
+METHOD,sequence to sequence with attention,sequence-to-sequence with attention,spelling,METHOD
+DATASET,vnnews100.2018,vnnews.100.2018,spelling,DATASET
+METHOD,deep-biaffine,deep bi-affine,spelling,METHOD
+DATASET,microblogs,microblog,plural,DATASET
+METHOD,pooling layers,pooling layer,plural,METHOD
+METHOD,n-grams,n-gram,plural,METHOD
+METHOD,neural networks,mạng nơ-ron,plural,METHOD
+CONCEPT,stopwords,stopword,plural,CONCEPT
+CONCEPT,epochs,epoch,plural,CONCEPT
+METHOD,convolutional layers,convolutional layer,plural,METHOD
+METHOD,hidden markov models,hidden markov model,plural,METHOD
+METHOD,maximum entropy markov models,maximum entropy markov model,plural,METHOD
+METHOD,decision trees,decision tree,plural,METHOD
+METHOD,các mô hình học sâu,mô hình học sâu,plural,METHOD
+TASK,bài toán phân tích quan điểm,phân tích quan điểm,task-prefix,TASK
+CONCEPT,các khuôn dạng,khuôn dạng,plural,CONCEPT
+CONCEPT,các đặc trưng,đặc trưng,plural,CONCEPT
+CONCEPT,các đặc trưng ngữ pháp,đặc trưng ngữ pháp,plural,CONCEPT
+TASK,bài toán phân loại quan điểm,phân loại quan điểm,task-prefix,TASK
+CONCEPT,các mẫu dựa trên cú pháp,mẫu dựa trên cú pháp,plural,CONCEPT
+CONCEPT,các từ nối,từ nối,plural,CONCEPT
+TASK,bài toán phân tích thái độ người dùng,phân tích thái độ người dùng,task-prefix,TASK
+TASK,bài toán absa,aspect-based sentiment analysis,task-prefix,TASK
+TASK,bài toán phát hiện khía cạnh,phát hiện khía cạnh,task-prefix,TASK
+METHOD,các phương pháp máy học truyền thống,phương pháp máy học truyền thống,plural,METHOD
+CONCEPT,các từ loại,từ loại,plural,CONCEPT
+TASK,bài toán trả lời câu hỏi,trả lời câu hỏi,task-prefix,TASK
+CONCEPT,các cụm danh từ,cụm danh từ,plural,CONCEPT
+TASK,bài toán trích rút mối quan hệ,trích rút mối quan hệ,task-prefix,TASK
+CONCEPT,các lớp danh từ riêng,lớp danh từ riêng,plural,CONCEPT
+TASK,bài toán phân loại nhị phân,phân loại nhị phân,task-prefix,TASK
+CONCEPT,các kỹ thuật xử lý ngôn ngữ tự nhiên,kỹ thuật xử lý ngôn ngữ tự nhiên,plural,CONCEPT
+TASK,bài toán phân loại,phân loại,task-prefix,TASK
+CONCEPT,các mô hình máy học,mô hình máy học,plural,CONCEPT
+TASK,bài toán phân loại cảm xúc,phân loại cảm xúc,task-prefix,TASK
+CONCEPT,các phương pháp truyền thống,phương pháp truyền thống,plural,CONCEPT
+METHOD,các phương pháp thống kê,phương pháp thống kê,plural,METHOD
+TASK,bài toán phân loại câu,phân loại câu,task-prefix,TASK
+CONCEPT,các bộ lọc,bộ lọc,plural,CONCEPT
+CONCEPT,các ký tự đặc biệt,ký tự đặc biệt,plural,CONCEPT
+CONCEPT,các thuật ngữ,thuật ngữ,plural,CONCEPT
+CONCEPT,các kỹ thuật học sâu,kỹ thuật học sâu,plural,CONCEPT
+METHOD,các mô hình tóm tắt văn bản,mô hình tóm tắt văn bản,plural,METHOD
+CONCEPT,các đặc trưng quan trọng của văn bản báo mạng điện tử,đặc trưng quan trọng của văn bản báo mạng điện tử,plural,CONCEPT
+TASK,bài toán tóm tắt văn bản tiếng việt,tóm tắt văn bản tiếng việt,task-prefix,TASK
+TASK,bài toán tóm tắt văn bản,tóm tắt văn bản,task-prefix,TASK
+CONCEPT,các thuộc tính ngữ nghĩa,thuộc tính ngữ nghĩa,plural,CONCEPT
+CONCEPT,các vai nghĩa,vai nghĩa,plural,CONCEPT
+METHOD,các mô hình học máy,mô hình học máy,equivalent-name,METHOD
+CONCEPT,tf–idf,tf-idf,spelling,METHOD
+METHOD,term frequency–inverse document frequency,tf-idf,equivalent-name,METHOD
+METRIC,f1,f1-score,abbreviation,METRIC
+METRIC,điểm f1,f1-score,equivalent-name,METRIC
+METRIC,precsion,precision,equivalent-name,METRIC
+METRIC,độ chính xác p,precision,equivalent-name,METRIC
+METRIC,độ hồi tưởng,recall,equivalent-name,METRIC
+METRIC,độ bao phủ r,recall,equivalent-name,METRIC
+METRIC,độ phủ r,recall,equivalent-name,METRIC
+METRIC,binary_crossentropy,binary cross-entropy,equivalent-name,METRIC
+METRIC,entropy chéo nhị phân,binary cross-entropy,equivalent-name,METRIC
+METRIC,r-1,rouge-1,abbreviation,METRIC
+METRIC,r-2,rouge-2,abbreviation,METRIC
+METRIC,r-l,rouge-l,abbreviation,METRIC
+METHOD,k-nearest neighbor,k-nearest neighbors,equivalent-name,METHOD
+METHOD,k-nearest neighbour,k-nearest neighbors,equivalent-name,METHOD
+METHOD,cnns,convolutional neural network,abbreviation,METHOD
+METHOD,convolution neural network,convolutional neural network,equivalent-name,METHOD
+METHOD,lstms,long short-term memory,abbreviation,METHOD
+METHOD,crfs,conditional random fields,abbreviation,METHOD
+METHOD,mạng nơ-ron hồi quy,recurrent neural network,equivalent-name,METHOD
+METHOD,mạng nơ-ron hồi tiếp,recurrent neural network,equivalent-name,METHOD
+METHOD,mạng nơ-ron tái phát,recurrent neural network,equivalent-name,METHOD
+METHOD,neural network,mạng nơ-ron,equivalent-name,METHOD
+METHOD,artificial neural networks,mạng nơ-ron nhân tạo,equivalent-name,METHOD
+METHOD,dnn,deep neural network,abbreviation,METHOD
+METHOD,mạng nơ-ron sâu,deep neural network,equivalent-name,METHOD
+METHOD,mô hình mạng nơ-ron sâu,deep neural network,equivalent-name,METHOD
+METHOD,gru,gated recurrent unit,abbreviation,METHOD
+METHOD,mạng gru,gated recurrent unit,equivalent-name,METHOD
+METHOD,hmm,hidden markov model,abbreviation,METHOD
+METHOD,markov ẩn hmm,hidden markov model,equivalent-name,METHOD
+METHOD,các mô hình markov ẩn,hidden markov model,equivalent-name,METHOD
+METHOD,memm,maximum entropy markov model,abbreviation,METHOD
+METHOD,memms,maximum entropy markov model,abbreviation,METHOD
+METHOD,entropy cực đại,maximum entropy,equivalent-name,METHOD
+METHOD,cây quyết định,decision tree,equivalent-name,METHOD
+METHOD,naïve-bayes,naive bayes,equivalent-name,METHOD
+METHOD,navïe bayes,naive bayes,equivalent-name,METHOD
+METHOD,nb,naive bayes,abbreviation,METHOD
+METHOD,bộ phân loại naive bayes,naive bayes,equivalent-name,METHOD
+METHOD,naive bayes classifier,naive bayes,equivalent-name,METHOD
+METHOD,naive bayes đa thức,multinomial naive bayes,equivalent-name,METHOD
+METHOD,seq2seq,sequence-to-sequence,abbreviation,METHOD
+METHOD,sbert,sentence-bert,abbreviation,METHOD
+METHOD,sentencebert,sentence-bert,equivalent-name,METHOD
+METHOD,tf,term frequency,abbreviation,METHOD
+METHOD,bow,bag-of-words,abbreviation,METHOD
+METHOD,lda,latent dirichlet allocation,abbreviation,METHOD
+CONCEPT,xử lí ngôn ngữ tự nhiên,xử lý ngôn ngữ tự nhiên,equivalent-name,CONCEPT
+CONCEPT,máy học,học máy,equivalent-name,CONCEPT
+METHOD,deep learning,học sâu,equivalent-name,CONCEPT
+TASK,phân tích tình cảm,phân tích cảm xúc,equivalent-name,TASK
+CONCEPT,sentiment analysis,phân tích cảm xúc,equivalent-name,TASK
+TASK,phân lớp cảm xúc,phân loại cảm xúc,equivalent-name,TASK
+TASK,phân loại tình cảm,phân loại cảm xúc,equivalent-name,TASK
+TASK,phân lớp dữ liệu,phân loại dữ liệu,equivalent-name,TASK
+TASK,phân lớp,phân loại,equivalent-name,TASK
+TASK,phân đoạn từ,tách từ,equivalent-name,TASK
+TASK,absa,aspect-based sentiment analysis,abbreviation,TASK
+TASK,tóm tắt văn bản tiếng việt tự động,tóm tắt văn bản tự động tiếng việt,equivalent-name,TASK
+CONCEPT,định lí bayes,định lý bayes,equivalent-name,CONCEPT
+CONCEPT,véc-tơ,vector,equivalent-name,CONCEPT
+METHOD,deep learning models,mô hình học sâu,equivalent-name,METHOD
+METHOD,so trùng thuộc tính từ,phương pháp so trùng thuộc tính từ,equivalent-name,METHOD
+CONCEPT,cây ngữnghĩa,cây ngữ nghĩa,spelling,CONCEPT
+CONCEPT,cửa sổngữcảnh,cửa sổ ngữ cảnh,spelling,CONCEPT
+CONCEPT,vịtừ,vị từ,spelling,CONCEPT
+METHOD,phobert large,phobert-large,spelling,METHOD

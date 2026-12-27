@@ -16,6 +16,8 @@
     python -m src.cli grade-blind --grader lan --sample 30   # file trống cho người chấm thứ hai
     python -m src.cli grade-merge             # 6b. ghép điểm A/B/C về results/manual_grading.csv
     python -m src.cli summarize               # 6c. tổng hợp lại sau khi chấm tay
+    python -m src.cli ooc-verify              # mục 16: kiểm chứng chỉ đọc bộ câu hỏi ngoài kho với chunks.jsonl
+    python -m src.cli ooc-eval --retrieval-only  # mục 16: đánh giá từ chối riêng cho từng pipeline
     python -m src.cli stats
 
 Tuỳ chọn chung (đặt TRƯỚC tên lệnh): --data-dir, --results-dir, --embedding hash, --reranker lexical.
@@ -187,8 +189,10 @@ def cmd_evaluate(args):
     from src.evaluation.grading import backup, export_manual_grading
     from src.evaluation.runner import load_rows, run_questions, save_rows, write_summary
     from src.evaluation.metrics import to_markdown
-    from src.pipelines.factory import build_pipelines
+    from src.pipelines.factory import build_pipelines, parse_methods
 
+    selected_methods = parse_methods(args.methods)
+    generate = not args.retrieval_only
     if config.RESULTS_DIR.resolve() == config.PROJECT_ROOT / "results" and any(
         (config.RESULTS_DIR / name).exists() for name in ("answers.jsonl", "summary.json", "summary.md")
     ):
@@ -204,11 +208,46 @@ def cmd_evaluate(args):
     if args.limit:
         questions = questions[:args.limit]
     _print_table("Bộ câu hỏi", describe(questions))
-    generate = not args.retrieval_only
+    if not (config.INDEX_DIR / "meta.json").exists():
+        raise SystemExit(
+            f"Chưa có vector index tại {config.INDEX_DIR}. "
+            "Hãy truyền --data-dir tới bản sao dữ liệu đầy đủ (có index/ và graph/graph.json)."
+        )
+    if "graph" in selected_methods and config.GRAPH_BACKEND == "memory":
+        if not config.GRAPH_FILE.exists():
+            raise SystemExit(
+                f"Chưa có đồ thị tại {config.GRAPH_FILE}. "
+                "Hãy truyền --data-dir tới bản sao dữ liệu đầy đủ (có graph/graph.json)."
+            )
+    import hashlib
+    from datetime import datetime
+    from src.pipelines.graph_rag import ANALYZE_PROMPT, MAP_PROMPT, REDUCE_PROMPT
+    from src.pipelines.base import ANSWER_PROMPT
+
+    index_meta = json.loads((config.INDEX_DIR / "meta.json").read_text(encoding="utf-8"))
+    run_meta = {
+        "embedding_backend": config.EMBEDDING_BACKEND,
+        "embedding_model": index_meta["embedding_model"],
+        "run_id": getattr(args, "session_id", None) or datetime.now().strftime("%Y%m%d-%H%M%S-%f"),
+        "data_mode": "retrieval_only" if not generate else ("offline_hash" if config.EMBEDDING_BACKEND == "hash" else "llm_run"),
+        "llm_used": generate,
+        "llm_provider": config.LLM_PROVIDER if generate else None,
+        "llm_model": config.LLM_MODEL if generate else None,
+        "llm_temperature": config.LLM_TEMPERATURE if generate else None,
+        "graph_search_mode": config.GRAPH_SEARCH_MODE,
+        "analyze_prompt_sha256": hashlib.sha256(ANALYZE_PROMPT.encode("utf-8")).hexdigest()[:16],
+        "m17_prompt_sha256": hashlib.sha256((ANALYZE_PROMPT + MAP_PROMPT + REDUCE_PROMPT + ANSWER_PROMPT).encode("utf-8")).hexdigest()[:16],
+    }
     if generate:
         _need_llm()
-    pipelines = build_pipelines(args.methods, llm="auto" if generate else None)
-    rows = run_questions(pipelines, questions, generate=generate)
+    if "rerank" in selected_methods or "graph" in selected_methods:
+        llm_desc = (f"{config.LLM_PROVIDER}/{config.LLM_MODEL} (temp={config.LLM_TEMPERATURE})"
+                    if generate else "none (retrieval-only)")
+        print(f"Cấu hình chạy: run_id={run_meta['run_id']} | data_dir={config.DATA_DIR} | llm={llm_desc} | "
+              f"graph_mode={config.GRAPH_SEARCH_MODE} | reranker={config.RERANKER_BACKEND} "
+              f"({config.RERANK_MODEL}) | read_only_cache={config.READ_ONLY_CACHE}")
+    pipelines = build_pipelines(selected_methods, llm="auto" if generate else None)
+    rows = run_questions(pipelines, questions, generate=generate, run_meta=run_meta)
     if args.ragas and generate:
         _run_ragas(rows)
     answers_path = config.RESULTS_DIR / "answers.jsonl"
@@ -385,6 +424,149 @@ def cmd_kg_eval(args):
     print(f"Đã ghi {out_dir} (bao_cao.md, ket_qua.json, loi_tung_doan.csv)")
 
 
+def cmd_ooc_verify(args):
+    from src.evaluation.refusal import OUT_OF_CORPUS_QUESTIONS, load_out_of_corpus, verify_against_chunks
+
+    questions = load_out_of_corpus(args.questions or OUT_OF_CORPUS_QUESTIONS)
+    chunks_path = Path(args.chunks) if args.chunks else config.CHUNKS_FILE
+    report = verify_against_chunks(questions, chunks_path)
+    _print_table("Kiểm chứng bộ câu hỏi ngoài kho (chỉ đọc)", {
+        "chunks_file": report["chunks_path"],
+        "chunks_sha256": report["chunks_sha256"],
+        "chunks_count": report["chunks_count"],
+        "sources_count": report["sources_count"],
+        "verified_absent": f"{report['verified_absent']}/{report['total_questions']}",
+        "failed_ids": ", ".join(report["failed_ids"]) if report["failed_ids"] else "không có",
+    })
+    for item in report["items"]:
+        status = "OK" if item["ok"] else "KHỚP!"
+        bad = {t: info["count"] for t, info in item["absent_term_hits"].items() if info["count"] > 0}
+        extra = f" | trùng: {bad}" if bad else ""
+        related = f" | liên quan trong kho: {item['related_term_counts']}" if item["related_term_counts"] else ""
+        print(f"  [{status:5}] {item['id']} ({item['category']}){extra}{related}")
+    if args.out:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"\nĐã ghi báo cáo kiểm chứng: {out_path}")
+    if not report["all_ok"]:
+        sys.exit(1)
+
+
+def cmd_ooc_eval(args):
+    from src.evaluation.refusal import (
+        InvalidManualGradeError,
+        OUT_OF_CORPUS_QUESTIONS,
+        load_out_of_corpus,
+        load_refusal_manual_records,
+        match_manual_grades,
+        run_out_of_corpus,
+        save_refusal_outputs,
+        score_existing_rows,
+        to_markdown_refusal,
+    )
+
+    questions = load_out_of_corpus(args.questions or OUT_OF_CORPUS_QUESTIONS)
+    if args.ids:
+        wanted = [i.strip() for i in args.ids.split(",") if i.strip()]
+        missing = [i for i in wanted if i not in {q["id"] for q in questions}]
+        if missing:
+            raise SystemExit(f"Không có câu hỏi ngoài kho id: {', '.join(missing)}")
+        questions = [q for q in questions if q["id"] in wanted]
+    if args.limit:
+        questions = questions[:args.limit]
+
+    out_dir = Path(args.out) if args.out else config.RESULTS_DIR / "out_of_corpus"
+    manual_records = None
+    if args.review_grades:
+        try:
+            manual_records = load_refusal_manual_records(args.review_grades)
+        except (FileNotFoundError, InvalidManualGradeError) as exc:
+            raise SystemExit(str(exc))
+
+    existing_review = out_dir / "refusal_review.csv"
+    if existing_review.exists() and (
+        not args.review_grades or existing_review.resolve() != Path(args.review_grades).resolve()
+    ):
+        try:
+            load_refusal_manual_records(existing_review)
+        except InvalidManualGradeError as exc:
+            raise SystemExit(str(exc))
+
+    if args.score_file:
+        score_path = Path(args.score_file)
+        if not score_path.exists():
+            raise SystemExit(f"Không tìm thấy file điểm: {score_path}")
+        raw_rows = [json.loads(line) for line in score_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        try:
+            rows = score_existing_rows(raw_rows, questions=questions, data_mode=args.data_mode)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
+        modes = sorted({r.get("data_mode", "unknown") for r in rows})
+        effective_mode = modes[0] if len(modes) == 1 else "mixed"
+        meta = {
+            "data_mode": effective_mode,
+            "data_modes": modes,
+            "source_file": str(score_path),
+            "questions_file": str(args.questions or OUT_OF_CORPUS_QUESTIONS),
+            "note": args.note or f"Chấm offline từ file {score_path.name} (không gọi LLM).",
+        }
+    else:
+        generate = not args.retrieval_only
+        if not generate and args.data_mode == "real":
+            raise SystemExit("Không thể dùng --data-mode real cùng --retrieval-only.")
+        if generate:
+            _need_llm()
+        from src.pipelines.factory import build_pipelines, index_embedder, is_offline
+
+        data_dir_resolved = Path(config.DATA_DIR).resolve()
+        demo_roots = {
+            (config.PROJECT_ROOT / "data" / "demo").resolve(),
+            (config.PROJECT_ROOT / "data" / "sample_corpus").resolve(),
+        }
+        offline_or_demo = False
+        if generate:
+            offline_or_demo = data_dir_resolved in demo_roots or is_offline(index_embedder())
+            if offline_or_demo and args.data_mode == "real":
+                raise SystemExit("Không thể gắn nhãn 'real' khi chạy trên dữ liệu demo hoặc embedding giả lập (hash).")
+
+        pipelines = build_pipelines(args.methods, llm="auto" if generate else None)
+        if not generate:
+            data_mode = "retrieval_only"
+        elif offline_or_demo:
+            data_mode = args.data_mode or ("demo" if data_dir_resolved in demo_roots else "offline_mock")
+        else:
+            data_mode = args.data_mode or "real"
+        rows = run_out_of_corpus(pipelines, questions, generate=generate, data_mode=data_mode)
+        meta = {
+            "data_mode": data_mode,
+            "data_dir": str(config.DATA_DIR),
+            "embedding_backend": config.EMBEDDING_BACKEND,
+            "reranker_backend": config.RERANKER_BACKEND,
+            "methods": list(pipelines.keys()),
+            "questions_file": str(args.questions or OUT_OF_CORPUS_QUESTIONS),
+            "total_questions": len(questions),
+            "note": args.note or (
+                "Chỉ truy hồi offline (không gọi LLM sinh câu trả lời nên không tính tỉ lệ từ chối đúng)."
+                if not generate else "Đánh giá trên bộ câu hỏi ngoài kho riêng, không thay đổi cách chấm 130 câu có đáp án."
+            ),
+        }
+
+    manual_grades = None
+    if manual_records is not None:
+        manual_grades, grade_report = match_manual_grades(rows, manual_records)
+        skipped = grade_report["skipped"]
+        meta["manual_grade_check"] = {"applied": grade_report["applied"], "skipped_count": len(skipped)}
+        if skipped:
+            sample = "; ".join(f"{s['question_id']}/{s['method']}: {s['reason']}" for s in skipped[:5])
+            print(f"\nCẢNH BÁO: bỏ qua {len(skipped)} điểm chấm tay không khớp với dữ liệu hiện tại "
+                  f"({sample}{' …' if len(skipped) > 5 else ''}).")
+
+    saved = save_refusal_outputs(rows, out_dir, meta=meta, manual_grades=manual_grades)
+    print("\n" + to_markdown_refusal(saved["summary"], meta=meta))
+    print(f"\nĐã ghi kết quả ngoài kho vào {out_dir}")
+
+
 def cmd_stats(args):
     if config.CORPUS_REPORT.exists():
         _print_table("Kho tài liệu", json.loads(config.CORPUS_REPORT.read_text(encoding="utf-8"))["summary"])
@@ -427,6 +609,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--results-dir", help="Thư mục kết quả (mặc định results/ cạnh thư mục dữ liệu)")
     parser.add_argument("--embedding", choices=["sentence-transformers", "hash"], help="Ghi đè EMBEDDING_BACKEND")
     parser.add_argument("--reranker", choices=["cross-encoder", "lexical"], help="Ghi đè RERANKER_BACKEND")
+    parser.add_argument("--reranker-model", help="Ghi đè RERANK_MODEL (VD: BAAI/bge-reranker-v2-m3)")
+    parser.add_argument("--read-only-cache", action="store_true",
+                        help="Cấm ghi đè cache entity_vectors.npz (an toàn khi đọc dữ liệu gốc)")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("prepare", help="Đọc + làm sạch tài liệu → chunk")
@@ -480,6 +665,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--methods", default="all")
     p.add_argument("--limit", type=int, help="Chỉ chạy N câu đầu")
     p.add_argument("--ids", help="Chỉ chạy các câu có id này, cách nhau bởi dấu phẩy (VD g001,g002)")
+    p.add_argument("--session-id", help="ID phiên dùng chung khi chạy nhiều phương pháp riêng để so sánh (VD muc17-rerun-01)")
     p.add_argument("--retrieval-only", action="store_true", help="Chỉ đo truy hồi, không gọi LLM")
     p.add_argument("--ragas", action="store_true", help="Chấm thêm bằng RAGAS (tốn lượt gọi LLM)")
     p.set_defaults(func=cmd_evaluate)
@@ -503,6 +689,26 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--ragas", action="store_true", help="Chấm RAGAS cho answers.jsonl đã có")
     p.set_defaults(func=cmd_summarize)
 
+    p = sub.add_parser("ooc-verify", help="Kiểm chứng chỉ đọc bộ câu hỏi ngoài kho với chunks.jsonl gốc")
+    p.add_argument("--questions", help="File câu hỏi ngoài kho (mặc định data/eval/out_of_corpus.json)")
+    p.add_argument("--chunks", help="Đường dẫn chunks.jsonl cần kiểm chứng (chỉ đọc)")
+    p.add_argument("--out", help="Đường dẫn lưu báo cáo JSON kiểm chứng")
+    p.set_defaults(func=cmd_ooc_verify)
+
+    p = sub.add_parser("ooc-eval", help="Đánh giá riêng khả năng từ chối trên bộ câu hỏi ngoài kho (mục 16)")
+    p.add_argument("--questions", help="File câu hỏi ngoài kho (mặc định data/eval/out_of_corpus.json)")
+    p.add_argument("--methods", default="all")
+    p.add_argument("--limit", type=int, help="Chỉ chạy N câu đầu")
+    p.add_argument("--ids", help="Chỉ chạy các câu có id này, cách nhau bởi dấu phẩy")
+    p.add_argument("--retrieval-only", action="store_true", help="Chỉ truy hồi offline, không gọi LLM")
+    p.add_argument("--score-file", help="Chấm lại một file JSONL đã lưu sẵn (không gọi LLM)")
+    p.add_argument("--data-mode", choices=["real", "mock", "offline_mock", "demo", "retrieval_only"],
+                   help="Gắn nhãn rõ nguồn dữ liệu trong báo cáo")
+    p.add_argument("--review-grades", help="File refusal_review.csv đã chấm tay để tổng hợp kèm")
+    p.add_argument("--note", help="Ghi chú hiển thị đầu bảng báo cáo")
+    p.add_argument("--out", help="Thư mục kết quả riêng (mặc định <results-dir>/out_of_corpus)")
+    p.set_defaults(func=cmd_ooc_eval)
+
     sub.add_parser("stats", help="Thống kê kho tài liệu, index, đồ thị").set_defaults(func=cmd_stats)
 
     p = sub.add_parser("demo", help="Chạy trọn quy trình trên kho mẫu")
@@ -522,6 +728,10 @@ def main(argv=None):
         config.EMBEDDING_BACKEND = args.embedding
     if args.reranker:
         config.RERANKER_BACKEND = args.reranker
+    if args.reranker_model:
+        config.RERANK_MODEL = args.reranker_model
+    if args.read_only_cache:
+        config.READ_ONLY_CACHE = True
     args.func(args)
 
 

@@ -265,6 +265,8 @@ class EntityLinker:
             except (OSError, ValueError, KeyError):
                 pass  # cache hỏng thì tính lại
         vectors = _unit_rows(self.embedder.embed_documents(names))
+        if config.READ_ONLY_CACHE:
+            return keys, vectors
         path.parent.mkdir(parents=True, exist_ok=True)
         np.savez(path, digest=np.array(digest), vectors=vectors)
         return keys, vectors
@@ -453,7 +455,7 @@ class GraphRAG(Pipeline):
         start = time.perf_counter()
         timings = {}
         t = time.perf_counter()
-        analysis = self.analyze(question)  # chế độ bị ép vẫn cần thực thể để chạy Local
+        analysis = self.analyze(question)
         timings["analyze"] = time.perf_counter() - t
         if config.GRAPH_SEARCH_MODE in ("local", "global"):
             analysis["type"] = config.GRAPH_SEARCH_MODE.upper()

@@ -176,7 +176,7 @@ Ví dụ trên kho mẫu — "Tổ chức nào phát triển mô hình mà PhoBE
 `PhoBERT --(sử dụng)--> RoBERTa; Facebook AI --(đề xuất)--> RoBERTa`. Naive RAG phải may mắn lấy được cả đoạn nói
 PhoBERT dựa trên RoBERTa *và* đoạn nói RoBERTa của Facebook AI (ở 2 tài liệu khác nhau); GraphRAG đi thẳng theo cạnh.
 
-**Cần nói rõ trong báo cáo**: GraphRAG nhận nhiều ngữ cảnh hơn (thêm đường quan hệ và tối đa 5 chunk qua đồ thị) —
+**Cần nói rõ trong báo cáo**: GraphRAG Local bổ sung ngữ cảnh ngoài 5 đoạn vector (thêm đường quan hệ và tối đa 5 chunk qua đồ thị) —
 đó là bản chất phương pháp, nhưng phải ghi ra.
 
 ---
@@ -346,3 +346,9 @@ Quay sẵn video demo phòng khi mạng / API lỗi lúc trình bày.
 | `GLOBAL_TOP_COMMUNITIES` | 5 | số cụm dùng cho Global search |
 | `GRAPH_SEARCH_MODE` | auto | `auto`: LLM chọn Local/Global cho từng câu; `local` / `global`: ép một chế độ (thí nghiệm) |
 | `LLM_REQUESTS_PER_MINUTE` | 30 | giãn nhịp gọi LLM theo giới hạn của gói API |
+
+## Đồ thị ngoại tuyến và đánh giá bổ sung
+
+- [Dựng và xem đồ thị ngoại tuyến](KG_OFFLINE.md) và [hướng dẫn tái lập](TAI_LAP.md).
+- [Mục 16](MUC16_NGOAI_KHO.md) kiểm tra từ chối trên 18 câu ngoài kho, tách riêng khỏi 130 câu chính.
+- [Mục 17](MUC17_TOKEN_F1.md) trình bày Token-F1 và chấm mù lịch sử. Các bảng 100 câu dùng bộ đáp án khác với bộ chính. Naive mặc định lấy 30 đoạn.

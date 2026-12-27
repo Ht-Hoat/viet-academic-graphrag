@@ -156,6 +156,7 @@ MAX_GRAPH_PATHS = _int("MAX_GRAPH_PATHS", 15)     # số đường quan hệ đ�
 MAX_GRAPH_CHUNKS = _int("MAX_GRAPH_CHUNKS", 5)    # số chunk lấy thêm qua đồ thị (ngoài top-k vector)
 MAX_CONTEXT_CHARS = _int("MAX_CONTEXT_CHARS", 12000)
 ENTITY_LINK_MIN_SIM = 0.75                        # ngưỡng cosine khi nối thực thể bằng embedding
+READ_ONLY_CACHE = _bool("READ_ONLY_CACHE", False) # True → cấm ghi đè entity_vectors.npz (an toàn khi đọc cache gốc)
 GLOBAL_TOP_COMMUNITIES = _int("GLOBAL_TOP_COMMUNITIES", 5)
 GLOBAL_MIN_SCORE = 20                             # bỏ ý trả lời một phần có điểm hữu ích thấp hơn ngưỡng
 # "auto": LLM phân loại từng câu hỏi; "local" / "global": ép một chế độ (thí nghiệm tách lỗi định tuyến khỏi chất
@@ -176,6 +177,7 @@ EXPERIMENTS = {"naive12": "Naive RAG (12 đoạn)",
                "graph30_facts": "Re-ranking 30 (vector + đồ thị + quan hệ)"}
 EXPERIMENT_POOL = 30                              # số ứng viên đưa vào reranker, bằng nhau ở mọi bản
 EXPERIMENT_GRAPH_CHUNKS = 10                      # trong đó tối đa bấy nhiêu đoạn lấy qua đồ thị
+DEFAULT_METHODS = ("naive", "rerank", "graph")    # 3 pipeline chuẩn của thực nghiệm chính và mục 16
 QUESTION_TYPES = ("single-hop", "multi-hop", "global")
 RAGAS_METRICS = ("faithfulness", "answer_relevancy", "context_precision", "context_recall")
 RAGAS_MAX_WORKERS = _int("RAGAS_MAX_WORKERS", 2)  # chấm song song ít thôi để không dính giới hạn API

@@ -80,3 +80,9 @@ tests/                   python -m pytest
 python -m pytest                                           # không cần mạng / API key / Neo4j
 NEO4J_TEST_URI=bolt://localhost:7687 python -m pytest      # thêm test Cypher thật (XOÁ dữ liệu GraphRAG trong DB đó)
 ```
+
+## Đồ thị ngoại tuyến và đánh giá bổ sung
+
+- [Dựng và xem đồ thị ngoại tuyến](docs/KG_OFFLINE.md) và [hướng dẫn tái lập](docs/TAI_LAP.md).
+- [Mục 16](docs/MUC16_NGOAI_KHO.md) kiểm tra từ chối trên 18 câu ngoài kho, tách riêng khỏi 130 câu chính.
+- [Mục 17](docs/MUC17_TOKEN_F1.md) trình bày Token-F1 và chấm mù lịch sử. Các bảng 100 câu dùng bộ đáp án khác với bộ chính. Naive mặc định lấy 30 đoạn.

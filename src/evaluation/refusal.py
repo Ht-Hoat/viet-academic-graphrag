@@ -1,6 +1,6 @@
 """Đánh giá khả năng từ chối trên bộ câu hỏi ngoài kho (mục 16).
 
-Hoàn toàn tách biệt với bộ 100 câu hỏi có đáp án (`data/eval/questions.json`, `src/evaluation/metrics.py`):
+Hoàn toàn tách biệt với bộ 130 câu hỏi có đáp án (`data/eval/questions.json`, `src/evaluation/metrics.py`):
 - Đọc và kiểm tra bộ câu hỏi ngoài kho (`data/eval/out_of_corpus.json`).
 - Kiểm chứng chỉ đọc (read-only) với `chunks.jsonl` bản gốc: chuẩn hóa NFC, bỏ dấu, gộp dấu gạch dưới (`_`)
   và khoảng trắng/xuống dòng trước khi khớp theo ranh giới từ.
@@ -571,7 +571,7 @@ def classify_refusal(answer: str | None, *, question: str = "", is_error: bool =
 
 def run_out_of_corpus(pipelines: dict, questions: list[dict], *, generate: bool = True,
                       progress: bool = False, data_mode: str | None = None) -> list[dict]:
-    """Chạy bộ câu hỏi ngoài kho qua từng pipeline (tách riêng khỏi runner của 100 câu có đáp án)."""
+    """Chạy bộ câu hỏi ngoài kho qua từng pipeline (tách riêng khỏi runner của 130 câu có đáp án)."""
     mode = data_mode or ("real" if generate else "retrieval_only")
     jobs = [(q, key, p) for q in questions for key, p in pipelines.items()]
     if progress:

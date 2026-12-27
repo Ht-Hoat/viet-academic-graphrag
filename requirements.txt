@@ -1,36 +1,39 @@
-# Cài: pip install -r requirements.txt   (Python 3.10 – 3.12)
+# Install: pip install -r requirements.txt   (Python 3.11 - 3.12; verified on Python 3.11.9)
+# Note: pure ASCII comments for compatibility with pip 24 on Windows cp1252 without PYTHONUTF8.
+# Tip: for CPU-only environments, you may install CPU torch before running the command above.
 
-# ===== Lõi =====
-python-dotenv>=1.0
-numpy>=1.26
-tqdm>=4.66
-langchain-core>=0.3
+# ===== Core =====
+python-dotenv==1.2.5
+numpy==2.4.6
+tqdm==4.70.2
+langchain-core==1.9.6
 
-# ===== LLM — chỉ cần gói của nhà cung cấp bạn chọn trong .env (LLM_PROVIDER) =====
-langchain-groq>=0.2          # LLM_PROVIDER=groq
-langchain-openai>=0.2        # LLM_PROVIDER=openai (cả dịch vụ tương thích OpenAI qua LLM_BASE_URL)
-langchain-google-genai>=2.0  # LLM_PROVIDER=gemini
+# ===== LLM - only the selected provider in .env (LLM_PROVIDER) is needed =====
+langchain-groq==1.2.1          # LLM_PROVIDER=groq
+langchain-openai==1.8.11       # LLM_PROVIDER=openai (or OpenAI-compatible LLM_BASE_URL)
+langchain-google-genai==4.6.1  # LLM_PROVIDER=gemini
 
-# ===== Đọc PDF =====
-pymupdf>=1.24,<2.0           # bản 2.x kéo theo onnxruntime rất nặng, không cần cho việc đọc chữ
+# ===== PDF reading =====
+pymupdf==1.28.2                # keep <2.0 to avoid heavy optional onnxruntime dependency
 
-# ===== Embedding + re-ranking (chạy trên máy; lần đầu tải bge-m3 ~2 GB và bge-reranker-v2-m3 ~2 GB) =====
-sentence-transformers>=3.0
-faiss-cpu>=1.8
+# ===== Embedding + re-ranking (local; first run downloads bge-m3 ~2 GB and bge-reranker-v2-m3 ~2 GB) =====
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
 
-# ===== Đồ thị tri thức =====
-networkx>=3.2
-igraph>=0.11
-leidenalg>=0.10
-neo4j>=5.20                  # chỉ cần khi GRAPH_BACKEND=neo4j
+# ===== Knowledge graph =====
+networkx==3.6.1
+igraph==1.0.0
+leidenalg==0.12.0
+neo4j==5.28.8                  # optional, only for GRAPH_BACKEND=neo4j (matches docker-compose neo4j:5.26-community)
 
-# ===== Đánh giá =====
-ragas>=0.2,<0.4
-pandas>=2.0
-openpyxl>=3.1                # file Excel chấm tay cho nhóm
+# ===== Evaluation =====
+ragas==0.3.9
+pandas==3.1.2
+openpyxl==3.1.5
 
-# ===== Giao diện demo =====
-streamlit>=1.35
+# ===== Demo UI =====
+streamlit==1.69.0
+altair==6.4.0                  # imported directly in app.py
 
-# ===== Test =====
-pytest>=8.0
+# ===== Tests =====
+pytest==9.2.0

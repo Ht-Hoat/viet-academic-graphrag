@@ -171,8 +171,8 @@ def ask_tab(state: dict):
 
     left, middle, right = st.columns([3, 2, 1], vertical_alignment="bottom")
     with left:
-        methods = st.pills("Phương pháp so sánh", list(config.METHODS), selection_mode="multi",
-                           default=list(config.METHODS), format_func=config.METHODS.get, key="methods")
+        methods = st.pills("Phương pháp so sánh", list(config.DEFAULT_METHODS), selection_mode="multi",
+                           default=list(config.DEFAULT_METHODS), format_func=config.METHODS.get, key="methods")
     with middle:
         retrieval_only = st.toggle("Chỉ truy hồi (không gọi LLM)", value=not state["llm"], disabled=not state["llm"],
                                    help="Chỉ tìm đoạn văn, không viết câu trả lời: nhanh hơn, không tốn lượt gọi API.")
@@ -186,7 +186,7 @@ def ask_tab(state: dict):
             column.markdown(f"**{config.METHODS[key]}**  \n{note}")
 
     if ask:
-        chosen = [key for key in config.METHODS if key in methods]
+        chosen = [key for key in config.DEFAULT_METHODS if key in methods]
         results = {}
         with st.status("Đang chuẩn bị...") as box:
             try:

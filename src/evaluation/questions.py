@@ -30,7 +30,7 @@ def parse_source(ref) -> tuple[str, int | None]:
     return Path(name.strip()).name, int(page) if page.strip().isdigit() else None
 
 
-def load_questions(path=None) -> list[dict]:
+def load_questions(path=None, *, exact_text=False) -> list[dict]:
     path = Path(path or config.EVAL_QUESTIONS)
     if not path.exists():
         raise FileNotFoundError(f"Chưa có bộ câu hỏi {path} — xem mẫu ở {config.SAMPLE_QUESTIONS}")
@@ -56,6 +56,10 @@ def load_questions(path=None) -> list[dict]:
             problems.append(f"{where} ({qid}): 'type' phải là một trong {', '.join(config.QUESTION_TYPES)}")
         if not str(item.get("ground_truth", "")).strip():
             problems.append(f"{where} ({qid}): thiếu 'ground_truth'")
+        if exact_text:
+            for key in ("question", "ground_truth"):
+                if not isinstance(item.get(key), str) or item[key] != item[key].strip():
+                    problems.append(f"{where} ({qid}): {key} không đúng nguyên văn")
         questions.append({
             "id": qid,
             "question": str(item["question"]).strip(),
