@@ -2,7 +2,7 @@
 import pytest
 from openpyxl import load_workbook
 
-from src.evaluation.team_grading import assign, make_files, merge_files, summarize
+from src.evaluation.team_grading import assign, compare, make_files, merge_files, summarize
 
 
 def _rows():
@@ -34,13 +34,16 @@ def test_giau_ten_gop_cau_giong_va_ghep_diem(tmp_path):
     _fill(report[1][0], lambda q, a: "đúng" if "giống" in a else "một phần")
     merged = merge_files(tmp_path)
     assert merged["grades"][("q0", "M1")] == merged["grades"][("q0", "M2")] == 1.0
+    assert any(v == 0.25 for v in merged["grades"].values())  # sai + một phần → trung bình
     assert merged["pairs"] == 4 and len(merged["conflicts"]) == 2 and merged["agreement"] == 0.5
 
 
-def test_tong_hop_chi_tinh_cau_du_diem_va_uoc_luong_ca_bo():
-    grades = {("a", "M1"): 1.0, ("a", "M2"): 0.0, ("b", "M1"): 0.5, ("b", "M2"): 1.0,
-              ("c", "M1"): 0.0, ("c", "M2"): 0.0, ("d", "M1"): 1.0}
-    result = summarize(grades, {"moi": ["a"], "doi_dap_an": ["b"], "mau_30_cau_cu": ["c", "d"]}, total_old=2)
-    assert result["questions"] == 3
-    assert result["table"]["M1"]["all"] == 0.5 and result["table"]["M1"]["uoc_luong_ca_bo"] == 0.375
-    assert result["table"]["M2"]["uoc_luong_ca_bo"] == 0.25
+def test_tong_hop_co_trong_so_va_bo_cau_thieu_diem():
+    grades = {("a", "M1"): 1.0, ("a", "M2"): 0.0, ("c", "M1"): 0.5, ("c", "M2"): 0.5, ("d", "M1"): 1.0}
+    groups = {"moi": ["a"], "doi_dap_an": [], "mau_30_cau_cu": ["c", "d"]}
+    types = {"a": "multi-hop", "c": "single-hop", "d": "single-hop", "e": "single-hop"}  # 1 câu cũ chấm được / 3 câu
+    result = summarize(grades, groups, types)
+    assert result["questions"] == ["a", "c"] and result["weight"] == {"a": 1, "c": 3}
+    assert result["table"]["M1"]["all"] == 0.625 and result["table"]["M2"]["all"] == 0.375
+    c = compare(grades, result, "M1", "M2", rounds=200)
+    assert c["diff"] == 0.25 and (c["win"], c["lose"]) == (1, 0)

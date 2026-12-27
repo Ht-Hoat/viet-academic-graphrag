@@ -8,6 +8,7 @@ Khoá đổi nhãn về tên phương pháp nằm ở khoa/khoa.json — ngườ
 import json
 import random
 import string
+from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
@@ -100,7 +101,7 @@ def make_files(rows: list[dict], directory, graders: int = 4, overlap: int = 4, 
 
 
 def merge_files(directory) -> dict:
-    """Đọc các file đã chấm → điểm theo (câu, phương pháp). Chỗ hai người chấm lệch thì chưa tính, liệt kê ở "conflicts"."""
+    """Đọc các file đã chấm → điểm theo (câu, phương pháp). Chỗ hai người chấm lệch thì lấy trung bình và liệt kê ở "conflicts"."""
     from openpyxl import load_workbook
 
     folder = Path(directory)
@@ -123,60 +124,97 @@ def merge_files(directory) -> dict:
         pairs += list(combinations(by_person.values(), 2))
         if len(set(by_person.values())) > 1:
             conflicts.append((qid, label, by_person))
-            continue
         for method in key[qid][label]:
-            grades[(qid, method)] = next(iter(by_person.values()))
+            grades[(qid, method)] = sum(by_person.values()) / len(by_person)
     return {"grades": grades, "missing": {k: v for k, v in missing.items() if v}, "bad": bad, "conflicts": conflicts,
             "pairs": len(pairs), "agreement": sum(a == b for a, b in pairs) / len(pairs) if pairs else None,
             "kappa": _kappa(pairs) if pairs else None}
 
 
-def summarize(grades: dict, groups: dict | None = None, total_old: int = 86) -> dict:
-    """Điểm trung bình mỗi phương pháp, chỉ trên các câu mà MỌI phương pháp đều đã có điểm (để so công bằng).
+def summarize(grades: dict, groups: dict, types: dict) -> dict:
+    """Điểm trung bình có trọng số, ước lượng cho cả bộ câu hỏi `types` ({mã câu: loại câu}).
 
-    groups (khoa/nhom_cau.json): thêm ước lượng cho cả bộ câu hỏi — 30 câu mẫu đại diện cho `total_old` câu cũ không đổi.
+    Câu mới và câu đổi đáp án được chấm hết; câu cũ chỉ chấm một mẫu, nên mỗi câu được nhân trọng số
+    = số câu thật / số câu đã chấm trong cùng tầng (nhóm × loại câu). Chỉ tính câu mà MỌI phương pháp đều có điểm.
     """
     methods = sorted({m for _, m in grades})
+    group = {q: name for name, qids in groups.items() for q in qids}
+    old = "mau_30_cau_cu"
     qids = [q for q in dict.fromkeys(q for q, _ in grades) if all((q, m) in grades for m in methods)]
+    stratum = {q: (group.get(q, old), kind) for q, kind in types.items()}
+    total = Counter(stratum.values())
+    graded = Counter(stratum[q] for q in qids)
+    weight = {q: total[stratum[q]] / graded[stratum[q]] for q in qids}
 
     def mean(method, subset):
-        values = [grades[(q, method)] for q in subset]
-        return sum(values) / len(values) if values else None
+        size = sum(weight[q] for q in subset)
+        return sum(weight[q] * grades[(q, method)] for q in subset) / size if size else None
 
-    table = {}
-    for method in methods:
-        row = {"all": mean(method, qids)}
-        if groups:
-            sizes = {"moi": len(groups["moi"]), "doi_dap_an": len(groups["doi_dap_an"]), "mau_30_cau_cu": total_old}
-            parts = {name: mean(method, [q for q in qids if q in set(groups[name])]) for name in sizes}
-            row.update(parts)
-            row["uoc_luong_ca_bo"] = (None if None in parts.values()
-                                      else sum(parts[n] * sizes[n] for n in sizes) / sum(sizes.values()))
-        table[method] = row
-    return {"questions": len(qids), "table": table}
+    kinds = list(dict.fromkeys(types.values()))
+    table = {m: {"all": mean(m, qids), **{k: mean(m, [q for q in qids if types[q] == k]) for k in kinds}} for m in methods}
+    return {"questions": qids, "weight": weight, "stratum": {q: stratum[q] for q in qids}, "table": table}
 
 
-def main(directory="results/thi_nghiem/cham_4_nguoi") -> None:
-    """python -m src.evaluation.team_grading [thư mục] — ghép các file đã chấm và in kết quả."""
+def compare(grades: dict, summary: dict, a: str, b: str, kind: str | None = None, rounds: int = 20000, seed: int = 0) -> dict:
+    """a − b trên cùng câu hỏi: chênh lệch có trọng số, KTC 95% (bootstrap theo tầng), p (hoán vị đổi dấu)."""
+    import numpy as np
+
+    qids = [q for q in summary["questions"] if kind is None or summary["stratum"][q][1] == kind]
+    rng = np.random.default_rng(seed)
+    w = np.array([summary["weight"][q] for q in qids])
+    d = np.array([grades[(q, a)] - grades[(q, b)] for q in qids])
+    diff = (w * d).sum() / w.sum()
+    flipped = (rng.choice([-1, 1], (rounds, len(d))) * w * d).sum(1) / w.sum()
+    boot = np.zeros(rounds)
+    for stratum in sorted({summary["stratum"][q] for q in qids}):
+        index = [i for i, q in enumerate(qids) if summary["stratum"][q] == stratum]
+        picked = rng.choice(index, (rounds, len(index)))
+        boot += (w[picked] * d[picked]).sum(1)
+    low, high = np.percentile(boot / w.sum(), [2.5, 97.5])
+    return {"diff": float(diff), "low": float(low), "high": float(high), "win": int((d > 0).sum()), "lose": int((d < 0).sum()),
+            "p": float((np.abs(flipped) >= abs(diff) - 1e-12).mean())}
+
+
+COMPARISONS = [("RAG + Re-ranking", "Naive RAG"), ("GraphRAG", "Naive RAG"), ("RAG + Re-ranking", "GraphRAG"),
+               ("GraphRAG (lọc từ chung)", "GraphRAG"), ("Re-ranking 30 (vector)", "RAG + Re-ranking"),
+               ("Re-ranking 50 + đồ thị 10", "RAG + Re-ranking"),
+               ("Re-ranking 30 (vector + đồ thị + quan hệ)", "Re-ranking 30 (vector)")]
+
+
+def main(directory="results/thi_nghiem/cham_4_nguoi") -> str:
+    """python -m src.evaluation.team_grading [thư mục] — ghép các file đã chấm, in kết quả và ghi ket_qua_cham.md."""
+    from src.evaluation.questions import load_questions
+
     folder = Path(directory)
     if not (folder / KEY_PATH).exists():
         raise SystemExit(f"Thiếu {folder / KEY_PATH}: xin thư mục khoa từ người tạo file chấm.")
     merged = merge_files(folder)
-    print("Dòng chưa có điểm:", merged["missing"] or "không")
-    for name, line, value in merged["bad"]:
-        print(f"Điểm không hợp lệ: {name} dòng {line}: {value!r}")
-    if merged["missing"] or merged["bad"]:
-        print("→ Chưa đủ điểm, bảng dưới chỉ là TẠM THỜI.")
+    lines = ["# Kết quả chấm tay của nhóm", "", f"Dòng chưa có điểm: {merged['missing'] or 'không'}"]
+    lines += [f"Điểm không hợp lệ: {name} dòng {line}: {value!r}" for name, line, value in merged["bad"]]
     if merged["pairs"]:
-        print(f"Chấm chéo: {merged['pairs']} dòng, trùng nhau {merged['agreement']:.1%}, kappa {merged['kappa']}")
-    print(f"Hai người chấm lệch (chưa tính vào bảng): {len(merged['conflicts'])}")
-    for qid, label, people in merged["conflicts"]:
-        print(f"  {qid} {label}: " + ", ".join(f"{k}={v:g}" for k, v in people.items()))
-    groups_path = folder / KEY_PATH.parent / "nhom_cau.json"
-    result = summarize(merged["grades"], json.loads(groups_path.read_text(encoding="utf-8")) if groups_path.exists() else None)
-    print(f"\nĐiểm trung bình (đúng 1, một phần 0,5, sai 0) trên {result['questions']} câu đủ điểm mọi phương pháp")
-    for method, row in result["table"].items():
-        print(f"- {method}: " + ", ".join(f"{k} {'—' if v is None else format(v, '.3f')}" for k, v in row.items()))
+        lines.append(f"Chấm chéo: {merged['pairs']} dòng, trùng nhau {merged['agreement']:.1%}, kappa {merged['kappa']}")
+    lines += ["", f"Dòng hai người chấm lệch (lấy trung bình): {len(merged['conflicts'])}"]
+    lines += [f"- {qid} {label}: " + ", ".join(f"{k}={v:g}" for k, v in people.items())
+              for qid, label, people in merged["conflicts"]]
+    groups = json.loads((folder / KEY_PATH.parent / "nhom_cau.json").read_text(encoding="utf-8"))
+    grades = merged["grades"]
+    result = summarize(grades, groups, {q["id"]: q["type"] for q in load_questions()})
+    kinds = list(next(iter(result["table"].values())))
+    lines += ["", f"Điểm trung bình (đúng 1, một phần 0,5, sai 0) có trọng số, {len(result['questions'])} câu đủ điểm:", "",
+              "| Phương pháp | " + " | ".join(kinds) + " |", "|---" * (len(kinds) + 1) + "|"]
+    lines += [f"| {m} | " + " | ".join("—" if v is None else f"{v:.3f}" for v in row.values()) + " |"
+              for m, row in sorted(result["table"].items(), key=lambda item: -item[1]["all"])]
+    lines += ["", "| So sánh | Loại câu | Chênh lệch | KTC 95% | p | Hơn / thua (câu) |", "|---|---|---|---|---|---|"]
+    for a, b in COMPARISONS:
+        for kind in (None, "multi-hop"):
+            if a in result["table"] and b in result["table"]:
+                c = compare(grades, result, a, b, kind)
+                lines.append(f"| {a} − {b} | {kind or 'tất cả'} | {c['diff']:+.3f} | [{c['low']:+.3f}; {c['high']:+.3f}] | "
+                             f"{c['p']:.4f} | {c['win']} / {c['lose']} |")
+    text = "\n".join(lines) + "\n"
+    (folder / "ket_qua_cham.md").write_text(text, encoding="utf-8")
+    print(text)
+    return text
 
 
 if __name__ == "__main__":

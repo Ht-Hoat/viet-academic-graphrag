@@ -1,7 +1,7 @@
 # Báo cáo: Naive RAG, RAG + Re-ranking và GraphRAG trên tài liệu học thuật NLP tiếng Việt
 
-> **Trạng thái (18/11/2026).** Số liệu mục 5.1–5.5 lấy từ lần chạy đầy đủ đầu tiên (`python -m src.cli evaluate`,
-> sau đó `python -m src.cli summarize --ragas`). 
+> **Trạng thái (27/12/2026).** Bộ câu hỏi 130 câu. Kết luận dựa trên điểm chấm mù của 4 thành viên trong nhóm (mục 5.4).
+> Phần việc có AI hỗ trợ được nêu ở mục 8.
 
 ## 1. Mở đầu
 - Lý do chọn đề tài: LLM bịa thông tin, tri thức đóng băng; RAG khắc phục; Naive RAG yếu với câu đa bước.
@@ -71,11 +71,23 @@ Những gì làm sạch chưa xử lý được:
 - **Bảng bị dàn phẳng** thành một dòng chữ, mất cấu trúc hàng – cột (xem Ca 5, mục 6).
 
 ### 3.2. Bộ câu hỏi đánh giá
-`data/eval/questions.json` — 100 câu: 58 single-hop (2–3 câu mỗi tài liệu), 29 multi-hop (nối hai tài liệu qua
-một người, công cụ, bộ dữ liệu hoặc phương pháp chung), 13 global (hỏi về cả kho). 95 câu có nguồn (tài liệu + số
-trang PDF), 88 câu có cụm từ bằng chứng (58 single-hop, 29 multi-hop, 1 global). 24 câu dự phòng ở
-`data/eval/questions_reserve.json`.
+`data/eval/questions.json` có 130 câu, chia ba loại:
 
+| Loại câu | Số câu | Có nguồn (tài liệu + trang) | Có cụm từ bằng chứng |
+|---|---|---|---|
+| single-hop: đáp án nằm trong một tài liệu | 58 | 58 | 58 |
+| multi-hop: phải nối thông tin từ hai tài liệu trở lên | 59 | 59 | 59 |
+| global: hỏi về cả kho | 13 | 8 | 1 |
+| **Tổng** | **130** | **125** | **118** |
+
+Bộ câu hỏi được làm qua hai đợt:
+- **Đợt 1:** 100 câu (58 single-hop, 29 multi-hop, 13 global). Khi rà lại với PDF gốc, 77 câu đạt và 23 câu phải sửa.
+  Trong 23 câu đó, 14 câu đổi nội dung: 13 câu đổi đáp án chuẩn và g003 đổi câu hỏi. Các câu còn lại chỉ sửa nguồn
+  hoặc bằng chứng. Từng quyết định ghi ở `data/eval/ra_soat_cau_hoi.csv`.
+- **Đợt 2:** thêm 30 câu multi-hop (m030–m059). Loại câu này là nơi GraphRAG được kỳ vọng mạnh nhất, mà 29 câu ở đợt 1
+  quá ít để kết luận.
+
+24 câu dự phòng ở `data/eval/questions_reserve.json`.
 
 ## 4. Phương pháp
 
@@ -292,150 +304,143 @@ nó cho thấy đường suy luận (các quan hệ đã dùng). Đổi lại:
 
 ### 5.2. Kết quả truy hồi và độ trễ (không cần LLM chấm)
 
-Bảng đầy đủ: `results/summary.md`. Mỗi phương pháp chạy 100 câu, không lượt nào lỗi.
+Bảng đầy đủ: `results/bo_130/summary.md`. Mỗi phương pháp chạy 130 câu, không lượt nào lỗi. Độ trễ chỉ tính trên 100
+câu của đợt chạy đầu, vì các câu thêm sau được chạy song song nên thời gian không so được.
 
-| Phương pháp | Đúng nguồn (95 câu) | Có bằng chứng (88 câu) | Từ chối trả lời | Latency TB | Latency trung vị |
+| Phương pháp | Đúng nguồn (125 câu) | Có bằng chứng (118 câu) | Từ chối trả lời | Latency TB | Latency trung vị |
 |---|---|---|---|---|---|
-| Naive RAG | 0.800 | 0.496 | 20/100 | 2.0 s | 1.7 s |
-| RAG + Re-ranking | **0.853** | **0.603** | **9/100** | 45.1 s | 43.4 s |
-| GraphRAG | 0.842 | 0.514 | 18/100 | 9.4 s (3.5 s nếu bỏ 2 lượt khởi tạo) | 3.2 s |
+| Naive RAG | 0,768 | 0,421 | 38/130 | 2,0 s | 1,7 s |
+| RAG + Re-ranking | **0,888** | **0,560** | **20/130** | 45,1 s | 43,4 s |
+| GraphRAG | 0,832 | 0,444 | 35/130 | 9,4 s (3,5 s nếu bỏ 2 lượt khởi tạo) | 3,2 s |
 
 Theo loại câu hỏi:
 
 | Loại câu | Số câu | Naive (nguồn / bằng chứng) | Re-ranking | GraphRAG |
 |---|---|---|---|---|
-| single-hop | 58 | 0.759 / 0.483 | **0.828 / 0.621** | 0.793 / 0.500 |
-| multi-hop | 29 | 0.862 / 0.506 | 0.897 / **0.555** | **0.931** / 0.526 |
-| global | 13 (8 câu có nguồn, 1 câu có bằng chứng) | 0.875 / 1.000 | 0.875 / 1.000 | 0.875 / 1.000 |
+| single-hop | 58 | 0,759 / 0,483 | **0,828 / 0,621** | 0,793 / 0,500 |
+| multi-hop | 59 | 0,763 / 0,350 | **0,932 / 0,493** | 0,847 / 0,380 |
+| global | 13 (8 câu có nguồn, 1 câu có bằng chứng) | 0,875 / 1,000 | 1,000 / 1,000 | 1,000 / 1,000 |
 
-"Từ chối trả lời" là số câu trả lời đúng nguyên mẫu "Tôi không tìm thấy thông tin liên quan trong tài liệu." Theo
-loại câu (single / multi / global): Naive 8 / 8 / 4, Re-ranking 4 / 3 / 2, GraphRAG 8 / 7 / 3. Nếu tính cả các câu
-trả lời một phần có nói "không được đề cập / không có thông tin", con số là 23 / 11 / 25.
+"Từ chối trả lời" là số câu trả lời bắt đầu bằng "Tôi không tìm thấy thông tin liên quan trong tài liệu." Theo loại câu
+(single / multi / global): Naive 8 / 27 / 3, Re-ranking 4 / 14 / 2, GraphRAG 8 / 25 / 2.
 
 Cách đọc bảng:
-- **Chênh lệch nhỏ so với cỡ mẫu.** Với 29 câu multi-hop, 0,931 so với 0,862 là chênh **2 câu**. So từng câu về
-  "đúng nguồn": GraphRAG hơn Naive 4 câu (s009, s017, m003, m021), không thua câu nào; Re-ranking hơn Naive 7 câu,
-  thua 2 câu (m019, g003).
-- **"Đúng nguồn" có lợi sẵn cho GraphRAG.** Local search lấy top-5 của vector search **cộng thêm** chunk và đường đi
-  từ đồ thị, nên tập ngữ cảnh chứa sẵn tập của Naive. Trung bình GraphRAG đưa cho LLM 24 đoạn ngữ cảnh / 5.660 ký
-  tự, gấp khoảng 2,7 lần Naive và Re-ranking (5 đoạn / ~2.100 ký tự). Vì vậy GraphRAG "không thua câu nào" là do
-  thiết kế, chưa nói được chất lượng câu trả lời tốt hơn.
-- **Dòng global gần như không phân biệt được ba phương pháp** bằng hai độ đo này (chỉ 8 câu có nguồn, 1 câu có bằng
-  chứng). Phải dựa vào RAGAS và chấm tay.
+- **Re-ranking tìm được nhiều bằng chứng nhất.** So từng câu với Naive, Re-ranking hơn 33 câu và thua 5 câu (chênh
+  +0,139; p < 0,001). GraphRAG hơn Naive 8 câu và thua 1 câu, nhưng mức chênh chỉ +0,023 (p = 0,015).
+- **Câu multi-hop mới khó hơn hẳn câu cũ.** Naive từ chối 27/59 câu multi-hop. GraphRAG gần như không giảm được con số
+  này (25/59), còn Re-ranking giảm một nửa (14/59).
+- **"Đúng nguồn" và "có bằng chứng" có lợi sẵn cho GraphRAG.** Local search lấy top-5 của vector search **cộng thêm**
+  chunk và đường đi từ đồ thị. Ở đợt chạy 100 câu, trung bình GraphRAG đưa cho LLM 24 đoạn ngữ cảnh / 5.660 ký tự, gấp
+  khoảng 2,7 lần Naive và Re-ranking (5 đoạn / ~2.100 ký tự). Mục 5.7 so lại khi lượng ngữ cảnh tương đương.
+- **Dòng global gần như không phân biệt được ba phương pháp**, vì chỉ 8 câu có nguồn và 1 câu có bằng chứng.
 - **Độ trễ:** Re-ranking chậm vì cross-encoder chấm 50 cặp (câu hỏi, chunk) trên CPU, mất trung bình 43 s mỗi câu.
-  Trên GPU bước này sẽ nhanh hơn nhiều, nhưng thí nghiệm này không đo. GraphRAG Local mất ~3,3 s (1,3 s gọi LLM phân
-  tích câu hỏi + duyệt đồ thị + 1,8 s sinh câu trả lời). Global search mất ~15 s vì map-reduce trên 5 cụm. Hai lượt
-  chậm bất thường (454 s ở s022, 143 s ở m028) là bước tạo embedding cho tên thực thể / tóm tắt cụm ở lần đầu.
+  Trên GPU bước này sẽ nhanh hơn nhiều, nhưng thí nghiệm này không đo. GraphRAG Local mất ~3,3 s, Global search mất
+  ~15 s vì map-reduce trên 5 cụm. Hai lượt chậm bất thường (454 s ở s022, 143 s ở m028) là bước tạo embedding cho tên
+  thực thể và tóm tắt cụm ở lần đầu.
 
 ### 5.3. Điểm RAGAS (LLM giám khảo)
 
-Lệnh `python -m src.cli summarize --ragas` (RAGAS 0.3.9, giám khảo gpt-4o-mini, 4 luồng song song) chấm 1.200 lượt
-(300 câu trả lời × 4 độ đo) trong khoảng 35 phút, không lượt nào lỗi.
+RAGAS 0.3.9, giám khảo gpt-4o-mini. **Phạm vi:** 86 câu của đợt 1 không đổi câu hỏi hay đáp án (56 single-hop, 21
+multi-hop, 9 global). 44 câu còn lại (31 câu mới hoặc đổi câu hỏi, 13 câu đổi đáp án) không có điểm RAGAS, vì kết luận
+chính dựa trên điểm người chấm ở mục 5.4.
 
 | Phương pháp | Faithfulness | Answer Relevancy | Context Precision | Context Recall |
 |---|---|---|---|---|
-| Naive RAG | 0.653 | 0.544 | 0.880 | 0.527 |
-| RAG + Re-ranking | **0.745** | **0.621** | **0.928** | 0.514 |
-| GraphRAG | 0.662 | 0.524 | 0.423 | **0.571** |
+| Naive RAG | 0,671 | 0,564 | 0,870 | 0,528 |
+| RAG + Re-ranking | **0,746** | **0,622** | **0,927** | 0,517 |
+| GraphRAG | 0,667 | 0,526 | 0,389 | **0,574** |
 
 Theo loại câu (Faithfulness / Answer Relevancy / Context Precision / Context Recall):
 
 | Loại câu | Naive RAG | RAG + Re-ranking | GraphRAG |
 |---|---|---|---|
-| single-hop (58) | 0.725 / 0.596 / 0.865 / 0.575 | 0.782 / 0.663 / 0.914 / 0.596 | 0.711 / 0.579 / 0.303 / 0.632 |
-| multi-hop (29) | 0.521 / 0.478 / 0.896 / 0.414 | 0.659 / 0.573 / 0.947 / 0.394 | 0.581 / 0.443 / 0.532 / 0.463 |
-| global (13) | 0.630 / 0.463 / 0.913 / 0.564 | 0.773 / 0.544 / 0.945 / 0.412 | 0.628 / 0.460 / 0.717 / 0.539 |
+| single-hop (56) | 0,724 / 0,589 / 0,860 / 0,569 | 0,783 / 0,659 / 0,912 / 0,591 | 0,709 / 0,572 / 0,288 / 0,628 |
+| multi-hop (21) | 0,521 / 0,511 / 0,887 / 0,440 | 0,617 / 0,546 / 0,971 / 0,397 | 0,541 / 0,411 / 0,514 / 0,496 |
+| global (9) | 0,687 / 0,529 / 0,889 / 0,482 | 0,811 / 0,569 / 0,920 / 0,336 | 0,702 / 0,516 / 0,728 / 0,418 |
 
 Cách đọc:
 - **Câu từ chối kéo Faithfulness và Answer Relevancy về 0.** RAGAS chấm câu "Tôi không tìm thấy thông tin…" 0 điểm ở
-  cả hai độ đo, dù từ chối không phải là bịa. Nếu bỏ các câu từ chối, ba phương pháp gần như ngang nhau:
+  cả hai độ đo, dù từ chối không phải là bịa. Nếu bỏ các câu từ chối, Faithfulness của ba phương pháp gần như bằng nhau:
 
   | Phương pháp (số câu còn lại) | Faithfulness | Answer Relevancy |
   |---|---|---|
-  | Naive RAG (80) | 0.817 | 0.680 |
-  | RAG + Re-ranking (91) | 0.819 | 0.683 |
-  | GraphRAG (82) | 0.808 | 0.639 |
+  | Naive RAG (71) | 0,812 | 0,683 |
+  | RAG + Re-ranking (78) | 0,822 | 0,686 |
+  | GraphRAG (70) | 0,820 | 0,647 |
 
-  Vậy phần lớn khoảng cách ở hai độ đo này đến từ **số câu từ chối** (20 / 9 / 18), không phải từ mức độ bịa.
-- **Context Precision của GraphRAG thấp (0,423) một phần do cách tính.** Giám khảo chấm từng đoạn ngữ cảnh có hữu ích
+  Vậy phần lớn khoảng cách ở hai độ đo này đến từ **số câu từ chối**, không phải từ mức độ bịa.
+- **Context Precision của GraphRAG thấp (0,389) một phần do cách tính.** Giám khảo chấm từng đoạn ngữ cảnh có hữu ích
   không, và phạt khi đoạn hữu ích đứng sau. Ngữ cảnh GraphRAG mở đầu bằng ~15 dòng quan hệ ngắn, nên bị phạt nặng.
   Con số này đồng thời phản ánh đúng vấn đề nhiễu ở Ca 2 và Ca 4. Do định dạng ngữ cảnh khác nhau, không nên so trực
   tiếp độ đo này giữa GraphRAG và hai phương pháp còn lại.
-- **Context Recall: GraphRAG cao nhất** (0,571 chung; 0,463 ở multi-hop, so với 0,414 của Naive và 0,394 của
-  Re-ranking). Điều này khớp với việc GraphRAG lấy nhiều ngữ cảnh hơn. Re-ranking có recall thấp hơn Naive ở
-  multi-hop và global, khớp với Ca 6 (mất đa dạng tài liệu).
-- **3 câu chạy Global search** (g002, g009, m028) có Faithfulness 0,472, Answer Relevancy 0,218, Context Recall 0,083.
-  Mẫu quá nhỏ để kết luận, nhưng cho thấy tóm tắt cụm thiếu chi tiết mà đáp án chuẩn đòi hỏi. Mục 5.5 kiểm tra lại
-  điều này trên cả 13 câu global.
+- **Context Recall: GraphRAG cao nhất** (0,574), khớp với việc GraphRAG lấy nhiều ngữ cảnh hơn. Re-ranking có recall
+  thấp hơn Naive ở multi-hop và global, khớp với Ca 6 (mất đa dạng tài liệu).
 
 ### 5.4. Chấm tay và so sánh với RAGAS
 
-**Cách chấm.** Mỗi câu trả lời được so với đáp án chuẩn và chấm 3 mức: **đúng = 1**, **một phần = 0,5**, **sai = 0**.
-- **đúng**: có đủ ý chính và không có thông tin sai.
-- **một phần**: thiếu ý quan trọng, hoặc multi-hop chỉ đúng một bước.
-- **sai**: sai ý chính, bịa, lạc đề, hoặc từ chối trong khi tài liệu có đáp án.
+**Cách chấm.** Mỗi câu trả lời được so với đáp án chuẩn và chấm 3 mức:
+- **đúng = 1**: đủ các ý chính, không có thông tin sai.
+- **một phần = 0,5**: đúng hướng nhưng thiếu ý quan trọng, hoặc ý chính đúng nhưng kèm chi tiết phụ sai.
+- **sai = 0**: sai ý chính, bịa, lạc đề, hoặc từ chối trả lời.
 
-Tiêu chí chi tiết ở `docs/HUONG_DAN.md` mục 6.
+**Người chấm và câu được chấm.**
+- Bốn thành viên trong nhóm chấm trên file Excel riêng. Tên phương pháp bị thay bằng nhãn A, B, C… xáo thứ tự riêng cho
+  từng câu hỏi. Mọi câu trả lời của một câu hỏi do cùng một người chấm.
+- Chấm 74 câu hỏi: 31 câu mới, 13 câu đổi đáp án, và 30 câu lấy ngẫu nhiên theo tỉ lệ loại câu từ 86 câu cũ còn lại.
+- 73 câu có đủ điểm. Câu m040 bị loại vì người chấm để trống 3 dòng và ghi chú rằng câu trả lời đúng hơn đáp án chuẩn.
+- Vì câu cũ chỉ chấm một mẫu, mỗi câu được nhân trọng số bằng số câu thật chia cho số câu đã chấm trong cùng nhóm và
+  cùng loại câu. Điểm dưới đây là ước lượng cho cả 130 câu. Lệnh tính lại: `python -m src.evaluation.team_grading`.
 
-Để tránh thiên vị, file chấm (`python -m src.cli grade-blind`) thay tên phương pháp bằng A/B/C và xáo thứ tự riêng
-cho từng câu hỏi. 
+**Độ đồng thuận.** 16 câu hỏi (64 dòng) được hai người chấm độc lập. Hai người cho cùng mức ở 68,8% số dòng, Cohen's kappa
+0,355 (kappa có trọng số bậc hai 0,51). Đây là mức đồng thuận **thấp đến trung bình**. Cả 20 dòng lệch đều chỉ lệch một
+mức, không có dòng nào người này chấm đúng mà người kia chấm sai. Các dòng lệch lấy trung bình điểm hai người.
 
-Câu s042 hỏi "điểm ROUGE" mà không nói là Precision hay F-score. Cả 3 câu trả lời lấy hàng Precision, trong khi đáp
-án lấy F-score. Nhóm chấm `sai` cả 3 câu.
-
-| Loại câu | Naive RAG | RAG + Re-ranking | GraphRAG |
+| Loại câu (số câu chấm) | Naive RAG | RAG + Re-ranking | GraphRAG |
 |---|---|---|---|
-| single-hop (58) | 0.534 | **0.681** | 0.543 |
-| multi-hop (29) | 0.328 | **0.431** | 0.310 |
-| global (13) | 0.346 | **0.385** | 0.231 |
-| **Tất cả (100)** | 0.450 | **0.570** | 0.435 |
-| Số câu đúng / một phần / sai | 23 / 44 / 33 | 35 / 44 / 21 | 23 / 41 / 36 |
+| single-hop (22) | 0,512 | **0,584** | 0,500 |
+| multi-hop (44) | 0,274 | **0,430** | 0,215 |
+| global (7) | 0,308 | **0,500** | 0,385 |
+| **Cả bộ (73 câu, có trọng số)** | 0,384 | **0,506** | 0,359 |
 
-**Chênh lệch có ý nghĩa không?** Dùng kiểm định hoán vị theo cặp (cùng câu hỏi, đổi dấu ngẫu nhiên 20.000 lần) và
-khoảng tin cậy bootstrap 95 % cho chênh lệch trung bình trên 100 câu:
+**Chênh lệch có ý nghĩa không?** Kiểm định hoán vị theo cặp (cùng câu hỏi, đổi dấu ngẫu nhiên 20.000 lần) và khoảng tin
+cậy bootstrap 95% lấy mẫu lại trong từng nhóm câu:
 
-| So sánh | Chênh lệch | KTC 95 % | p |
-|---|---|---|---|
-| Re-ranking − Naive | +0,120 | [+0,055; +0,185] | < 0,001 |
-| GraphRAG − Naive | −0,015 | [−0,060; +0,030] | 0,65 |
-| Re-ranking − GraphRAG | +0,135 | [+0,070; +0,195] | < 0,001 |
+| So sánh | Loại câu | Chênh lệch | KTC 95% | p | Hơn / thua (câu) |
+|---|---|---|---|---|---|
+| Re-ranking − Naive | cả bộ | +0,122 | [+0,057; +0,194] | < 0,001 | 22 / 4 |
+| Re-ranking − Naive | multi-hop | +0,156 | [+0,070; +0,246] | 0,002 | 16 / 3 |
+| GraphRAG − Naive | cả bộ | −0,025 | [−0,080; +0,029] | 0,41 | 9 / 8 |
+| GraphRAG − Naive | multi-hop | −0,059 | [−0,144; +0,018] | 0,26 | 4 / 6 |
+| Re-ranking − GraphRAG | cả bộ | +0,147 | [+0,070; +0,226] | < 0,001 | 22 / 6 |
+| Re-ranking − GraphRAG | multi-hop | +0,216 | [+0,109; +0,326] | < 0,001 | 16 / 2 |
 
-- **Chung cả bộ:** Re-ranking tốt hơn hai phương pháp còn lại một cách có ý nghĩa. GraphRAG và Naive **không khác
-  nhau**.
-- **Riêng câu multi-hop** (29 câu):
-  - Re-ranking − Naive: +0,103 (p = 0,15);
-  - GraphRAG − Naive: −0,017 (p = 1,0).
+- **Re-ranking tốt hơn hai phương pháp còn lại một cách có ý nghĩa**, cả trên toàn bộ và riêng ở câu multi-hop.
+- **GraphRAG và Naive không khác nhau.** Ở câu multi-hop, loại câu GraphRAG được kỳ vọng mạnh, cũng không có dấu hiệu
+  GraphRAG hơn.
+- **Kết luận không phụ thuộc một người chấm.** Bỏ điểm của bất kỳ ai trong bốn người, hoặc bỏ hết các dòng lệch, hoặc
+  lấy điểm thấp hơn hay cao hơn ở các dòng lệch, thứ tự vẫn là Re-ranking > Naive > GraphRAG.
 
-  Mẫu quá nhỏ để kết luận, nhưng không có dấu hiệu GraphRAG hơn Naive ở chính loại câu nó được kỳ vọng mạnh.
-- **Không chỉ do câu từ chối.** Bỏ 47 câu từ chối (đều bị chấm `sai`), thứ tự vẫn giữ nguyên: Re-ranking 0,626 (91
-  câu) > Naive 0,562 (80) > GraphRAG 0,530 (82).
+**So với RAGAS.** Tương quan Spearman giữa điểm người chấm và từng độ đo, trên 90 câu trả lời có cả hai loại điểm (30
+câu hỏi × 3 phương pháp):
 
-**So với RAGAS.**
-- **Thứ hạng ba phương pháp:**
-  - Chấm tay: Re-ranking > Naive > GraphRAG.
-  - Answer Relevancy: cùng thứ hạng.
-  - Faithfulness: đặt GraphRAG trên Naive một chút (0,662 so với 0,653).
-  - Context Recall: ngược hẳn. GraphRAG cao nhất, Re-ranking thấp nhất.
-- **Theo từng câu trả lời** (tương quan Spearman giữa điểm chấm tay và từng độ đo RAGAS):
+| Độ đo RAGAS | Cả 90 câu trả lời | Bỏ 16 câu từ chối (74) |
+|---|---|---|
+| Faithfulness | 0,48 | 0,07 |
+| Answer Relevancy | 0,46 | 0,09 |
+| Context Precision | 0,12 | 0,01 |
+| Context Recall | 0,44 | **0,34** |
 
-  | Độ đo RAGAS | Cả 300 câu | Bỏ 47 câu từ chối (253 câu) |
-  |---|---|---|
-  | Faithfulness | 0,44 | 0,13 |
-  | Answer Relevancy | 0,39 | 0,09 |
-  | Context Precision | 0,15 | 0,10 |
-  | Context Recall | 0,41 | **0,43** |
+- **Faithfulness và Answer Relevancy chủ yếu đang phát hiện câu từ chối.** Bỏ câu từ chối thì tương quan gần như mất
+  hẳn. Điều này hợp lý với Faithfulness: nó đo "có bám ngữ cảnh không", không đo "có đúng và đủ không".
+- **Context Recall bám điểm người chấm tốt nhất** khi bỏ câu từ chối. Đây cũng là độ đo RAGAS duy nhất ở đây dùng đáp án
+  chuẩn. Tuy vậy nó đo ngữ cảnh chứ không đo câu trả lời: GraphRAG có Context Recall cao nhất nhưng điểm người chấm
+  thấp nhất. Nghĩa là GraphRAG lấy được thông tin, nhưng LLM không dùng được trong ngữ cảnh dài và nhiễu (Ca 2, Ca 4).
 
-Cách đọc:
-- **Faithfulness và Answer Relevancy chủ yếu đang phát hiện câu từ chối.**
-  - Tương quan với chấm tay khá ở cả bộ, nhưng gần như mất hẳn khi bỏ câu từ chối.
-  - Faithfulness trung bình ở các câu chấm `một phần` và `đúng` gần như bằng nhau (0,818 so với 0,841). Độ đo này
-    không phân biệt được câu trả lời thiếu ý với câu trả lời đủ ý. Điều đó hợp lý, vì Faithfulness đo "có bám ngữ
-    cảnh không", không đo "có đúng và đủ không".
-- **Context Recall bám chấm tay tốt nhất** và không phụ thuộc câu từ chối. Đây cũng là độ đo RAGAS duy nhất dùng đáp
-  án chuẩn khi chấm.
-  - Tuy vậy, nó đo ngữ cảnh chứ không đo câu trả lời. GraphRAG có Context Recall cao nhất nhưng điểm chấm tay thấp
-    nhất.
-  - Nghĩa là GraphRAG có lấy được thông tin, nhưng LLM không dùng được nó trong ngữ cảnh dài và nhiễu (Ca 2, Ca 4).
+**So với LLM chấm thay người.** Trước khi nhóm chấm, một tác tử AI đã chấm mù 100 câu của đợt 1 theo cùng thang điểm, cho
+kết quả Naive 0,450, Re-ranking 0,570, GraphRAG 0,435. Trên 90 câu trả lời trùng với phần nhóm chấm, AI và người cho cùng
+điểm ở 72%, nhưng AI **chấm dễ hơn** (trung bình 0,583 so với 0,469). AI xếp đúng thứ hạng ba phương pháp, song không nên
+dùng điểm tuyệt đối của AI thay cho người. Điểm AI không được dùng trong các bảng ở trên.
+
 ### 5.5. Thí nghiệm bổ sung: sửa định tuyến Local/Global, chạy lại 13 câu global
 
 **Mục đích.** Ở lượt chính, 11/13 câu global bị đưa vào Local search (Ca 1), nên Global search gần như chưa được đánh
@@ -451,6 +456,9 @@ tuyến mới có chọn đúng không; (b) khi được chọn đúng, Global s
 - Mọi thứ khác giữ nguyên: top-5 cụm, ngưỡng điểm map 20, cùng LLM sinh câu trả lời và cùng giám khảo RAGAS.
 - Hai lượt chạy: (1) prompt mới, chạy 13 câu global cộng 2 câu single-hop bị prompt mới chuyển sang Global (s044,
   s058); (2) ép Global cho cả 13 câu global. Chấm RAGAS 28 câu trả lời, không lượt nào lỗi.
+
+**Lưu ý về đáp án.** Mục này chạy trước khi rà câu hỏi, nên dùng câu hỏi và đáp án của đợt 1. Bốn câu global (g002, g003,
+g004, g007) sau đó đã sửa đáp án hoặc câu hỏi, vì vậy số ở đây chỉ dùng để so các cấu hình trong mục này với nhau.
 
 **Lưu ý về tính khách quan.** Prompt được sửa *sau khi* đã xem lỗi trên chính bộ câu hỏi đánh giá. Đã thử 3 phiên bản
 và giữ phiên bản khớp nhãn nhiều nhất; hai phiên bản bị loại chỉ đưa được 6/13 và 5/13 câu global vào Global (phiên
@@ -518,11 +526,11 @@ bước chọn và tóm tắt cụm, ví dụ map trên toàn bộ cụm ở m�
 khảo; sửa định tuyến thì không đủ. Mẫu chỉ có 13 câu và mỗi cấu hình chạy một lần, nên đây là kết luận sơ bộ. Kết quả
 thô nằm ở `results/global_rerun/auto/` và `results/global_rerun/forced/`.
 
-### 5.6. Đánh giá đồ thị tri thức bằng nhãn người gán, so với đồ thị dựng không dùng LLM
+### 5.6. Đánh giá đồ thị tri thức bằng bộ nhãn chuẩn, so với đồ thị dựng không dùng LLM
 
 **Mục đích.** Các mục trên chỉ đánh giá đồ thị gián tiếp, qua chất lượng hỏi–đáp, và phần lớn dùng LLM làm giám khảo
-(RAGAS). Mục này đánh giá **trực tiếp** đồ thị bằng nhãn do nhóm tự gán, không dùng LLM ở bước chấm, và so đồ thị LLM
-với một đồ thị đối chứng nhóm tự dựng **không dùng LLM**.
+(RAGAS). Mục này đánh giá **trực tiếp** đồ thị bằng một bộ nhãn chuẩn, và so đồ thị LLM với một đồ thị đối chứng dựng
+**không dùng LLM**. Bộ nhãn chuẩn do **AI gán nháp, nhóm duyệt**, không phải người gán từ đầu (xem "Bản chuẩn").
 
 **Hai đồ thị.**
 - *LLM*: đồ thị dùng ở các mục trên — gpt-4o-mini trích thực thể, quan hệ theo schema cố định (mục 4.3).
@@ -542,9 +550,9 @@ với một đồ thị đối chứng nhóm tự dựng **không dùng LLM**.
   đầu tiên đạt yêu cầu (`docs/HUONG_DAN_GAN_NHAN.md` mục 1). Người chọn đoạn không xem output của hệ thống;
   từng quyết định ghi ở `data/eval/kg_gold/nhat_ky_chon_doan.md`. Bốn đoạn của ba tài liệu bị mất dấu cách khi trích
   chữ từ PDF đã được tách chữ dính để dễ đọc; khi chấm, tên được so khớp bỏ qua dấu cách.
-- Bản chuẩn: mỗi đoạn được gán nhãn hai lượt độc lập theo cùng hướng dẫn (`docs/HUONG_DAN_GAN_NHAN.md`). Độ đồng
-  thuận giữa hai lượt: F1 thực thể 0,916 (tên + loại), F1 quan hệ 0,779 (đủ nhãn). Nhóm phân xử 83 chỗ bất đồng theo hướng dẫn thành bản chung: 205 thực thể, 119 quan hệ; từng chỗ
-  ghi trong `data/eval/kg_gold/chung/can_duyet.csv` kèm đề xuất giữ / bỏ và lý do. Khi duyệt, nhóm bỏ thêm 9 tên riêng chỉ là bối cảnh (YouTube, trang báo nguồn dữ liệu, tên người ví dụ…), còn 195 thực thể, 115 quan hệ. Vì bản chuẩn do LLM soạn, kết
+- Bản chuẩn: mỗi đoạn được hai tác tử AI gán nhãn độc lập theo cùng hướng dẫn (`docs/HUONG_DAN_GAN_NHAN.md`). Độ đồng
+  thuận giữa hai lượt: F1 thực thể 0,916 (tên + loại), F1 quan hệ 0,779 (đủ nhãn). AI phân xử 83 chỗ bất đồng theo hướng dẫn thành bản chung: 205 thực thể, 119 quan hệ; từng chỗ
+  ghi trong `data/eval/kg_gold/chung/can_duyet.csv` kèm đề xuất giữ / bỏ và lý do. Khi duyệt, nhóm bỏ thêm 10 tên riêng chỉ là bối cảnh (YouTube, trang báo nguồn dữ liệu, tên người ví dụ…), còn 195 thực thể, 115 quan hệ. Vì bản chuẩn do LLM soạn, kết
   quả có thể nghiêng về đồ thị LLM.
 - Độ đo (`kg-eval`): precision / recall / F1 của thực thể (tên + loại; chỉ tên) và quan hệ (đủ nhãn; bỏ cạnh
   `liên_quan_đến`; chỉ cặp thực thể). Độ đồng thuận giữa hai lượt gán = F1 của lượt thứ hai so với lượt thứ nhất.
@@ -597,9 +605,75 @@ Hạn chế của phép chấm này:
   mút cùng xuất hiện trong đoạn chấm vẫn bị tính cho đoạn đó, nên precision quan hệ của LLM có thể bị tính thấp hơn
   thực tế một chút.
 
+### 5.7. Ba thí nghiệm cải tiến phần đồ thị
+
+Kết quả ở mục 5.4 đặt ra ba câu hỏi: GraphRAG thua do nhiễu, do điều kiện so sánh khác nhau, hay do dùng đồ thị sai chỗ?
+Mỗi câu hỏi ứng với một thí nghiệm, chạy trên cả 130 câu. Các bản dùng chung kết quả phân tích câu hỏi, chỉ mục và LLM.
+
+**Các bản thí nghiệm.**
+
+| Bản | Thay đổi | Trả lời câu hỏi |
+|---|---|---|
+| GraphRAG (lọc từ chung) | Không cho thực thể chung chung làm điểm xuất phát trên đồ thị | Bớt nhiễu có giúp không? |
+| Naive RAG (12 đoạn) | Tăng từ 5 lên 12 đoạn, gần bằng lượng ngữ cảnh của GraphRAG | GraphRAG có hơn Naive khi ngữ cảnh dài ngang nhau? |
+| Re-ranking 30 (vector) | Reranker chọn 5 trong 30 đoạn vector | Mốc cho hai bản dưới |
+| Re-ranking 30 (vector + đồ thị) | Reranker chọn 5 trong 20 đoạn vector + 10 đoạn đồ thị | Cùng 30 ứng viên, đồ thị chọn có tốt hơn vector? |
+| Re-ranking 30 (vector + đồ thị + quan hệ) | Như trên, nhưng đoạn thứ 5 nhường chỗ cho các quan hệ tốt nhất | Đưa quan hệ vào ngữ cảnh có ích không? |
+| Re-ranking 50 + đồ thị 10 | 50 đoạn vector **cộng thêm** 10 đoạn đồ thị | Đồ thị có mang về thứ mà top-50 bỏ sót không? |
+
+Thực thể bị coi là chung chung khi xuất hiện ở ít nhất 25% số tài liệu **và** ít nhất một nửa số lần xuất hiện viết
+thường ("bài báo", "mô hình", "bộ dữ liệu"). Tên chỉ có một ký tự cũng bị loại. Tiêu chí này tính từ kho tài liệu, không
+dựa vào bộ câu hỏi, và loại 399/6.686 thực thể.
+
+**Tập ứng viên có chứa bằng chứng không?** Tỉ lệ cụm từ bằng chứng nằm trong tập đoạn trước khi rerank (118 câu):
+
+| Tập ứng viên | Tất cả | Multi-hop |
+|---|---|---|
+| 5 đoạn vector (Naive RAG) | 0,421 | 0,350 |
+| 12 đoạn vector | 0,599 | 0,511 |
+| 30 đoạn vector | 0,757 | 0,701 |
+| 20 đoạn vector + 10 đoạn đồ thị | 0,714 | 0,665 |
+| 50 đoạn vector | 0,816 | 0,785 |
+| 50 đoạn vector + 10 đoạn đồ thị | **0,835** | **0,805** |
+
+**Kết quả cuối.** Điểm người chấm tính như mục 5.4. Hai bản không chấm tay chỉ có số đo tự động.
+
+| Bản | Có bằng chứng | Từ chối | Token-F1 | Điểm người chấm |
+|---|---|---|---|---|
+| Naive RAG | 0,421 | 38 | 0,269 | 0,384 |
+| Naive RAG (12 đoạn) | **0,599** | 30 | 0,304 | không chấm |
+| GraphRAG | 0,444 | 35 | 0,262 | 0,359 |
+| GraphRAG (lọc từ chung) | 0,468 | 34 | 0,270 | 0,414 |
+| RAG + Re-ranking | 0,560 | **20** | 0,332 | 0,506 |
+| Re-ranking 30 (vector) | 0,569 | **20** | **0,335** | **0,509** |
+| Re-ranking 30 (vector + đồ thị) | 0,553 | **20** | 0,333 | không chấm |
+| Re-ranking 30 (vector + đồ thị + quan hệ) | 0,529 | 25 | 0,315 | 0,457 |
+| Re-ranking 50 + đồ thị 10 | 0,564 | **20** | 0,334 | 0,506 |
+
+**Thí nghiệm 1 — lọc từ chung: có xu hướng tốt hơn, chưa đủ chắc chắn.**
+- Điểm người chấm tăng từ 0,359 lên 0,414 (+0,055; KTC 95% [0,000; +0,112]; p = 0,088), hơn ở 9 câu và thua ở 5 câu.
+- Kết quả nằm sát ranh giới. Ở hai câu m018 và s006, hai bản trả lời gần như giống hệt nhau nhưng nhận điểm khác nhau.
+  Cho hai bản cùng điểm ở hai câu này thì chênh lệch là +0,058 với p ≈ 0,045. Vì vậy nhóm chỉ coi đây là xu hướng.
+- Lọc không đủ để GraphRAG vượt Naive một cách có ý nghĩa (+0,031; p = 0,35). Các cụm như "luận án tiến sĩ" vẫn lọt qua.
+
+**Thí nghiệm 2 — so ở điều kiện ngang nhau: phần hơn của GraphRAG về bằng chứng đến từ lượng ngữ cảnh.**
+- Khi Naive được đưa 12 đoạn, tỉ lệ có bằng chứng là 0,599, cao hơn GraphRAG 0,155 (p < 0,001; hơn 33 câu, thua 3 câu).
+- Khi cùng có 30 ứng viên, thay 10 đoạn vector bằng 10 đoạn đồ thị làm tập ứng viên **kém đi** (0,757 xuống 0,714).
+
+**Thí nghiệm 3 — đồ thị đưa ứng viên cho reranker: gần như không đổi kết quả.**
+- Cộng thêm 10 đoạn đồ thị vào top-50 có mang về bằng chứng mới ở 5 câu (s025, s040, m016, m020, m057), nâng tập ứng
+  viên từ 0,816 lên 0,835. Đây là đóng góp thật của đồ thị, nhưng nhỏ.
+- Sau rerank, 119/130 câu có đúng 5 đoạn như Re-ranking thường. Bằng chứng cuối chỉ tăng 0,004 và điểm người chấm bằng
+  nhau. Đoạn mới có mặt trong tập ứng viên nhưng hiếm khi được chọn vào 5 đoạn cuối.
+- Đưa thẳng các quan hệ vào ngữ cảnh làm điểm giảm (0,509 xuống 0,457; p = 0,06; thua 10 câu, hơn 4 câu), khớp với chất
+  lượng quan hệ thấp đo ở mục 5.6.
+
+**Kết luận.** Với kho 28 tài liệu, top-50 của vector search đã chứa phần lớn bằng chứng (0,816), nên đồ thị còn rất ít chỗ
+để bổ sung. Khâu quyết định là chọn đúng 5 đoạn cuối, và đó là việc reranker làm tốt.
+
 ## 6. Phân tích lỗi
 
-Các ca dưới đây lấy từ `results/answers.jsonl`; mã lỗi theo bảng E1–E6 ở `docs/HUONG_DAN.md` mục 7.
+Ca 1–6 lấy từ đợt chạy 100 câu đầu (`results/answers.jsonl`), Ca 7–8 từ các câu thêm sau; mã lỗi theo bảng E1–E6 ở `docs/HUONG_DAN.md` mục 7.
 
 **Ca 1 — E5, chọn sai Local/Global.** Chỉ 2/13 câu global (g002, g009) được đưa vào Global search; 11 câu còn lại
 chạy Local. Ngược lại, 1 câu multi-hop (m028) bị đưa vào Global.
@@ -647,62 +721,79 @@ dữ liệu, không phải ở bước truy hồi.
 Vector search có 1 chunk của ne06 trong top-5. Cross-encoder đẩy cả 5 vị trí cho pl02, nên mất hẳn ne06 và câu trả lời
 chỉ nêu một nghiên cứu. Đây là điểm yếu chung của re-ranking theo từng chunk với câu multi-hop.
 
+**Ca 7 — lọc từ chung gỡ được nhiễu (m041).** Câu hỏi bắc cầu qua nền tảng GATE: hệ thống nhận dạng thực thể *khác* cũng
+xây trên GATE đạt độ đo F bao nhiêu. GraphRAG xuất phát từ cả "bài báo" và trả lời nhầm số của một hệ thống khác (84,8%
+trên 300 bài). Khi bỏ "bài báo" khỏi điểm xuất phát, hệ thống trả lời đúng 80,64% trên 50 bài báo.
+
+**Ca 8 — Re-ranking gom được hai tài liệu (m043).** Câu hỏi cần số ngôn ngữ của mBERT từ một bài và số chiều, số tham số
+từ bài khác. Naive trả lời thiếu, GraphRAG từ chối vì ngữ cảnh không chứa bằng chứng nào. Re-ranking kéo được cả hai
+đoạn vào top-5 và trả lời đủ (104 ngôn ngữ, 768 chiều, 110 triệu tham số). Câu đa bước không nhất thiết cần đồ thị: nếu
+cả hai đoạn đã nằm trong top-50 thì chỉ cần chọn đúng.
+
 **Tóm lại hai chiều.** GraphRAG thắng ở việc *tìm* đúng tài liệu qua thực thể (m003, m021), và ở vài câu tổng hợp mà
 cách khác từ chối (g001, g002, g010 khi chạy Global). GraphRAG thua khi nhiễu từ đồ thị lấn át chunk đúng (m001, m003,
 m027). Nhìn chung trên 13 câu global, Global search kém hơn Local vì chọn nhầm cụm (mục 5.5).
 Re-ranking là cải tiến ổn định nhất về truy hồi, nhưng chậm trên CPU và có thể mất đa dạng tài liệu (m019).
 
 ## 7. Kết luận
-Trả lời sơ bộ (sẽ cập nhật sau khi rà câu hỏi):
-- **(i) GraphRAG cải thiện bao nhiêu?** Theo chấm tay, **không cải thiện**.
-  - GraphRAG 0,435, Naive 0,450, Re-ranking 0,570 (mục 5.4).
-  - Chênh lệch GraphRAG − Naive là −0,015, không có ý nghĩa thống kê (p = 0,65).
-  - Ở câu multi-hop, GraphRAG cũng không hơn Naive (0,310 so với 0,328).
-  - Re-ranking là phương pháp duy nhất tốt hơn Naive một cách có ý nghĩa (+0,120, p < 0,001).
 
-  Về truy hồi, GraphRAG tìm đúng nguồn ở câu multi-hop tốt nhất (0,931, so với 0,862 của Naive và 0,897 của
-  Re-ranking). Nhưng mức chênh chỉ 1–2 câu, và GraphRAG được nhiều ngữ cảnh hơn. Số câu từ chối trả lời gần như không
-  giảm: GraphRAG 18, Naive 20, trong khi Re-ranking chỉ 9.
-  - RAGAS: GraphRAG có Context Recall cao nhất (0,571, so với 0,527), nhưng Faithfulness (0,662 so với 0,653) và
-    Answer Relevancy (0,524 so với 0,544) không hơn Naive.
-  - Re-ranking dẫn đầu 3/4 độ đo RAGAS.
-  - Trong cấu hình hiện tại, lợi ích của GraphRAG dừng ở việc lấy thêm được ngữ cảnh. Nhiễu từ đồ thị khiến lợi ích
-    đó chưa thành câu trả lời tốt hơn.
-  - Global search: sau khi sửa định tuyến (mục 5.5), đưa câu global vào Global làm Answer Relevancy giảm từ 0,460
-    xuống 0,319–0,360 và Context Recall giảm từ 0,539 xuống 0,099–0,183. Ở cấu hình này, Global search chưa mang
-    lại lợi ích; nút thắt là bước chọn 5 cụm theo cosine.
-- **(ii) Độ đo nào trung thực?**
-  - "Đúng nguồn" thiên vị phương pháp lấy nhiều ngữ cảnh.
-  - "Có bằng chứng" chặt hơn, nhưng gần như không áp dụng được cho câu global.
-  - Faithfulness và Answer Relevancy của RAGAS chấm câu từ chối 0 điểm, nên thực chất đang đo tỉ lệ từ chối.
-  - Context Precision phụ thuộc định dạng ngữ cảnh, không so được giữa các pipeline khác nhau.
-  - Context Recall là độ đo RAGAS ít bị méo nhất trong lần chạy này. Ở g013 (mục 5.5), đây là độ đo duy nhất phát
-    hiện một câu trả lời sai nhưng "trung thành" với ngữ cảnh sai.
-  - Đối chiếu với chấm tay (mục 5.4): bỏ câu từ chối thì Faithfulness và Answer Relevancy gần như không tương quan
-    với điểm người chấm (Spearman 0,13 và 0,09). Context Recall vẫn giữ được 0,43.
-  - Đánh giá bằng RAGAS nên kèm chấm tay. Nếu chỉ dùng một độ đo RAGAS thì nên dùng Context Recall, và phải đọc cùng
-    tỉ lệ từ chối.
-  - Riêng đồ thị tri thức được chấm trực tiếp bằng nhãn chuẩn, không qua LLM (mục 5.6).
-    - Đồ thị LLM: F1 thực thể 0,431, F1 quan hệ 0,139.
-    - Đồ thị luật: F1 thực thể 0,371, F1 quan hệ 0,025.
-- **(iii) Đánh đổi.** GraphRAG tốn thêm ~68 phút và 1.068 lượt gọi LLM để dựng đồ thị, và trả lời chậm hơn Naive ~1,5 s
-  mỗi câu (Global ~15 s). Re-ranking không tốn bước dựng, nhưng chậm ~43 s mỗi câu trên CPU.
-- **Hạn chế:**
-  - Kho tài liệu nhỏ (28 tài liệu).
-  - LLM giám khảo là cùng model với LLM trả lời (gpt-4o-mini).
-  - GraphRAG nhận nhiều ngữ cảnh hơn.
-  - Đồ thị nhiễu: ngày tháng gán nhãn CONCEPT, một số quan hệ ngược chiều, tên loại thực thể lọt vào làm thực thể
-    ("METHOD").
-  - Phần tài liệu tham khảo của tq01 và tt03 chưa cắt hết, sinh ra các cụm như "Chinese FrameNet", "Tesnière".
-  - Chạy một lần, chưa đo độ dao động giữa các lần. Bộ định tuyến đổi kết quả giữa hai lần chạy ở các câu sát ranh
-    giới (mục 5.5).
-  - Prompt định tuyến mới được chỉnh sau khi xem lỗi trên chính bộ câu hỏi đánh giá.
-- **Hướng phát triển:**
-  - Global search: map trên toàn bộ cụm ở một cấp (như GraphRAG gốc) thay vì 5 cụm theo cosine; lọc cụm sinh ra từ
-    danh mục tài liệu tham khảo.
-  - Lọc thực thể chung chung ở bước phân tích câu hỏi.
-  - Đặt chunk lên trước đường quan hệ trong ngữ cảnh.
-  - Hybrid search (BM25 + vector), đồ thị lớn hơn, fine-tune embedding cho tiếng Việt.
+**(i) GraphRAG cải thiện bao nhiêu?** Trong cấu hình và kho tài liệu này, **không cải thiện so với Naive RAG**.
+- Điểm người chấm: Re-ranking 0,506, Naive 0,384, GraphRAG 0,359 (mục 5.4). GraphRAG − Naive là −0,025 (p = 0,41).
+- Ở câu multi-hop, GraphRAG cũng không hơn Naive (0,215 so với 0,274; p = 0,26).
+- Re-ranking là phương pháp duy nhất trong ba hệ thống tốt hơn Naive một cách có ý nghĩa (+0,122; p < 0,001).
+- Các thí nghiệm ở mục 5.7 cho thấy lý do:
+  - Thực thể chung chung gây nhiễu. Lọc bớt thì điểm có xu hướng tăng (+0,055; p = 0,088).
+  - Phần hơn của GraphRAG về bằng chứng đến từ việc được nhiều ngữ cảnh hơn. Naive với 12 đoạn tìm được nhiều bằng
+    chứng hơn hẳn GraphRAG.
+  - Đồ thị chỉ bổ sung ít bằng chứng mà top-50 chưa có, và reranker hiếm khi chọn các đoạn đó.
+- Global search chưa mang lại lợi ích; nút thắt là bước chọn 5 cụm theo cosine (mục 5.5).
+
+**(ii) Độ đo nào phản ánh trung thực chất lượng?** Điểm người chấm vẫn là mốc cần có. Trong các độ đo tự động:
+- Faithfulness và Answer Relevancy chủ yếu đo tỉ lệ từ chối. Bỏ câu từ chối thì tương quan với người chấm chỉ còn 0,07 và
+  0,09.
+- Context Recall giữ được tương quan 0,34. Nếu chỉ dùng một độ đo RAGAS thì nên dùng độ đo này, đọc cùng tỉ lệ từ chối.
+- "Đúng nguồn" thiên vị phương pháp lấy nhiều ngữ cảnh. Context Precision phụ thuộc định dạng ngữ cảnh, không so được
+  giữa các pipeline khác nhau.
+- LLM chấm thay người xếp đúng thứ hạng nhưng chấm dễ hơn người.
+
+**(iii) Đánh đổi.** GraphRAG tốn thêm ~68 phút và 1.068 lượt gọi LLM để dựng đồ thị, và trả lời chậm hơn Naive ~1,5 s mỗi
+câu (Global ~15 s). Re-ranking không tốn bước dựng, nhưng chậm ~43 s mỗi câu trên CPU. Bản Re-ranking 30 ứng viên cho điểm
+ngang bản 50 ứng viên (0,509 so với 0,506), nên có thể giảm khoảng 40% số cặp phải chấm.
+
+**Khuyến nghị.** Với kho tài liệu nhỏ như ở đây, nên bắt đầu bằng RAG + Re-ranking. Chỉ nên dựng đồ thị khi kho lớn đến mức
+vector search bỏ sót nhiều bằng chứng, và phải kiểm tra chất lượng quan hệ trước.
+
+**Hạn chế.**
+- Kho tài liệu nhỏ (28 tài liệu, một lĩnh vực), nên kết luận về GraphRAG không suy rộng cho kho lớn.
+- Độ đồng thuận giữa người chấm thấp đến trung bình (kappa 0,355), và có vài dòng chấm chưa nhất quán (m018, s006). Người
+  chấm là thành viên nhóm, dù tên phương pháp đã được giấu.
+- Câu global chỉ có 7 câu được chấm, không đủ để kết luận riêng.
+- 30 câu multi-hop mới do AI soạn rồi nhóm kiểm tra, có thể khác câu hỏi của người dùng thật.
+- Bộ nhãn chuẩn của đồ thị do AI gán nháp rồi nhóm duyệt, nên có thể nghiêng về đồ thị LLM (mục 5.6).
+- LLM giám khảo RAGAS cùng model với LLM trả lời (gpt-4o-mini). RAGAS chỉ có trên 86 câu.
+- Mỗi câu chạy một lần, chưa đo độ dao động giữa các lần. Prompt định tuyến mới (mục 5.5) được chỉnh sau khi xem lỗi trên
+  chính bộ câu hỏi đánh giá.
+- Đồ thị còn nhiễu: ngày tháng gán nhãn CONCEPT, một số quan hệ ngược chiều; tài liệu tham khảo của tq01 và tt03 chưa cắt
+  hết, sinh ra các cụm như "Chinese FrameNet", "Tesnière".
+
+**Hướng phát triển.**
+- Mở rộng kho tài liệu rồi đo lại, để biết từ quy mô nào đồ thị bắt đầu có ích.
+- Nâng chất lượng trích xuất quan hệ trước khi đưa quan hệ vào ngữ cảnh.
+- Global search: map trên toàn bộ cụm ở một cấp như GraphRAG gốc; lọc cụm sinh ra từ danh mục tài liệu tham khảo.
+- Reranker có xét đa dạng tài liệu, để tránh mất nguồn thứ hai ở câu multi-hop (Ca 6).
+- Hybrid search (BM25 + vector), fine-tune embedding cho tiếng Việt.
+
+## 8. Khai báo sử dụng AI
+
+| Công việc | AI làm | Nhóm làm |
+|---|---|---|
+| Bộ câu hỏi | Soạn 30 câu multi-hop mới; rà lượt đầu 100 câu cũ với PDF | Kiểm tra lại câu hỏi và kết quả rà |
+| Thí nghiệm mục 5.7 | Viết code, chạy | Đề xuất ba hướng: lọc từ chung, so cùng điều kiện, đồ thị đưa ứng viên cho reranker |
+| Chấm câu trả lời | Chấm thử 100 câu đợt 1 (chỉ dùng để đối chiếu) | Chấm mù 74 câu dùng cho kết luận |
+| Nhãn đồ thị mục 5.6 | Hai tác tử gán nháp, AI phân xử chỗ bất đồng | Duyệt, bỏ 10 tên riêng chỉ là bối cảnh |
+| Báo cáo | Tính số liệu, soạn bản nháp | Đọc, kiểm tra và chịu trách nhiệm nội dung |
+
+Công cụ dùng: Claude Code (Anthropic). gpt-4o-mini (OpenAI) là thành phần của các hệ thống được đánh giá.
 
 ## Tài liệu tham khảo
 
@@ -743,14 +834,22 @@ Trả lời sơ bộ (sẽ cập nhật sau khi rà câu hỏi):
 
 ## Phụ lục
 - Prompt trích xuất (`src/graph/extract.py`), prompt trả lời (`src/pipelines/base.py`).
-- Hướng dẫn chạy lại toàn bộ (README). Kết quả thô: `results/answers.jsonl`, bảng tổng hợp: `results/summary.md`.
+- Hướng dẫn chạy lại toàn bộ (README). Bảng tổng hợp 130 câu: `results/bo_130/summary.md`; các bản thí nghiệm:
+  `results/thi_nghiem/summary.md`; điểm chấm tay: `results/thi_nghiem/cham_4_nguoi/ket_qua_cham.md`.
 - Chạy lại thí nghiệm mục 5.5 (cần prompt định tuyến mới trong `src/pipelines/graph_rag.py`):
 
   ```bash
   python -m src.cli --results-dir results/global_rerun/auto evaluate --methods graph --ragas --ids g001,g002,g003,g004,g005,g006,g007,g008,g009,g010,g011,g012,g013,s044,s058
   GRAPH_SEARCH_MODE=global python -m src.cli --results-dir results/global_rerun/forced evaluate --methods graph --ragas --ids g001,g002,g003,g004,g005,g006,g007,g008,g009,g010,g011,g012,g013
   ```
-- Mục 5.6 (đồ thị luật và chấm đồ thị bằng nhãn người gán):
+- Mục 5.4 và 5.7 (ghép điểm chấm tay; đo tập ứng viên; chạy các bản thí nghiệm):
+
+  ```bash
+  python -m src.evaluation.team_grading
+  python -m src.cli pool-check
+  python -m src.cli --results-dir results/tu_chay evaluate --methods naive12,graph_loc,rerank30,graph30,graph30_facts,graph60
+  ```
+- Mục 5.6 (đồ thị luật và chấm đồ thị bằng bộ nhãn chuẩn):
 
   ```bash
   python -m src.cli build-graph --extractor rules

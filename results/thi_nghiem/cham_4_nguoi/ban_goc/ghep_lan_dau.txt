@@ -1,0 +1,33 @@
+Dòng chưa có điểm: {'cham_nguoi_1.xlsx': 3, 'cham_nguoi_3.xlsx': 2}
+→ Chưa đủ điểm, bảng dưới chỉ là TẠM THỜI.
+Chấm chéo: 64 dòng, trùng nhau 68.8%, kappa 0.355
+Hai người chấm lệch (chưa tính vào bảng): 20
+  s035 A: cham_nguoi_1.xlsx=0.5, cham_nguoi_2.xlsx=1
+  s035 B: cham_nguoi_1.xlsx=0.5, cham_nguoi_2.xlsx=1
+  s035 C: cham_nguoi_1.xlsx=0.5, cham_nguoi_2.xlsx=1
+  s035 D: cham_nguoi_1.xlsx=0.5, cham_nguoi_2.xlsx=1
+  s035 E: cham_nguoi_1.xlsx=0.5, cham_nguoi_2.xlsx=1
+  g003 A: cham_nguoi_1.xlsx=0, cham_nguoi_4.xlsx=0.5
+  g003 B: cham_nguoi_1.xlsx=0, cham_nguoi_4.xlsx=0.5
+  g003 F: cham_nguoi_1.xlsx=0.5, cham_nguoi_4.xlsx=0
+  s029 B: cham_nguoi_2.xlsx=0.5, cham_nguoi_3.xlsx=1
+  s029 C: cham_nguoi_2.xlsx=0.5, cham_nguoi_3.xlsx=1
+  g011 A: cham_nguoi_2.xlsx=0.5, cham_nguoi_3.xlsx=1
+  g011 B: cham_nguoi_2.xlsx=0.5, cham_nguoi_3.xlsx=1
+  g011 D: cham_nguoi_2.xlsx=0.5, cham_nguoi_3.xlsx=1
+  g011 F: cham_nguoi_2.xlsx=0.5, cham_nguoi_3.xlsx=1
+  m008 D: cham_nguoi_3.xlsx=0, cham_nguoi_4.xlsx=0.5
+  m019 A: cham_nguoi_3.xlsx=1, cham_nguoi_4.xlsx=0.5
+  m019 B: cham_nguoi_3.xlsx=1, cham_nguoi_4.xlsx=0.5
+  g007 B: cham_nguoi_3.xlsx=0, cham_nguoi_4.xlsx=0.5
+  g007 F: cham_nguoi_3.xlsx=0, cham_nguoi_4.xlsx=0.5
+  g010 B: cham_nguoi_3.xlsx=1, cham_nguoi_4.xlsx=0.5
+
+Điểm trung bình (đúng 1, một phần 0,5, sai 0) trên 65 câu đủ điểm mọi phương pháp
+- GraphRAG: all 0.300, moi 0.172, doi_dap_an 0.417, mau_30_cau_cu 0.396, uoc_luong_ca_bo 0.345
+- GraphRAG (lọc từ chung): all 0.338, moi 0.172, doi_dap_an 0.542, mau_30_cau_cu 0.438, uoc_luong_ca_bo 0.385
+- Naive RAG: all 0.315, moi 0.172, doi_dap_an 0.417, mau_30_cau_cu 0.438, uoc_luong_ca_bo 0.372
+- RAG + Re-ranking: all 0.485, moi 0.397, doi_dap_an 0.625, mau_30_cau_cu 0.521, uoc_luong_ca_bo 0.502
+- Re-ranking 30 (vector + đồ thị + quan hệ): all 0.438, moi 0.414, doi_dap_an 0.458, mau_30_cau_cu 0.458, uoc_luong_ca_bo 0.448
+- Re-ranking 30 (vector): all 0.500, moi 0.431, doi_dap_an 0.583, mau_30_cau_cu 0.542, uoc_luong_ca_bo 0.519
+- Re-ranking 50 + đồ thị 10: all 0.485, moi 0.397, doi_dap_an 0.625, mau_30_cau_cu 0.521, uoc_luong_ca_bo 0.502

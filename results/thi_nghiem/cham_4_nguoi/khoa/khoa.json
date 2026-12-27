@@ -1,0 +1,1222 @@
+{
+ "s002": {
+  "A": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "B": [
+   "Naive RAG"
+  ],
+  "C": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "D": [
+   "GraphRAG"
+  ]
+ },
+ "s004": {
+  "A": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "B": [
+   "GraphRAG"
+  ],
+  "C": [
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "s006": {
+  "A": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "Naive RAG",
+   "Re-ranking 30 (vector)"
+  ],
+  "D": [
+   "GraphRAG"
+  ],
+  "E": [
+   "RAG + Re-ranking"
+  ]
+ },
+ "s008": {
+  "A": [
+   "GraphRAG",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "s010": {
+  "A": [
+   "GraphRAG"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "D": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "E": [
+   "Naive RAG"
+  ]
+ },
+ "s015": {
+  "A": [
+   "GraphRAG"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "D": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "E": [
+   "Naive RAG"
+  ]
+ },
+ "s016": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "D": [
+   "GraphRAG"
+  ],
+  "E": [
+   "Naive RAG"
+  ]
+ },
+ "s017": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "s018": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "Naive RAG"
+  ],
+  "D": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "s022": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "s026": {
+  "A": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "B": [
+   "Naive RAG"
+  ],
+  "C": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "D": [
+   "Re-ranking 30 (vector)"
+  ],
+  "E": [
+   "GraphRAG"
+  ],
+  "F": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "s029": {
+  "A": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "B": [
+   "GraphRAG"
+  ],
+  "C": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "D": [
+   "Naive RAG"
+  ],
+  "E": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "s033": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "D": [
+   "GraphRAG"
+  ],
+  "E": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "s034": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "D": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "s035": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Naive RAG"
+  ],
+  "C": [
+   "GraphRAG"
+  ],
+  "D": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "E": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "s036": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "s039": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)"
+  ],
+  "C": [
+   "Naive RAG"
+  ],
+  "D": [
+   "Re-ranking 30 (vector)"
+  ],
+  "E": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "s046": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "s048": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)"
+  ],
+  "B": [
+   "Naive RAG"
+  ],
+  "C": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "s052": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "GraphRAG"
+  ],
+  "D": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "s053": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)"
+  ],
+  "D": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "s054": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG"
+  ],
+  "C": [
+   "Naive RAG",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "D": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "m001": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)"
+  ],
+  "C": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "D": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "E": [
+   "GraphRAG"
+  ],
+  "F": [
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m002": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG"
+  ],
+  "C": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "D": [
+   "Naive RAG"
+  ],
+  "E": [
+   "Re-ranking 30 (vector)"
+  ],
+  "F": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "m003": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "D": [
+   "Re-ranking 30 (vector)"
+  ],
+  "E": [
+   "GraphRAG"
+  ],
+  "F": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "m005": {
+  "A": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "Re-ranking 30 (vector)"
+  ],
+  "D": [
+   "GraphRAG"
+  ],
+  "E": [
+   "Naive RAG"
+  ],
+  "F": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "m008": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "GraphRAG"
+  ],
+  "C": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "D": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "E": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "m015": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "GraphRAG"
+  ],
+  "D": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "E": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "m016": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m017": {
+  "A": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "B": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "C": [
+   "Naive RAG"
+  ],
+  "D": [
+   "GraphRAG"
+  ],
+  "E": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)"
+  ],
+  "F": [
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m018": {
+  "A": [
+   "GraphRAG"
+  ],
+  "B": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "C": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "D": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "E": [
+   "Naive RAG"
+  ]
+ },
+ "m019": {
+  "A": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "Naive RAG"
+  ],
+  "D": [
+   "GraphRAG"
+  ],
+  "E": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "m020": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Naive RAG"
+  ],
+  "C": [
+   "GraphRAG"
+  ],
+  "D": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "E": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "m021": {
+  "A": [
+   "GraphRAG",
+   "Naive RAG",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "m023": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "Naive RAG"
+  ]
+ },
+ "m026": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m029": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "C": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "D": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "E": [
+   "GraphRAG"
+  ]
+ },
+ "m030": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m031": {
+  "A": [
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "m032": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m033": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m034": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m035": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m036": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "m037": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "m038": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m039": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m040": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG"
+  ],
+  "C": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "D": [
+   "GraphRAG"
+  ]
+ },
+ "m041": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "GraphRAG"
+  ],
+  "D": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "m042": {
+  "A": [
+   "GraphRAG",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "B": [
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m043": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)"
+  ],
+  "D": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m044": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG"
+  ]
+ },
+ "m045": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m046": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Re-ranking 30 (vector)"
+  ],
+  "C": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "m047": {
+  "A": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "Re-ranking 30 (vector)"
+  ],
+  "D": [
+   "GraphRAG"
+  ],
+  "E": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "F": [
+   "Naive RAG"
+  ]
+ },
+ "m048": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)"
+  ],
+  "C": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "D": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "m049": {
+  "A": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "Naive RAG"
+  ],
+  "D": [
+   "GraphRAG"
+  ]
+ },
+ "m050": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "D": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "E": [
+   "GraphRAG"
+  ]
+ },
+ "m051": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)"
+  ],
+  "C": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "D": [
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m052": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ]
+ },
+ "m053": {
+  "A": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)",
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m054": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)"
+  ],
+  "D": [
+   "Naive RAG"
+  ]
+ },
+ "m055": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "Naive RAG"
+  ],
+  "D": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "m056": {
+  "A": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "B": [
+   "GraphRAG",
+   "GraphRAG (lọc từ chung)"
+  ],
+  "C": [
+   "Naive RAG"
+  ],
+  "D": [
+   "Re-ranking 30 (vector)"
+  ],
+  "E": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "m057": {
+  "A": [
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "Naive RAG"
+  ],
+  "D": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "E": [
+   "GraphRAG"
+  ],
+  "F": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)"
+  ]
+ },
+ "m058": {
+  "A": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "B": [
+   "GraphRAG"
+  ],
+  "C": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "D": [
+   "Naive RAG"
+  ],
+  "E": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "m059": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Naive RAG"
+  ],
+  "C": [
+   "GraphRAG"
+  ],
+  "D": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "E": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ },
+ "g002": {
+  "A": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "B": [
+   "GraphRAG"
+  ],
+  "C": [
+   "Naive RAG",
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "g003": {
+  "A": [
+   "Re-ranking 30 (vector)"
+  ],
+  "B": [
+   "Naive RAG"
+  ],
+  "C": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "D": [
+   "GraphRAG"
+  ],
+  "E": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "F": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "g004": {
+  "A": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)"
+  ],
+  "B": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "C": [
+   "GraphRAG"
+  ],
+  "D": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "E": [
+   "Naive RAG"
+  ]
+ },
+ "g007": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "C": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "D": [
+   "Re-ranking 30 (vector)"
+  ],
+  "E": [
+   "GraphRAG"
+  ],
+  "F": [
+   "Naive RAG"
+  ]
+ },
+ "g009": {
+  "A": [
+   "RAG + Re-ranking",
+   "Re-ranking 30 (vector)",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "D": [
+   "Naive RAG"
+  ],
+  "E": [
+   "GraphRAG"
+  ]
+ },
+ "g010": {
+  "A": [
+   "Naive RAG"
+  ],
+  "B": [
+   "GraphRAG (lọc từ chung)"
+  ],
+  "C": [
+   "GraphRAG",
+   "Re-ranking 30 (vector + đồ thị + quan hệ)",
+   "Re-ranking 30 (vector)"
+  ],
+  "D": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ]
+ },
+ "g011": {
+  "A": [
+   "Re-ranking 30 (vector)"
+  ],
+  "B": [
+   "Re-ranking 30 (vector + đồ thị + quan hệ)"
+  ],
+  "C": [
+   "Naive RAG"
+  ],
+  "D": [
+   "RAG + Re-ranking",
+   "Re-ranking 50 + đồ thị 10"
+  ],
+  "E": [
+   "GraphRAG"
+  ],
+  "F": [
+   "GraphRAG (lọc từ chung)"
+  ]
+ }
+}
