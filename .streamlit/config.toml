@@ -1,0 +1,19 @@
+# Giao diện Streamlit của app.py (đọc khi chạy `python -m streamlit run app.py` từ thư mục gốc dự án)
+[theme]
+base = "light"
+primaryColor = "#2C5E9E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F4F9"
+textColor = "#15233F"
+baseRadius = "0.6rem"
+
+[client]
+toolbarMode = "minimal"   # ẩn nút Deploy và menu dành cho lập trình viên
+
+[browser]
+gatherUsageStats = false
+
+[server]
+# Không theo dõi file để tự chạy lại khi sửa code: trình theo dõi phải quét cả thư viện transformers nên làm app
+# chậm hẳn. Sửa code xong thì tắt app (Ctrl+C) và chạy lại.
+fileWatcherType = "none"

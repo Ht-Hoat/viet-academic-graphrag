@@ -1,17 +1,19 @@
-"""Lắp 3 pipeline từ dữ liệu đã dựng (vector index, đồ thị, tóm tắt cụm) — dùng chung cho CLI, đánh giá và giao diện.
+"""Lắp các pipeline từ dữ liệu đã dựng (vector index, đồ thị, tóm tắt cụm) — dùng chung cho CLI, đánh giá và giao diện.
 
-Ba pipeline dùng CHUNG một vector index, một embedder và một LLM để so sánh công bằng.
+Các pipeline dùng CHUNG một vector index, một embedder, một reranker (khi cần) và một LLM để so sánh công bằng.
 """
 from src import config
 from src import llm as llm_module
 
 METHOD_KEYS = tuple(config.METHODS)
+DEFAULT_METHOD_KEYS = tuple(config.DEFAULT_METHODS)
 
 
 def parse_methods(value) -> list[str]:
-    """"all" | "naive,graph" | ["naive", "rerank"] → danh sách key hợp lệ theo thứ tự chuẩn."""
+    """"all" | "naive,graph" | ["naive", "rerank"] → danh sách key hợp lệ theo thứ tự chuẩn.
+    """
     if value in (None, "", "all"):
-        return list(METHOD_KEYS)
+        return list(DEFAULT_METHOD_KEYS)
     items = value.split(",") if isinstance(value, str) else list(value)
     keys = [item.strip().lower() for item in items if item.strip()]
     unknown = [key for key in keys if key not in config.METHODS]
@@ -63,17 +65,20 @@ def build_pipelines(methods="all", llm="auto", embedder=None, vectorstore=None, 
 
         pipelines["naive"] = NaiveRAG(vectorstore, llm)
     if "rerank" in keys:
-        from src.pipelines.rerank_rag import RerankRAG
         from src.retrieval.reranker import get_reranker
 
         reranker = reranker or get_reranker("lexical" if is_offline(embedder) else None)
+        from src.pipelines.rerank_rag import RerankRAG
+
         pipelines["rerank"] = RerankRAG(vectorstore, reranker, llm)
     if "graph" in keys:
         from src.graph.communities import load_communities
         from src.graph.store import get_store
-        from src.pipelines.graph_rag import GraphRAG
 
         store = store or get_store()
+        loaded_communities = load_communities() if communities is None else communities
+        from src.pipelines.graph_rag import GraphRAG
+
         pipelines["graph"] = GraphRAG(store, llm, vectorstore=vectorstore, embedder=embedder,
-                                      communities=load_communities() if communities is None else communities)
+                                      communities=loaded_communities)
     return pipelines

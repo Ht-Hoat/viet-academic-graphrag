@@ -8,10 +8,9 @@ repo, sau khi bật môi trường ảo (PowerShell: `.venv\Scripts\Activate.ps1
 | C1. Người chấm thứ hai, đo kappa | 1 người chưa xem file chấm | 2–3 giờ | Không | Có sẵn |
 | C2. Rà 100 câu hỏi | 3 người | 3–4 giờ | Không | Không cần |
 | C3. Token-F1 và recall đáp án | Claude viết code, nhóm đọc kết quả | ~1 giờ | Không | Cần viết |
-| D1. GraphRAG + Re-ranking | 1 người chạy và chấm | ~1,5 giờ chạy, ~2 giờ chấm | ~220 lượt | Cần viết |
 | D2. Đổi thứ tự ngữ cảnh để giảm từ chối | 1 người | 15 phút chạy, chấm 18 câu | ~50 lượt | Cần viết (nhỏ) |
 | D3. Global search lấy 20 cụm | 1 người | 30 phút chạy, chấm 13 câu | ~290 lượt | Không cần |
-| D4. Lọc thực thể chung chung | 1 người | như D1 | ~220 lượt | Cần viết |
+| D4. Lọc thực thể chung chung | 1 người | ~1,5 giờ chạy, ~2 giờ chấm | ~220 lượt | Cần viết |
 
 Phần C làm cho kết quả hiện có đáng tin hơn và không tốn tiền. Phần D thử cải thiện GraphRAG; mỗi thí nghiệm là một
 giả thuyết rút ra từ phân tích lỗi (mục 6 báo cáo), kết quả tốt hay xấu đều đưa vào báo cáo được.
@@ -115,7 +114,7 @@ Có thời gian thì chấm chéo cả 100 câu: bỏ `--sample 30` ở bước 
 - **Luôn chạy vào thư mục kết quả riêng**, đặt `--results-dir` TRƯỚC tên lệnh:
 
   ```powershell
-  python -m src.cli --results-dir results/thi_nghiem_graph_rerank evaluate --methods graph_rerank
+  python -m src.cli --results-dir results/thi_nghiem_graph evaluate --methods graph
   ```
 
   Đừng chạy `evaluate` thẳng vào `results/`: lệnh ghi đè `answers.jsonl` và `manual_grading.csv` của lần chạy chính.
@@ -132,32 +131,6 @@ Có thời gian thì chấm chéo cả 100 câu: bỏ `--sample 30` ở bước 
   bằng chứng) và chấm tay vẫn có đủ.
 - Câu trả lời sinh ở temperature 0,1 nên mỗi lần chạy khác nhau một chút. Chênh lệch nhỏ hơn khoảng 0,03 khó phân biệt
   với dao động ngẫu nhiên.
-
-### D1. GraphRAG + Re-ranking (nên làm đầu tiên)
-
-- **Giả thuyết.** GraphRAG thường lấy được đúng nguồn nhưng ngữ cảnh quá nhiễu. Trong 77 câu GraphRAG trả lời chưa
-  đúng hoàn toàn, 59 câu đã có đúng nguồn. Ngữ cảnh Local trung bình có 24 mục (tối đa 15 đường quan hệ và 10 trích
-  đoạn), khoảng 5.700 ký tự, gấp 2,7 lần Naive. Dùng cross-encoder lọc còn 5 trích đoạn tốt nhất sẽ bớt nhiễu, và
-  bằng số trích đoạn của Naive và Re-ranking nên so sánh công bằng hơn.
-- **Code cần viết:**
-  - `src/pipelines/graph_rerank.py`: lớp `GraphRerankRAG` kế thừa `GraphRAG`, viết lại `retrieve()`. Lấy 50 ứng viên
-    từ vector search (`TOP_K_RETRIEVE`) cộng các trích đoạn đi qua đồ thị, cho `bge-reranker-v2-m3` chấm, giữ 5
-    (`TOP_K_FINAL`). Đường quan hệ cũng cho reranker chấm và giữ 5 đường tốt nhất.
-  - `src/config.py`: thêm `"graph_rerank": "GraphRAG + Re-ranking"` vào `METHODS`. `src/pipelines/factory.py`: lắp
-    pipeline mới, dùng chung reranker với `rerank`.
-  - Global search giữ nguyên, vì re-ranking chỉ áp dụng cho Local.
-  - Test trên kho mẫu: chạy được, không quá 5 trích đoạn.
-- **Chạy** (khoảng 75 phút, vì reranker trên CPU mất ~43 giây một câu):
-
-  ```powershell
-  python -m src.cli --results-dir results/thi_nghiem_graph_rerank evaluate --methods graph_rerank
-  ```
-
-- **Đọc kết quả.** So điểm chấm tay với GraphRAG gốc (0,435) và Re-ranking (0,570), và so số câu từ chối (18 và 9).
-  - Nếu lên gần Re-ranking: nhiễu ngữ cảnh là nguyên nhân chính.
-  - Nếu không đổi: vấn đề nằm ở chất lượng đồ thị (mục 5.6), không phải ở lượng ngữ cảnh.
-
-  Cả hai kết luận đều trả lời câu hỏi nghiên cứu (i).
 
 ### D2. Đặt trích đoạn trước đường quan hệ
 
@@ -204,8 +177,7 @@ Có thời gian thì chấm chéo cả 100 câu: bỏ `--sample 30` ở bước 
 - **Code cần viết:** danh sách thực thể chung chung (lấy từ `results/kg_eval/loi_tung_doan.csv`, các dòng `thực thể` /
   `thừa` của đồ thị LLM, cộng các thực thể có bậc rất cao), dùng để loại khỏi `seed_entities` trong `EntityLinker.link`
   (`src/pipelines/graph_rag.py`). Không phải dựng lại đồ thị.
-- **Chạy** như D1, thư mục `results/thi_nghiem_loc_thuc_the`, `--methods graph`.
-- Có thể kết hợp với D1 nếu cả hai cùng có ích.
+- **Chạy**, thư mục `results/thi_nghiem_loc_thuc_the`, `--methods graph`.
 
 ### Ghi vào báo cáo
 

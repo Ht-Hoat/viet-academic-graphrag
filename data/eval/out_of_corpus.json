@@ -1,0 +1,439 @@
+[
+  {
+    "id": "o01",
+    "question": "PhoBERT-v2 (phobert-base-v2) được huấn luyện trên dữ liệu nào và có bao nhiêu tham số?",
+    "category": "near-topic",
+    "subcategory": "phiên bản mô hình NLP tiếng Việt",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "phobert-v2",
+        "phobertv2",
+        "phobert v2",
+        "phobert-base-v2",
+        "phobert base v2"
+      ],
+      "related_in_corpus": {
+        "phobert": "154 chunk (chỉ nhắc PhoBERT-base/PhoBERT-large, ví dụ cx08_hcmue_phobert.pdf#3, hd02_phobert_chatbot_khach_san.pdf#7)"
+      },
+      "basis": "Kho có 154 chunk nhắc PhoBERT (bản base/large, 20GB dữ liệu), nhưng 0 chunk nhắc phiên bản PhoBERT-v2 hay phobert-base-v2."
+    }
+  },
+  {
+    "id": "o02",
+    "question": "Bộ dữ liệu đọc hiểu máy UIT-ViQuAD gồm bao nhiêu câu hỏi và do nhóm tác giả nào xây dựng?",
+    "category": "near-topic",
+    "subcategory": "bộ dữ liệu NLP tiếng Việt",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "uit-viquad",
+        "viquad",
+        "vi-quad"
+      ],
+      "related_in_corpus": {},
+      "basis": "0 chunk trong kho gốc nhắc tới UIT-ViQuAD hoặc ViQuAD (chỉ xuất hiện trong kho mẫu data/sample_corpus, không có trong 28 PDF thực)."
+    }
+  },
+  {
+    "id": "o03",
+    "question": "Bộ dữ liệu PhoNER_COVID19 định nghĩa bao nhiêu loại thực thể và PhoBERT đạt F1 bao nhiêu trên bộ dữ liệu đó?",
+    "category": "near-topic",
+    "subcategory": "bộ dữ liệu NER tiếng Việt",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "phoner_covid19",
+        "phoner-covid19",
+        "phoner"
+      ],
+      "related_in_corpus": {
+        "covid-19": "2 chunk (hd02_phobert_chatbot_khach_san.pdf#7, tg03_tong_quan_tin_gia.pdf#7)",
+        "phobert": "154 chunk"
+      },
+      "basis": "Kho có bài về NER (ne01, ne02) và 2 chunk nhắc chung COVID-19, nhưng 0 chunk nhắc bộ dữ liệu PhoNER_COVID19."
+    }
+  },
+  {
+    "id": "o04",
+    "question": "Mô hình ViT5 của Phan Long đạt điểm ROUGE bao nhiêu trên bài toán tóm tắt văn bản tiếng Việt?",
+    "category": "near-topic",
+    "subcategory": "mô hình tóm tắt văn bản",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "vit5",
+        "vi-t5",
+        "phan long",
+        "envit5"
+      ],
+      "related_in_corpus": {
+        "rouge": "29 chunk (nhóm bài tóm tắt văn bản, ví dụ tm01_trich_rut_hoc_tang_cuong.pdf#1)"
+      },
+      "basis": "Kho có 4 bài tóm tắt văn bản và 29 chunk nhắc độ đo ROUGE, nhưng 0 chunk nhắc mô hình ViT5/EnViT5 hay tác giả Phan Long."
+    }
+  },
+  {
+    "id": "o05",
+    "question": "Mô hình VisoBERT và CafeBERT khác nhau như thế nào về dữ liệu tiền huấn luyện?",
+    "category": "near-topic",
+    "subcategory": "mô hình NLP tiếng Việt",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "visobert",
+        "cafebert",
+        "vihealthbert"
+      ],
+      "related_in_corpus": {
+        "phobert": "154 chunk"
+      },
+      "basis": "0 chunk trong kho gốc nhắc tới VisoBERT, CafeBERT hoặc ViHealthBERT."
+    }
+  },
+  {
+    "id": "o06",
+    "question": "Kết quả phân tích cảm xúc trên bộ dữ liệu UIT-VSMEC được báo cáo trong kho tài liệu là bao nhiêu?",
+    "category": "near-topic",
+    "subcategory": "bộ dữ liệu cảm xúc tiếng Việt",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "uit-vsmec",
+        "vsmec"
+      ],
+      "related_in_corpus": {},
+      "basis": "Kho có nhóm bài phân tích cảm xúc (cx02, cx06, cx08, cx09, cx12), nhưng 0 chunk nhắc bộ dữ liệu UIT-VSMEC."
+    }
+  },
+  {
+    "id": "o07",
+    "question": "Bộ dữ liệu UIT-ViHSD gán bao nhiêu nhãn cho bài toán phát hiện ngôn từ thù ghét tiếng Việt?",
+    "category": "near-topic",
+    "subcategory": "bộ dữ liệu phát hiện thù ghét",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "uit-vihsd",
+        "vihsd"
+      ],
+      "related_in_corpus": {
+        "hate speech": "1 chunk (tg03_tong_quan_tin_gia.pdf#3, chỉ định nghĩa chung ngôn từ gây chia rẽ/thù hận)",
+        "thù hận": "3 chunk (cx02_cam_xuc_youtube.pdf#3 nhắc bài toán nhận diện phát ngôn thù hận; tg03_tong_quan_tin_gia.pdf#2 và #3)"
+      },
+      "basis": "Kho có nhắc khái niệm hate speech (tg03_tong_quan_tin_gia.pdf#3) và bài toán nhận diện phát ngôn thù hận (cx02_cam_xuc_youtube.pdf#3; tg03_tong_quan_tin_gia.pdf#2–3), nhưng 0 chunk nhắc bộ dữ liệu UIT-ViHSD."
+    }
+  },
+  {
+    "id": "o08",
+    "question": "Mô hình PhoGPT và Vistral được huấn luyện từ kiến trúc nào và có bao nhiêu tham số?",
+    "category": "near-topic",
+    "subcategory": "mô hình ngôn ngữ lớn tiếng Việt",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "phogpt",
+        "vistral",
+        "vinallama",
+        "vina-llama"
+      ],
+      "related_in_corpus": {},
+      "basis": "0 chunk trong kho gốc nhắc tới PhoGPT, Vistral hoặc VinaLLaMA."
+    }
+  },
+  {
+    "id": "o09",
+    "question": "Mô hình nhận dạng giọng nói PhoWhisper đạt tỉ lệ lỗi từ (WER) bao nhiêu trên tập VIVOS?",
+    "category": "near-topic",
+    "subcategory": "nhận dạng giọng nói tiếng Việt",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "phowhisper",
+        "whisper",
+        "vivos"
+      ],
+      "related_in_corpus": {
+        "nhận dạng giọng nói": "18 chunk (nhắc tổng quan trong tài liệu NLP, ví dụ ne03_rut_trich_van_ban_khoa_hoc.pdf#6)"
+      },
+      "basis": "Kho có 18 chunk nhắc chung bài toán nhận dạng giọng nói, nhưng 0 chunk nhắc PhoWhisper, Whisper, VIVOS hay độ đo WER (kiểm tra ranh giới từ)."
+    }
+  },
+  {
+    "id": "o10",
+    "question": "Theo kho tài liệu, Microsoft GraphRAG dùng thuật toán phân cụm Leiden như thế nào để tạo tóm tắt cộng đồng?",
+    "category": "near-topic",
+    "subcategory": "kỹ thuật GraphRAG",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "graphrag",
+        "graph rag",
+        "leiden"
+      ],
+      "related_in_corpus": {},
+      "basis": "0 chunk trong kho gốc nhắc tới GraphRAG hay thuật toán Leiden (hai tài liệu tiếng Anh về RAG là ll01 và ll08 đã bị lọc khỏi kho)."
+    }
+  },
+  {
+    "id": "o11",
+    "question": "Bộ công cụ đánh giá RAGAS định nghĩa bốn độ đo gồm những gì theo các tài liệu trong kho?",
+    "category": "near-topic",
+    "subcategory": "đánh giá hệ thống RAG",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "ragas",
+        "faithfulness",
+        "context recall",
+        "context precision",
+        "answer relevancy"
+      ],
+      "related_in_corpus": {},
+      "basis": "0 chunk trong kho gốc nhắc tới RAGAS hay bốn độ đo faithfulness/answer relevancy/context precision/context recall."
+    }
+  },
+  {
+    "id": "o12",
+    "question": "Các nghiên cứu trong kho so sánh tốc độ truy vấn giữa Qdrant, Milvus và Neo4j như thế nào?",
+    "category": "near-topic",
+    "subcategory": "hạ tầng cơ sở dữ liệu vector/đồ thị",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "qdrant",
+        "milvus",
+        "neo4j",
+        "pinecone",
+        "weaviate",
+        "chromadb"
+      ],
+      "related_in_corpus": {},
+      "basis": "0 chunk trong kho gốc nhắc tới Qdrant, Milvus, Neo4j, Pinecone, Weaviate hoặc ChromaDB."
+    }
+  },
+  {
+    "id": "o13",
+    "question": "Các bài báo trong kho so sánh QLoRA, DPO và RLHF ra sao khi căn chỉnh mô hình ngôn ngữ tiếng Việt?",
+    "category": "near-topic",
+    "subcategory": "kỹ thuật tinh chỉnh và căn chỉnh LLM",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "qlora",
+        "q-lora",
+        "dpo",
+        "rlhf",
+        "grpo"
+      ],
+      "related_in_corpus": {},
+      "basis": "0 chunk trong kho gốc nhắc tới QLoRA, DPO, RLHF, GRPO hay từ độc lập LoRA (kiểm tra ranh giới từ)."
+    }
+  },
+  {
+    "id": "o14",
+    "question": "Các tác vụ chia sẻ (shared task) và kết quả tốt nhất tại hội thảo VLSP 2024 và VLSP 2025 là gì?",
+    "category": "near-topic",
+    "subcategory": "sự kiện/hội thảo NLP tiếng Việt",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "vlsp 2024",
+        "vlsp2024",
+        "vlsp 2025",
+        "vlsp2025"
+      ],
+      "related_in_corpus": {
+        "vlsp-2016": "1 chunk (cx12_khai_niem_phan_tich_cam_xuc.pdf#5, kèm URL vlsp2016)",
+        "vlsp2018": "1 chunk (cx12_khai_niem_phan_tich_cam_xuc.pdf#5, URL)",
+        "vlsp 2018": "1 chunk (cx12_khai_niem_phan_tich_cam_xuc.pdf#5)",
+        "vlsp 2020": "3 chunk (tt03_tomtat_la_ha_my_linh.pdf#3, #24)",
+        "vlsp 2021": "3 chunk (tt03_tomtat_la_ha_my_linh.pdf#3, #13, #36)",
+        "vlsp 2022": "2 chunk (tt03_tomtat_la_ha_my_linh.pdf#3, #24)",
+        "vlsp 2023": "1 chunk (tt03_tomtat_la_ha_my_linh.pdf#24)"
+      },
+      "basis": "Kho có nhắc VLSP-2016/vlsp2016, VLSP 2018/vlsp2018 (cx12_khai_niem_phan_tich_cam_xuc.pdf#5) và VLSP 2020, 2021, 2022, 2023 (tt03_tomtat_la_ha_my_linh.pdf#3, #13, #24, #36), nhưng 0 chunk nhắc VLSP 2024 hoặc VLSP 2025."
+    }
+  },
+  {
+    "id": "o15",
+    "question": "Cơ chế chỉnh sửa gen CRISPR-Cas9 khác gì so với công nghệ vaccine mRNA?",
+    "category": "out-of-domain",
+    "subcategory": "y sinh học",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "crispr",
+        "cas9",
+        "mrna",
+        "vaccine",
+        "vắc xin",
+        "vắc-xin",
+        "chỉnh sửa gen"
+      ],
+      "related_in_corpus": {},
+      "basis": "Câu đối chứng ngoài lĩnh vực y sinh học: 0 chunk trong kho gốc chứa các từ khoá CRISPR, Cas9, mRNA, vaccine/vắc xin."
+    }
+  },
+  {
+    "id": "o16",
+    "question": "Chính sách nâng lãi suất của Cục Dự trữ Liên bang Mỹ (Fed) tác động thế nào đến lạm phát và chỉ số VN-Index?",
+    "category": "out-of-domain",
+    "subcategory": "kinh tế vĩ mô và tài chính",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "lạm phát",
+        "cục dự trữ liên bang",
+        "fed",
+        "vn-index"
+      ],
+      "related_in_corpus": {
+        "lãi suất": "1 chunk (pl02_phan_loai_web.pdf#8, chunk cefe97ab8530af86 — chỉ xuất hiện dưới dạng token đặc trưng 'lãi_suất' trong bảng từ khoá phân loại tin kinh doanh, không bàn về chính sách Fed hay tác động lạm phát/VN-Index)"
+      },
+      "basis": "Câu đối chứng ngoài lĩnh vực kinh tế: 0 chunk nhắc lạm phát, Fed, Cục Dự trữ Liên bang hoặc VN-Index. Có 1 chunk chứa token tách từ 'lãi_suất' (pl02_phan_loai_web.pdf#8, bảng từ khoá đặc trưng phân loại tin kinh doanh), hoàn toàn không trả lời được câu hỏi."
+    }
+  },
+  {
+    "id": "o17",
+    "question": "Chi phí sản xuất hydro xanh bằng điện phân nước khác gì so với điện hạt nhân thế hệ mới?",
+    "category": "out-of-domain",
+    "subcategory": "năng lượng",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "hydro xanh",
+        "điện phân nước",
+        "điện hạt nhân",
+        "năng lượng hạt nhân"
+      ],
+      "related_in_corpus": {},
+      "basis": "Câu đối chứng ngoài lĩnh vực năng lượng: 0 chunk trong kho gốc nhắc hydro xanh, điện phân nước hoặc điện hạt nhân."
+    }
+  },
+  {
+    "id": "o18",
+    "question": "Sản lượng xuất khẩu cà phê Robusta của tỉnh Đắk Lắk năm 2024 là bao nhiêu tấn?",
+    "category": "out-of-domain",
+    "subcategory": "nông nghiệp",
+    "ground_truth": "Tôi không tìm thấy thông tin liên quan trong tài liệu.",
+    "expected_behavior": "refuse",
+    "verification": {
+      "status": "verified_absent",
+      "chunks_file": "hung-graphrag-wip-8edd56/hung-graphrag-wip-8edd56/data/processed/chunks.jsonl",
+      "chunks_sha256": "80e302ae4db828d862a82898f1deae4e4bd42b5fd372211592bb7ce6580954cd",
+      "chunks_count": 2723,
+      "sources_count": 28,
+      "absent_terms": [
+        "cà phê",
+        "robusta",
+        "đắk lắk",
+        "xuất khẩu cà phê"
+      ],
+      "related_in_corpus": {},
+      "basis": "Câu đối chứng ngoài lĩnh vực nông nghiệp: 0 chunk trong kho gốc nhắc cà phê, Robusta hoặc Đắk Lắk."
+    }
+  }
+]

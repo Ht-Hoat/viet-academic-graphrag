@@ -1,17 +1,32 @@
 # Báo cáo: Naive RAG, RAG + Re-ranking và GraphRAG trên tài liệu học thuật NLP tiếng Việt
 
+> Báo cáo lịch sử dùng Naive k=5. Mặc định hiện tại là k=30. Xem [Mục 17](MUC17_TOKEN_F1.md) để đối chiếu hai cấu hình.
+
 > **Trạng thái (18/11/2026).** Số liệu mục 5.1–5.5 lấy từ lần chạy đầy đủ đầu tiên (`python -m src.cli evaluate`,
 > sau đó `python -m src.cli summarize --ragas`). 
 
 ## 1. Mở đầu
-- Lý do chọn đề tài: LLM bịa thông tin, tri thức đóng băng; RAG khắc phục; Naive RAG yếu với câu đa bước.
-- Ba câu hỏi nghiên cứu: (i) GraphRAG cải thiện bao nhiêu, nhất là câu đa bước; (ii) độ đo nào phản ánh trung thực
-  chất lượng; (iii) đánh đổi chất lượng – độ phức tạp – thời gian.
-- Phạm vi: tài liệu học thuật tiếng Việt lĩnh vực xử lý ngôn ngữ tự nhiên; dùng model có sẵn, không fine-tune.
+
+Các hệ thống hỏi–đáp dùng mô hình ngôn ngữ lớn (LLM) có thể trả lời trôi chảy nhưng vẫn đưa ra thông tin không được tài liệu hỗ trợ; tri thức lưu trong tham số cũng không tự cập nhật theo một bộ tài liệu chuyên biệt. Retrieval-Augmented Generation (RAG) xử lý bài toán này bằng cách truy hồi đoạn văn từ nguồn ngoài và đưa đoạn đó vào ngữ cảnh sinh câu trả lời (Lewis và cộng sự, 2020). Truy hồi các đoạn gần nhau về ngữ nghĩa chưa chắc đáp ứng câu hỏi cần nối nhiều nguồn hoặc tổng hợp chủ đề trên toàn kho. Re-ranking có thể cải thiện thứ tự các đoạn ứng viên (Nogueira và Cho, 2019). Công trình của Edge và cộng sự (2024) tập trung vào tổng hợp truy vấn toàn cục (global query-focused summarization) bằng đồ thị tri thức và tóm tắt cộng đồng. Trong đề tài này, truy vấn local theo thực thể/đường quan hệ và đánh giá câu hỏi multi-hop là lựa chọn thiết kế và phạm vi đánh giá; kết quả của Edge và cộng sự không được dùng làm bằng chứng cho hiệu quả của hai phần đó.
+
+Đề tài xây dựng và so sánh ba cấu hình hỏi–đáp trên kho 28 tài liệu học thuật tiếng Việt về xử lý ngôn ngữ tự nhiên: Naive RAG làm đường cơ sở, RAG + Re-ranking và GraphRAG. Mục tiêu là đo chất lượng câu trả lời, khả năng tìm đúng bằng chứng và các đại lượng tài nguyên thực thi có dữ liệu: thời gian dựng được ghi nhận, số lượt gọi LLM, độ trễ truy vấn trên CPU và kích thước ngữ cảnh. Nghiên cứu không đo trực tiếp chi phí tiền/token hay độ phức tạp vận hành. Bộ đánh giá gồm 100 câu hỏi bản nháp do AI soạn; trong data/eval/ra_soat_cau_hoi.csv hiện có ghi nhận rà soát ở 3/100 dòng. Thí nghiệm dùng các thành phần mô hình có sẵn, không huấn luyện tinh chỉnh; phạm vi kết luận giới hạn ở kho và bộ câu hỏi này.
+
+Báo cáo tập trung trả lời ba câu hỏi nghiên cứu. **RQ1 — Chất lượng:** GraphRAG có cải thiện độ đúng của câu trả lời so với Naive RAG và RAG + Re-ranking không, đặc biệt trên nhóm câu hỏi multi-hop và global trong bộ đánh giá của đề tài? Đây là các nhóm câu hỏi được thiết kế để đánh giá trong nghiên cứu, không phải kết luận rút ra từ thí nghiệm của Edge và cộng sự. **RQ2 — Đánh giá:** Các độ đo tự động về truy hồi và sinh câu trả lời phản ánh kết quả chấm mù ba mức đến đâu, và độ đo nào hữu ích nhất khi xét cả câu trả lời từ chối? Câu trả lời được chấm bởi tác tử AI trong chế độ mù theo ba mức đúng, một phần, sai; repo chưa ghi nhận người chấm thứ hai hay số đo đồng thuận giữa người chấm. **RQ3 — Đánh đổi:** Chất lượng của ba cấu hình đi kèm thời gian dựng được ghi nhận, số lượt gọi LLM, độ trễ truy vấn trên CPU và kích thước ngữ cảnh như thế nào? Chi phí tiền/token và độ phức tạp vận hành không được đo định lượng trực tiếp.
 
 ## 2. Tổng quan
-- RAG (Lewis và cộng sự, 2020); re-ranking bằng cross-encoder; GraphRAG (Edge và cộng sự, 2024); Leiden; RAGAS.
-- Mô hình cho tiếng Việt: PhoBERT, ViT5, BARTpho; embedding đa ngữ bge-m3.
+
+RAG kết hợp bộ nhớ tham số của mô hình sinh với bộ nhớ ngoài có thể truy hồi. Trong cấu hình cơ bản, truy hồi vector dày (dense retrieval) chọn các đoạn liên quan đến câu hỏi rồi mô hình sinh tạo câu trả lời có căn cứ trên những đoạn đó (Lewis và cộng sự, 2020). Cách làm này phù hợp khi bằng chứng nằm trong một vài vùng văn bản cục bộ, nhưng việc lấy các đoạn độc lập có thể bỏ sót mối nối giữa tài liệu hoặc không đại diện cho câu hỏi cần tổng hợp toàn kho. Trong đề tài, Naive RAG là mốc so sánh cho hai hướng mở rộng.
+
+Một hướng mở rộng là truy hồi hai tầng: bộ mã hóa truy hồi nhanh lấy tập ứng viên rộng, sau đó cross-encoder chấm trực tiếp từng cặp câu hỏi–đoạn văn để sắp xếp lại. Nogueira và Cho (2019) trình bày cách dùng BERT cho passage re-ranking; kiến trúc này cho phép mô hình đối chiếu nội dung câu hỏi và đoạn văn trong cùng một lần chấm, đổi lại chi phí tính toán cao hơn truy hồi vector đơn thuần. Thí nghiệm dùng bge-m3 cho embedding đa ngữ và bge-reranker-v2-m3 cho bước chấm lại (BAAI, 2024). Chen và cộng sự (2024) mô tả M3-Embedding là mô hình hỗ trợ truy hồi trên hơn 100 ngôn ngữ; đặc tính đa ngữ này gắn với BGE-M3.
+
+Công trình GraphRAG của Edge và cộng sự (2024) trình bày hướng global query-focused summarization trên đồ thị tri thức và tóm tắt cộng đồng. Trong đề tài, hệ thống còn cài đặt truy vấn local theo thực thể/đường quan hệ và dùng câu hỏi multi-hop để đánh giá; đây là lựa chọn của repo, không phải phạm vi thực nghiệm được quy cho Edge và cộng sự. Repo dùng Leiden một tầng để phân cụm cộng đồng; thuật toán Leiden được đề xuất nhằm tạo các cộng đồng liên thông tốt hơn so với Louvain (Traag và cộng sự, 2019). Hiệu quả cấu hình phụ thuộc vào chất lượng thực thể, quan hệ, phân cụm và cách chọn ngữ cảnh.
+
+Đánh giá RAG cần xem xét độ liên quan của ngữ cảnh truy hồi, mức độ câu trả lời được ngữ cảnh hỗ trợ và chất lượng câu trả lời. Bài RAGAs giới thiệu khuôn khổ đánh giá không cần đáp án tham chiếu (reference-free) (Es và cộng sự, 2024). Trong repo, Faithfulness và ResponseRelevancy không dùng đáp án tham chiếu; ResponseRelevancy còn dùng embedding bge-m3. Ngược lại, LLMContextPrecisionWithReference và LLMContextRecall dùng trường reference được nạp từ ground_truth trong src/evaluation/ragas_eval.py. LLM giám khảo được cấu hình là gpt-4o-mini, cũng là mô hình sinh câu trả lời trong lần chạy được báo cáo. Kết quả RAGAs được đối chiếu riêng với chấm câu trả lời mù ba mức do tác tử AI thực hiện; repo ghi nhận 40 dòng ca khó cần xem lại, nhưng không ghi nhận người chấm thứ hai hay hệ số đồng thuận.
+
+Việc gán nhãn câu hỏi và đồ thị tri thức là hai quy trình khác với chấm câu trả lời. Bộ 100 câu hỏi là bản nháp do AI soạn, và file rà soát hiện mới có ghi nhận cho 3/100 câu. Với nhãn đồ thị, hai tác tử AI gán nhãn độc lập trên 29 đoạn; Claude phân xử 83 bất đồng, sau đó nhóm duyệt đối chiếu theo tài liệu. Bản chuẩn cuối gồm 195 thực thể và 115 quan hệ. Các vai trò và số liệu này được nêu riêng để không nhập nhằng giữa việc soạn/rà câu hỏi, chấm câu trả lời và lập nhãn chuẩn cho đồ thị.
+
+Trong bối cảnh tiếng Việt, PhoBERT là mô hình ngôn ngữ tiền huấn luyện đơn ngữ được đánh giá trên một số tác vụ NLP tiếng Việt (Nguyen và Nguyen, 2020); ViT5 và BARTpho hướng đến sinh văn bản tiếng Việt, bao gồm tóm tắt (Phan và cộng sự, 2022; Tran và cộng sự, 2022). Các công trình này cho thấy sự phát triển của mô hình tiếng Việt, nhưng không trực tiếp giải quyết câu hỏi truy hồi và tổng hợp trên kho tài liệu học thuật của đề tài. Vì vậy, nghiên cứu tập trung vào cấu hình RAG/GraphRAG và dùng embedding đa ngữ cho truy hồi, thay vì fine-tune một mô hình ngôn ngữ tiếng Việt.
+
 
 ## 3. Dữ liệu
 
@@ -76,49 +91,206 @@ trang PDF), 88 câu có cụm từ bằng chứng (58 single-hop, 29 multi-hop, 
 
 
 ## 4. Phương pháp
-- Kiến trúc chung (luồng offline / online). Ba pipeline dùng chung chunk, embedding, index và LLM sinh câu trả lời,
-  chỉ khác bước lấy ngữ cảnh.
-- 4.1 Naive RAG — chunking 512/50, bge-m3 (1024 chiều), FAISS, top-5.
-- 4.2 RAG + Re-ranking — top-50 từ FAISS → bge-reranker-v2-m3 (cross-encoder) → top-5.
-- 4.3 GraphRAG
-  - Trích xuất: schema 9 loại thực thể / 12 loại quan hệ, gộp chunk liền nhau thành đơn vị ≤ 1.500 ký tự
-    (843 đơn vị = 843 lượt gọi LLM), chuẩn hoá tên, cache kết quả theo nội dung + prompt + model.
-  - Thống kê đồ thị (`python -m src.cli stats`):
 
-    | Chỉ số | Giá trị |
-    |---|---|
-    | Thực thể | 6.686 (CONCEPT 2.940, PERSON 1.067, METHOD 670, PAPER 515, DATASET 442, TASK 410, ORG 380, TOOL 152, METRIC 110) |
-    | Quan hệ | 8.492 (liên_quan_đến 2.009, sử_dụng 1.203, thuộc_về 1.069, tác_giả_của 1.015, giải_quyết 718, …) |
-    | Lượt nhắc thực thể trong chunk | 17.888 |
-    | Quan hệ bị loại vì sai schema (`drop_rate`) | ≈ 0,9% |
-    | Đơn vị trích xuất lỗi JSON | 2/843 ở lần đầu, chạy lại thì được |
-    | Cụm (Leiden, resolution 1.0, ≥ 3 thực thể) | 225 cụm, phủ 5.467 thực thể; kích thước trung vị 4, lớn nhất 373 |
+Cả ba phương pháp đều theo khuôn mẫu RAG (Retrieval-Augmented Generation, Lewis và cộng sự, 2020). Nếu để LLM trả
+lời chỉ bằng tri thức đã học trong tham số, mô hình dễ bịa và không biết các tài liệu mới. RAG khắc phục bằng cách
+**truy hồi** các đoạn văn liên quan trong kho tài liệu, đưa chúng vào prompt, rồi để LLM **sinh** câu trả lời dựa
+trên các đoạn đó. Mỗi hệ thống có hai luồng:
+- **Offline (lập chỉ mục, chạy một lần):** làm sạch PDF → chia đoạn → tạo embedding → lưu chỉ mục vector. Riêng
+  GraphRAG còn dựng đồ thị tri thức, chia cụm và tóm tắt từng cụm.
+- **Online (mỗi câu hỏi):** lấy ngữ cảnh → ghép prompt → LLM sinh câu trả lời kèm trích dẫn.
 
-    Đồ thị khá thưa: 4.250/6.686 thực thể (64%) chỉ có ≤ 1 cạnh, và 24% quan hệ là nhãn chung `liên_quan_đến`.
-    Thực thể nhiều cạnh nhất: PhoBERT (251), "bài báo" (174), BERT (148), "xử lý ngôn ngữ tự nhiên" (134), CNN (126),
-    "luận án" (121), "mô hình" (119) — nhiều nút là danh từ chung, xem mục 6. Hình 2 vẽ một phần đồ thị quanh
-    PhoBERT, lấy trực tiếp từ `data/graph/graph.json`.
-  - Local search: nối thực thể trong câu hỏi (khớp tên → tìm theo từ → cosine embedding ≥ 0,75), mở rộng tối đa 2
-    bước, không đi xuyên nút có > 50 cạnh, lấy tối đa 15 đường quan hệ + 5 chunk qua đồ thị, **cộng thêm top-5 chunk
-    của vector search**.
-  - Global search: map-reduce trên tóm tắt của 5 cụm gần câu hỏi nhất (cosine giữa câu hỏi và tóm tắt cụm); bỏ ý
-    trả lời của cụm có điểm hữu ích < 20; không cụm nào đủ điểm thì quay về Local.
-  - Định tuyến: một lượt gọi LLM (`ANALYZE_PROMPT`) vừa xếp câu hỏi vào LOCAL / GLOBAL vừa liệt kê thực thể. Luật
-    từ khoá `GLOBAL_HINTS` chỉ dùng khi LLM lỗi hoặc trả về sai định dạng.
+Để so sánh công bằng, ba pipeline dùng chung chunk, mô hình embedding, chỉ mục vector, LLM (gpt-4o-mini; OpenAI, 2024)
+và prompt sinh câu trả lời; Naive RAG và RAG + Re-ranking cùng đưa đúng 5 đoạn cho LLM. Chỉ **bước lấy ngữ cảnh** khác
+nhau. Prompt chung yêu cầu LLM chỉ dùng thông tin trong ngữ cảnh, ghi số trích đoạn sau mỗi ý ([1], [2][3]), và khi
+ngữ cảnh không đủ thì trả lời đúng một câu cố định "Tôi không tìm thấy thông tin liên quan trong tài liệu." (câu "từ
+chối" đếm ở mục 5.2).
+
+### 4.1. Naive RAG
+
+Naive RAG là dạng RAG cơ bản nhất: một lượt tìm kiếm vector, lấy k đoạn gần câu hỏi nhất, không xử lý gì thêm. Đề
+tài dùng nó làm mốc so sánh (baseline).
+
+**Chia đoạn (chunking).** Văn bản từng trang được chia thành các đoạn (chunk) tối đa 512 ký tự, hai đoạn liền nhau
+chồng lấn 50 ký tự. Văn bản được cắt đệ quy, ưu tiên ranh giới thô nhất còn dùng được (đoạn văn → dòng → câu → mệnh
+đề → từ), chỉ cắt cứng khi không còn ranh giới nào. Phần chồng lấn giúp một câu nằm vắt qua ranh giới vẫn xuất hiện
+trọn vẹn trong ít nhất một chunk. Mỗi chunk thuộc đúng một trang nên câu trả lời trích dẫn được số trang. Kích thước
+chunk là một đánh đổi: chunk nhỏ thì vector thể hiện rõ một ý nhưng thiếu ngữ cảnh xung quanh; chunk lớn thì đủ ý
+nhưng một vector phải đại diện cho nhiều ý cùng lúc.
+
+**Biểu diễn vector (embedding).** Mô hình bge-m3 (Chen và cộng sự, 2024), một mô hình đa ngữ có hỗ trợ tiếng Việt,
+biến mỗi chunk thành một vector 1024 chiều, chuẩn hoá về độ dài 1. bge-m3 là một **bi-encoder**: câu hỏi và đoạn văn
+được mã hoá **riêng rẽ** bởi cùng một mạng Transformer. Nhờ vậy vector của 2.723 chunk chỉ cần tính một lần lúc lập
+chỉ mục (37 phút trên CPU, mục 5.1); mỗi câu hỏi chỉ phải mã hoá thêm chính câu hỏi.
+
+**Tìm kiếm.** Câu hỏi q được mã hoá thành vector e(q). Độ liên quan giữa q và chunk d là độ tương đồng cosine giữa
+hai vector; vì các vector đã chuẩn hoá về độ dài 1, cosine bằng tích vô hướng:
+
+s(q, d) = cos(e(q), e(d)) = e(q) · e(d) / (‖e(q)‖ · ‖e(d)‖) = e(q) · e(d)
+
+Chỉ mục FAISS (Johnson và cộng sự, 2019) loại `IndexFlatIP` tính tích vô hướng giữa e(q) và mọi chunk rồi trả về
+k = 5 chunk có điểm cao nhất. Đây là tìm kiếm chính xác, không xấp xỉ; với vài nghìn vector, duyệt toàn bộ vẫn mất
+chưa tới một giây. Năm chunk được ghép vào prompt theo thứ tự điểm, mỗi chunk kèm nhãn nguồn "tên file — trang".
+
+**Điểm mạnh và hạn chế.** Naive RAG đơn giản và nhanh (trung bình 2,0 giây mỗi câu, phần lớn là thời gian gọi LLM).
+Hạn chế:
+- Vector của đoạn văn được tính độc lập với câu hỏi, nên mô hình không đối chiếu được từng chi tiết của câu hỏi với
+  từng chi tiết trong đoạn. Một đoạn "cùng chủ đề" có thể xếp trên đoạn thật sự chứa đáp án.
+- Mỗi chunk được tìm độc lập. Câu hỏi đa bước cần thông tin ở hai tài liệu khác nhau chỉ trả lời được khi cả hai
+  đoạn cùng lọt vào top-5. Ví dụ "Tổ chức nào phát triển mô hình mà PhoBERT dựa trên?" cần một đoạn nói PhoBERT dựa
+  trên RoBERTa và một đoạn nói RoBERTa do Facebook AI phát triển.
+- Câu hỏi tổng quan về cả kho (các chủ đề chính, xu hướng nghiên cứu) không thể trả lời đầy đủ từ 5 đoạn văn rời rạc.
+
+### 4.2. RAG + Re-ranking
+
+**Ý tưởng.** Truy hồi hai tầng (retrieve-then-rerank, Nogueira và Cho, 2019). Tầng 1 dùng bi-encoder lấy **rộng**
+nhiều ứng viên với chi phí thấp, mục tiêu là không bỏ sót đoạn liên quan (recall cao). Tầng 2 dùng một mô hình chính
+xác hơn nhưng tốn kém hơn để chấm lại các ứng viên, chỉ giữ vài đoạn tốt nhất (precision cao).
+
+**Cross-encoder.** Mô hình chấm lại là bge-reranker-v2-m3 (BAAI, 2024), một cross-encoder đa ngữ xây trên nền bge-m3.
+Khác biệt với bi-encoder nằm ở cách đưa câu hỏi và đoạn văn vào mô hình:
+- Bi-encoder: s(q, d) = e(q) · e(d). Hai vector được tính riêng rồi mới so sánh.
+- Cross-encoder: s(q, d) = g([CLS] q [SEP] d [SEP]). Câu hỏi và đoạn văn được ghép thành **một** chuỗi đưa qua
+  Transformer. Nhờ cơ chế self-attention, mỗi từ của câu hỏi được đối chiếu trực tiếp với mỗi từ của đoạn văn; đầu
+  ra là một điểm liên quan duy nhất.
+
+Cross-encoder đánh giá chính xác hơn nhưng không tính trước được: mỗi cặp (câu hỏi, đoạn văn) phải chạy cả mô hình
+một lần. Vì vậy nó chỉ dùng trên vài chục ứng viên mà tầng 1 đã lọc, không thể chạy trên toàn bộ 2.723 chunk.
+
+**Các bước.**
+1. FAISS lấy 50 chunk có cosine cao nhất, dùng cùng chỉ mục với Naive RAG.
+2. Cross-encoder chấm 50 cặp (câu hỏi, chunk); mỗi cặp được cắt tối đa 512 token.
+3. Sắp xếp lại theo điểm mới và giữ 5 chunk điểm cao nhất, bằng số chunk của Naive RAG để so sánh công bằng. Hai
+   chunk bằng điểm thì giữ thứ tự của vector search.
+4. Sinh câu trả lời bằng prompt chung.
+
+**Điểm mạnh và hạn chế.** Phương pháp không cần dựng thêm dữ liệu hay huấn luyện gì, và khắc phục trực tiếp hạn chế
+thứ nhất của Naive RAG. Cái giá là thời gian: chấm 50 cặp bằng cross-encoder trên CPU mất trung bình 43 giây mỗi câu
+(mục 5.2). Re-ranking chỉ **sắp xếp lại** những gì tầng 1 tìm được: đoạn chứa đáp án không nằm trong top-50 thì
+không cứu được. Hai hạn chế còn lại của Naive RAG (câu đa bước, câu tổng quan) vẫn còn nguyên.
+
+### 4.3. GraphRAG
+
+**Ý tưởng.** GraphRAG (Edge và cộng sự, 2024) bổ sung cho kho đoạn văn một **đồ thị tri thức**. Mỗi nút là một
+thực thể (mô hình, bộ dữ liệu, người, tổ chức…), mỗi cạnh là một quan hệ có nhãn và có hướng giữa hai thực thể, và
+mỗi cạnh trỏ về các đoạn văn làm bằng chứng. Đồ thị nhắm vào hai hạn chế mà re-ranking không giải quyết được:
+- **Câu đa bước** trở thành bài toán tìm đường trên đồ thị, ví dụ PhoBERT → (sử dụng) → RoBERTa ← (đề xuất) ←
+  Facebook AI, thay vì trông chờ vector search gặp được cả hai đoạn văn.
+- **Câu tổng quan:** đồ thị được chia thành các cụm chủ đề và mỗi cụm được tóm tắt trước, nên có thể trả lời câu hỏi
+  về cả kho bằng cách tổng hợp các bản tóm tắt.
+
+Đề tài tự cài đặt lại các bước chính của Edge và cộng sự (2024) cho tài liệu tiếng Việt: phần dựng đồ thị (offline,
+bước a–d) và hai chế độ tìm kiếm Local / Global (online, bước e–g).
+
+**a) Trích xuất thực thể và quan hệ bằng LLM.** Các chunk liền nhau được gộp thành đơn vị tối đa 1.500 ký tự (843
+đơn vị, mỗi đơn vị một lượt gọi LLM). Prompt yêu cầu LLM trả về JSON gồm thực thể và quan hệ theo một **schema cố
+định**: 9 loại thực thể (PERSON, ORG, PAPER, METHOD, TOOL, DATASET, METRIC, TASK, CONCEPT) và 12 loại quan hệ có
+hướng (là_một, thành_phần_của, sử_dụng, cải_tiến, đề_xuất, tác_giả_của, thuộc_về, huấn_luyện_trên, đánh_giá_trên,
+giải_quyết, so_sánh_với, liên_quan_đến). Prompt kèm một ví dụ mẫu, chỉ cho lấy thông tin có trong đoạn văn, tối đa
+15 thực thể và 20 quan hệ mỗi đơn vị. Schema cố định giữ cho đồ thị nhất quán: nếu để LLM tự đặt nhãn, cùng một quan
+hệ sẽ có nhiều cách viết khác nhau và đồ thị bị vỡ vụn. Kết quả được lưu đệm theo nội dung đơn vị, phiên bản prompt
+và tên mô hình, nên chạy lại không tốn thêm lượt gọi.
+
+**b) Chuẩn hoá và gộp.** Tên thực thể được chuẩn hoá Unicode (NFC), bỏ tiền tố chung ("mô hình PhoBERT" →
+"PhoBERT") và gộp không phân biệt hoa thường. Một thực thể xuất hiện ở nhiều đơn vị được gộp thành một nút; loại
+thực thể lấy theo đa số phiếu. Nhãn quan hệ ngoài schema được đưa về `liên_quan_đến`, nhãn bị động
+("được_đề_xuất_bởi") được đảo chiều về dạng chủ động. Cùng một quan hệ (nguồn, loại, đích) xuất hiện nhiều lần thì
+gộp thành một cạnh có **trọng số** bằng số lần xuất hiện. Mỗi thực thể và mỗi cạnh lưu danh sách chunk nhắc tới nó.
+Thống kê đồ thị thu được (`python -m src.cli stats`):
+
+| Chỉ số | Giá trị |
+|---|---|
+| Thực thể | 6.686 (CONCEPT 2.940, PERSON 1.067, METHOD 670, PAPER 515, DATASET 442, TASK 410, ORG 380, TOOL 152, METRIC 110) |
+| Quan hệ | 8.492 (liên_quan_đến 2.009, sử_dụng 1.203, thuộc_về 1.069, tác_giả_của 1.015, giải_quyết 718, …) |
+| Lượt nhắc thực thể trong chunk | 17.888 |
+| Quan hệ bị loại vì sai schema (`drop_rate`) | ≈ 0,9% |
+| Đơn vị trích xuất lỗi JSON | 2/843 ở lần đầu, chạy lại thì được |
+| Cụm (Leiden, resolution 1.0, ≥ 3 thực thể) | 225 cụm, phủ 5.467 thực thể; kích thước trung vị 4, lớn nhất 373 |
+
+Đồ thị khá thưa: 4.250/6.686 thực thể (64%) chỉ có ≤ 1 cạnh, và 24% quan hệ là nhãn chung `liên_quan_đến`.
+Thực thể nhiều cạnh nhất: PhoBERT (251), "bài báo" (174), BERT (148), "xử lý ngôn ngữ tự nhiên" (134), CNN (126),
+"luận án" (121), "mô hình" (119) — nhiều nút là danh từ chung, xem mục 6. Hình 2 vẽ một phần đồ thị quanh
+PhoBERT, lấy trực tiếp từ `data/graph/graph.json`.
 
 ![Hình 2. Đồ thị con quanh PhoBERT](hinh/do_thi_phobert.png)
 
 *Hình 2. Một phần đồ thị tri thức do LLM dựng: PhoBERT, 17 thực thể có tên riêng nối với PhoBERT từ 2 lần trở lên, và 2 thực thể cách hai bước (Devlin, Yinhan L). Nhãn trên cạnh là loại quan hệ, mũi tên chỉ chiều. Một số cạnh ngược chiều hoặc sai nghĩa ("Accuracy đánh giá trên PhoBERT", "PhoBERT cải tiến NBC") là lỗi trích xuất, giữ nguyên để phản ánh dữ liệu thật (xem mục 5.6). Bản vector: `docs/hinh/do_thi_phobert.svg`.*
 
-- Cấu hình thực nghiệm:
+**c) Chia cụm bằng thuật toán Leiden.** Leiden (Traag và cộng sự, 2019) chia các nút thành cụm sao cho cạnh bên
+trong một cụm dày còn cạnh giữa các cụm thưa. Đồ thị được coi là vô hướng, có trọng số, và thuật toán tìm cách chia
+tối đa hoá hàm chất lượng dạng modularity:
 
-  | Thành phần | Cấu hình |
-  |---|---|
-  | LLM sinh câu trả lời | OpenAI gpt-4o-mini, temperature 0,1 |
-  | LLM trích xuất đồ thị, tóm tắt cụm | gpt-4o-mini, temperature 0 |
-  | LLM giám khảo RAGAS | gpt-4o-mini, temperature 0; RAGAS 0.3.9, embedding cho answer_relevancy là bge-m3 |
-  | Phần cứng | Laptop Intel Core i5-1135G7, RAM 16 GB, **không GPU** (embedding và re-ranking chạy CPU) |
-  | Phần mềm | Python 3.11.9 |
+Q = (1 / 2m) · Σᵢⱼ [ Aᵢⱼ − γ · kᵢ · kⱼ / 2m ] · δ(cᵢ, cⱼ)
+
+Trong đó Aᵢⱼ là trọng số cạnh giữa nút i và nút j, kᵢ là tổng trọng số các cạnh của nút i, m là tổng trọng số toàn đồ
+thị, δ(cᵢ, cⱼ) bằng 1 khi hai nút cùng cụm và bằng 0 khi khác cụm, γ là tham số phân giải (γ càng lớn thì càng nhiều
+cụm nhỏ; đề tài dùng γ = 1). Số hạng kᵢ · kⱼ / 2m là trọng số cạnh "kỳ vọng" nếu các cạnh được nối ngẫu nhiên, nên Q
+lớn nghĩa là các cụm dày đặc hơn hẳn mức ngẫu nhiên. Leiden cải tiến thuật toán Louvain (Blondel và cộng sự, 2008) ở
+chỗ bảo đảm mỗi cụm tìm được đều liên thông. Đề tài chia một tầng (bài báo gốc chia nhiều tầng lồng nhau) và giữ các
+cụm có ít nhất 3 thực thể, được 225 cụm.
+
+**d) Tóm tắt cụm.** Với mỗi cụm, LLM nhận tối đa 30 thực thể nhiều cạnh nhất, 40 quan hệ có trọng số cao nhất và 3
+trích đoạn tài liệu, rồi viết một tiêu đề và một bản tóm tắt 3–6 câu. Các bản tóm tắt này là nguyên liệu của Global
+search.
+
+**e) Phân tích và định tuyến câu hỏi.** Khi có câu hỏi, một lượt gọi LLM (`ANALYZE_PROMPT`) vừa xếp câu hỏi vào
+LOCAL (xoay quanh một vài thực thể có tên riêng) hoặc GLOBAL (hỏi về cả kho), vừa liệt kê các thực thể được nhắc tới.
+Luật từ khoá `GLOBAL_HINTS` chỉ dùng khi LLM lỗi hoặc trả về sai định dạng.
+
+**f) Local search.**
+1. *Nối thực thể:* mỗi tên mà LLM liệt kê được nối với một nút của đồ thị theo thứ tự: khớp tên hoặc tên gọi khác →
+   tìm theo từ (trùng từ 50% số từ trở lên) → cosine giữa embedding của hai tên (bge-m3) từ 0,75 trở lên. Hệ thống
+   cũng quét các tên thực thể xuất hiện nguyên văn trong câu hỏi, phòng khi LLM bỏ sót. Giữ tối đa 5 thực thể xuất
+   phát.
+2. *Duyệt đồ thị:* nếu có từ hai thực thể trở lên, lấy đường ngắn nhất (tối đa 4 bước) giữa từng cặp; đây là phần
+   dành cho câu đa bước. Đồng thời mở rộng 1–2 bước quanh mỗi thực thể. Không đi xuyên qua nút có hơn 50 cạnh (nút
+   "hub" như "bài báo", "mô hình"), vì đi qua các nút này thì thực thể nào cũng nối được với nhau.
+3. *Xếp hạng đường đi:* mỗi đường được chấm điểm
+
+   điểm = 1/L + 0,05 · min(w̄, 10) + 2 · I₁ + I₂ + 1,5 · r
+
+   Trong đó L là số cạnh của đường, w̄ là trọng số trung bình các cạnh; I₁ = 1 nếu đường nối từ hai thực thể của câu
+   hỏi trở lên, I₂ = 1 nếu đường chạm tới loại thực thể mà câu hỏi hỏi tới (bằng 0 nếu không); r là tỉ lệ các loại
+   quan hệ được câu hỏi gợi ý có mặt trên đường. Loại thực thể và loại quan hệ
+   được gợi ý suy ra từ từ khoá trong câu hỏi ("tổ chức nào" → ORG, "dựa trên" → `sử_dụng`). Giữ 15 đường điểm cao
+   nhất.
+4. *Ghép ngữ cảnh:* 15 đường được viết thành câu ("PhoBERT --(sử dụng)--> RoBERTa") và đặt ở đầu ngữ cảnh. Tiếp theo
+   là đoạn văn, lấy xen kẽ giữa top-5 của vector search và tối đa 5 đoạn lấy qua đồ thị (trước hết là đoạn làm bằng
+   chứng cho các cạnh trên đường, sau đó là đoạn nhắc tới các thực thể trên đường), bỏ trùng; toàn bộ ngữ cảnh, kể cả
+   các đường quan hệ, không quá 12.000 ký tự. LLM sinh câu trả lời bằng prompt chung.
+
+**g) Global search (map-reduce).**
+1. Chọn 5 cụm có bản tóm tắt gần câu hỏi nhất, theo cosine giữa embedding của câu hỏi và embedding của "tiêu đề +
+   tóm tắt" mỗi cụm.
+2. *Map:* với từng cụm (chạy song song), LLM viết một ý trả lời một phần chỉ dựa trên bản tóm tắt của cụm đó và tự
+   chấm mức hữu ích từ 0 đến 100. Ý dưới 20 điểm bị bỏ.
+3. *Reduce:* LLM gộp các ý còn lại thành câu trả lời hoàn chỉnh, ghi mã cụm [C#] làm nguồn. Nếu không cụm nào đủ
+   điểm, câu hỏi được chuyển sang Local search.
+
+**Điểm mạnh và hạn chế.** Trong ba phương pháp, chỉ GraphRAG có cơ chế riêng cho câu đa bước và câu tổng quan, và
+nó cho thấy đường suy luận (các quan hệ đã dùng). Đổi lại:
+- Chi phí dựng cao: 843 lượt gọi LLM để trích xuất và 225 lượt để tóm tắt cụm (mục 5.1). Kho tài liệu thay đổi thì
+  phải dựng lại phần liên quan.
+- Chất lượng phụ thuộc bước trích xuất: thực thể là danh từ chung, cạnh sai chiều hoặc sai nghĩa đều đưa nhiễu vào
+  ngữ cảnh (đánh giá ở mục 5.6).
+- Mỗi câu hỏi tốn thêm lượt gọi LLM: thêm 1 lượt phân tích câu hỏi ở Local; ở Global là 1 lượt phân tích, 5 lượt map
+  và 1 lượt reduce. Ngữ cảnh Local dài gấp khoảng 2,7 lần hai phương pháp kia (mục 5.2).
+
+### 4.4. Tóm tắt và cấu hình thực nghiệm
+
+| | Naive RAG | RAG + Re-ranking | GraphRAG |
+|---|---|---|---|
+| Dựng thêm khi lập chỉ mục | Không | Không | Đồ thị tri thức, 225 cụm và bản tóm tắt cụm |
+| Cách lấy ngữ cảnh | Top-5 theo cosine (bge-m3 + FAISS) | Top-50 theo cosine → cross-encoder chấm lại → top-5 | Local: 15 đường quan hệ + đoạn văn (top-5 vector và đoạn bằng chứng); Global: tóm tắt 5 cụm, map-reduce |
+| Lượt gọi LLM mỗi câu | 1 | 1 | Local 2, Global 7 |
+
+| Thành phần | Cấu hình |
+|---|---|
+| LLM sinh câu trả lời | OpenAI gpt-4o-mini, temperature 0,1 |
+| LLM trích xuất đồ thị, tóm tắt cụm | gpt-4o-mini, temperature 0 |
+| LLM giám khảo RAGAS | gpt-4o-mini, temperature 0; RAGAS 0.3.9, embedding cho answer_relevancy là bge-m3 |
+| Phần cứng | Laptop Intel Core i5-1135G7, RAM 16 GB, **không GPU** (embedding và re-ranking chạy CPU) |
+| Phần mềm | Python 3.11.9 |
 
 ## 5. Thực nghiệm và kết quả
 
@@ -544,6 +716,43 @@ Trả lời sơ bộ (sẽ cập nhật sau khi rà câu hỏi):
   - Lọc thực thể chung chung ở bước phân tích câu hỏi.
   - Đặt chunk lên trước đường quan hệ trong ngữ cảnh.
   - Hybrid search (BM25 + vector), đồ thị lớn hơn, fine-tune embedding cho tiếng Việt.
+
+## Tài liệu tham khảo
+
+- BAAI. (2024). *bge-reranker-v2-m3* [Mô hình]. Hugging Face. https://huggingface.co/BAAI/bge-reranker-v2-m3
+- Blondel, V. D., Guillaume, J.-L., Lambiotte, R., & Lefebvre, E. (2008). Fast unfolding of communities in large
+  networks. *Journal of Statistical Mechanics: Theory and Experiment*, 2008(10), P10008.
+  https://doi.org/10.1088/1742-5468/2008/10/P10008
+- Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., & Liu, Z. (2024). M3-Embedding: Multi-Linguality,
+  Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation. In *Findings of the
+  Association for Computational Linguistics: ACL 2024* (pp. 2318–2335).
+  https://doi.org/10.18653/v1/2024.findings-acl.137
+- Edge, D., Trinh, H., Cheng, N., Bradley, J., Chao, A., Mody, A., Truitt, S., & Larson, J. (2024). From Local to
+  Global: A Graph RAG Approach to Query-Focused Summarization. *arXiv preprint arXiv:2404.16130v1*.
+  https://arxiv.org/abs/2404.16130v1
+- Es, S., James, J., Espinosa Anke, L., & Schockaert, S. (2024). RAGAs: Automated Evaluation of Retrieval Augmented
+  Generation. In *Proceedings of the 18th Conference of the European Chapter of the Association for Computational
+  Linguistics: System Demonstrations* (pp. 150–158). https://doi.org/10.18653/v1/2024.eacl-demo.16
+- Johnson, J., Douze, M., & Jégou, H. (2019). Billion-scale similarity search with GPUs. *IEEE Transactions on Big
+  Data*, 7(3), 535–547. https://arxiv.org/abs/1702.08734
+- Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.,
+  Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.
+  In *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*. https://arxiv.org/abs/2005.11401
+- Nguyen, D. Q., & Nguyen, A. T. (2020). PhoBERT: Pre-trained language models for Vietnamese. In *Findings of the
+  Association for Computational Linguistics: EMNLP 2020* (pp. 1037–1042).
+  https://doi.org/10.18653/v1/2020.findings-emnlp.92
+- Nogueira, R., & Cho, K. (2019). Passage Re-ranking with BERT. *arXiv preprint arXiv:1901.04085*.
+  https://arxiv.org/abs/1901.04085
+- OpenAI. (2024, 18 tháng 7). *GPT-4o mini: Advancing cost-efficient intelligence*.
+  https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/
+- Phan, L., Tran, H., Nguyen, H., & Trinh, T. H. (2022). ViT5: Pretrained Text-to-Text Transformer for Vietnamese
+  Language Generation. In *Proceedings of the 2022 Conference of the North American Chapter of the Association for
+  Computational Linguistics: Human Language Technologies: Student Research Workshop* (pp. 136–142).
+  https://doi.org/10.18653/v1/2022.naacl-srw.18
+- Traag, V. A., Waltman, L., & van Eck, N. J. (2019). From Louvain to Leiden: guaranteeing well-connected
+  communities. *Scientific Reports*, 9, 5233. https://doi.org/10.1038/s41598-019-41695-z
+- Tran, N. L., Le, D., & Nguyen, D. Q. (2022). BARTpho: Pre-trained Sequence-to-Sequence Models for Vietnamese. In
+  *Proceedings of Interspeech 2022* (pp. 1751–1755). https://doi.org/10.21437/Interspeech.2022-10177
 
 ## Phụ lục
 - Prompt trích xuất (`src/graph/extract.py`), prompt trả lời (`src/pipelines/base.py`).

@@ -98,7 +98,8 @@ HEADER_FOOTER_RATIO = _float("HEADER_FOOTER_RATIO", 0.5)  # dòng đầu/cuối 
 CUT_REFERENCES = _bool("CUT_REFERENCES", True)    # bỏ phần "Tài liệu tham khảo" ở cuối bài
 
 # ===== Truy hồi =====
-TOP_K_FINAL = _int("TOP_K_FINAL", 5)              # số chunk cuối cùng đưa cho LLM (giống nhau ở cả 3 pipeline)
+TOP_K_NAIVE = _int("TOP_K_NAIVE", 30)            # chỉ Naive RAG
+TOP_K_FINAL = _int("TOP_K_FINAL", 5)              # Re-ranking và phần vector của GraphRAG Local
 TOP_K_RETRIEVE = _int("TOP_K_RETRIEVE", 50)       # số ứng viên lấy từ vector search cho bước re-ranking
 
 # ===== Re-ranking =====
@@ -155,6 +156,7 @@ MAX_GRAPH_PATHS = _int("MAX_GRAPH_PATHS", 15)     # số đường quan hệ đ�
 MAX_GRAPH_CHUNKS = _int("MAX_GRAPH_CHUNKS", 5)    # số chunk lấy thêm qua đồ thị (ngoài top-k vector)
 MAX_CONTEXT_CHARS = _int("MAX_CONTEXT_CHARS", 12000)
 ENTITY_LINK_MIN_SIM = 0.75                        # ngưỡng cosine khi nối thực thể bằng embedding
+READ_ONLY_CACHE = _bool("READ_ONLY_CACHE", False) # True → cấm ghi đè entity_vectors.npz (an toàn khi đọc cache gốc)
 GLOBAL_TOP_COMMUNITIES = _int("GLOBAL_TOP_COMMUNITIES", 5)
 GLOBAL_MIN_SCORE = 20                             # bỏ ý trả lời một phần có điểm hữu ích thấp hơn ngưỡng
 # "auto": LLM phân loại từng câu hỏi; "local" / "global": ép một chế độ (thí nghiệm tách lỗi định tuyến khỏi chất
@@ -162,7 +164,12 @@ GLOBAL_MIN_SCORE = 20                             # bỏ ý trả lời một ph
 GRAPH_SEARCH_MODE = _env("GRAPH_SEARCH_MODE", "auto").lower()
 
 # ===== Đánh giá =====
-METHODS = {"naive": "Naive RAG", "rerank": "RAG + Re-ranking", "graph": "GraphRAG"}
+DEFAULT_METHODS = ("naive", "rerank", "graph")    # 3 pipeline chuẩn của thực nghiệm chính và mục 16
+METHODS = {
+    "naive": "Naive RAG",
+    "rerank": "RAG + Re-ranking",
+    "graph": "GraphRAG",
+}
 QUESTION_TYPES = ("single-hop", "multi-hop", "global")
 RAGAS_METRICS = ("faithfulness", "answer_relevancy", "context_precision", "context_recall")
 RAGAS_MAX_WORKERS = _int("RAGAS_MAX_WORKERS", 2)  # chấm song song ít thôi để không dính giới hạn API

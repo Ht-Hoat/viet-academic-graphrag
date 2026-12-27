@@ -56,6 +56,44 @@ def test_lexical_reranker():
     assert get_reranker("lexical").name == "lexical"
 
 
+def test_default_retrieval_limits():
+    from src import config
+
+    chunks = [Chunk(str(i), f"PhoBERT {i}", "a.pdf", i) for i in range(60)]
+    store = VectorStore.build(chunks, HashEmbeddings(), progress=False)
+    result = NaiveRAG(store).query("PhoBERT", generate=False)
+    assert len(result["chunks"]) == result["naive_top_k"] == 30
+    rerank = RerankRAG(store, LexicalReranker())
+    assert rerank.candidates == 50
+    assert len(rerank.retrieve("PhoBERT")["chunks"]) == 5
+    assert config.TOP_K_FINAL == config.GLOBAL_TOP_COMMUNITIES == 5
+
+
+@pytest.mark.parametrize("k", [5, 30])
+def test_ooc_records_naive_limit(sample_env, k):
+    from src.evaluation.refusal import run_out_of_corpus
+
+    pipeline = NaiveRAG(sample_env.vectorstore, top_k=k)
+    question = dict(id="o1", question="PhoBERT?", category="near-topic", ground_truth="")
+    rows = run_out_of_corpus({"naive": pipeline}, [question], generate=False)
+    assert rows[0]["naive_top_k"] == k
+
+
+@pytest.mark.parametrize("name", ["answers.jsonl", "summary.json", "summary.md"])
+def test_evaluate_preserves_history(tmp_path, monkeypatch, name):
+    from argparse import Namespace
+    from src import cli, config
+
+    target = tmp_path / "results"
+    target.mkdir()
+    (target / name).write_bytes(b"history")
+    monkeypatch.setattr(config, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(config, "RESULTS_DIR", target)
+    with pytest.raises(SystemExit, match="--results-dir"):
+        cli.cmd_evaluate(Namespace(methods="naive", retrieval_only=True))
+    assert (target / name).read_bytes() == b"history"
+
+
 def test_build_context_danh_so_va_ghi_nguon():
     context = build_context(CHUNKS[:2], facts=["PhoBERT --(sử dụng)--> RoBERTa"])
     assert "PhoBERT --(sử dụng)--> RoBERTa" in context

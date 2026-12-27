@@ -168,8 +168,7 @@ nhãn (trừ khi thêm `--force`).
 4. **Xếp hạng đường đi** — cộng điểm cho: đường nối ≥ 2 thực thể của câu hỏi; đường chạm loại thực thể được hỏi
    ("tổ chức **nào**" → ORG); đường đi qua loại quan hệ mà động từ trong câu hỏi gợi ý ("phát triển" → đề_xuất,
    "dựa trên" → sử_dụng); đường ngắn; cạnh xuất hiện nhiều lần.
-5. **Ngữ cảnh** = 15 đường quan hệ viết thành câu + chunk bằng chứng của các cạnh + top-5 chunk vector (như Naive
-   RAG), bỏ trùng.
+5. **Ngữ cảnh** = 15 đường quan hệ viết thành câu + chunk bằng chứng của các cạnh + top-5 chunk vector, bỏ trùng.
 6. **Global**: chọn 5 cụm gần câu hỏi nhất → mỗi cụm cho một ý trả lời kèm điểm 0–100 (map, chạy song song) → bỏ ý
    dưới 20 điểm → gộp (reduce). Không cụm nào đạt thì quay về Local.
 
@@ -177,7 +176,7 @@ Ví dụ trên kho mẫu — "Tổ chức nào phát triển mô hình mà PhoBE
 `PhoBERT --(sử dụng)--> RoBERTa; Facebook AI --(đề xuất)--> RoBERTa`. Naive RAG phải may mắn lấy được cả đoạn nói
 PhoBERT dựa trên RoBERTa *và* đoạn nói RoBERTa của Facebook AI (ở 2 tài liệu khác nhau); GraphRAG đi thẳng theo cạnh.
 
-**Cần nói rõ trong báo cáo**: GraphRAG nhận nhiều ngữ cảnh hơn (thêm đường quan hệ và tối đa 5 chunk qua đồ thị) —
+**Cần nói rõ trong báo cáo**: GraphRAG Local bổ sung ngữ cảnh ngoài 5 đoạn vector (thêm đường quan hệ và tối đa 5 chunk qua đồ thị) —
 đó là bản chất phương pháp, nhưng phải ghi ra.
 
 ---
@@ -217,12 +216,12 @@ khi loại câu.
 ## 6. Đánh giá — `evaluate`, chấm tay, `summarize`
 
 ```bash
-python -m src.cli evaluate --retrieval-only --limit 10   # thử nhanh, không tốn quota
-python -m src.cli evaluate                               # sinh câu trả lời cho cả bộ câu hỏi
-python -m src.cli summarize --ragas                      # chấm RAGAS cho answers.jsonl đã có (tốn quota)
+python -m src.cli --results-dir results/thu_nhanh evaluate --retrieval-only --limit 10   # thử nhanh, không tốn quota
+python -m src.cli --results-dir results/lan_moi evaluate                               # sinh câu trả lời cho cả bộ câu hỏi
+python -m src.cli --results-dir results/lan_moi summarize --ragas                      # chấm RAGAS cho answers.jsonl đã có (tốn quota)
 ```
 
-Kết quả ở `results/`: `answers.jsonl` (từng câu × từng phương pháp), `summary.md` (bảng dán vào báo cáo),
+Mỗi lần đánh giá, chọn thư mục mới để giữ kết quả cũ. Dùng lại đúng thư mục đó khi chấm và tổng hợp. Kết quả của lần chạy đầy đủ ở `results/lan_moi/`: `answers.jsonl` (từng câu × từng phương pháp), `summary.md` (bảng dán vào báo cáo),
 `manual_grading.csv` (để chấm tay). Có thể chạy `evaluate --ragas` để làm cả hai bước một lần.
 
 Chạy lại một phần mà không ghi đè kết quả chính: `--ids g001,g002` chỉ chạy các câu đó, `--methods graph` chỉ
@@ -232,10 +231,10 @@ chạy một phương pháp, đặt `--results-dir` (đứng trước tên lện
 ### Chấm tay
 
 ```bash
-python -m src.cli grade-blind    # tạo results/cham_tay/cham_ABC.csv (để chấm) + khoa_ABC.csv (khoá, đừng mở)
-python -m src.cli grade-blind --grader lan --sample 30   # file trống cham_ABC_lan.csv cho người chấm thứ hai
-python -m src.cli grade-merge    # chấm xong: đổi A/B/C về tên phương pháp, ghi vào results/manual_grading.csv
-python -m src.cli summarize      # bảng tổng hợp có thêm cột "Chấm tay"
+python -m src.cli --results-dir results/lan_moi grade-blind    # tạo results/lan_moi/cham_tay/cham_ABC.csv (để chấm) + khoa_ABC.csv (khoá, đừng mở)
+python -m src.cli --results-dir results/lan_moi grade-blind --grader lan --sample 30   # file trống cham_ABC_lan.csv cho người chấm thứ hai
+python -m src.cli --results-dir results/lan_moi grade-merge    # chấm xong: đổi A/B/C về tên phương pháp, ghi vào results/lan_moi/manual_grading.csv
+python -m src.cli --results-dir results/lan_moi summarize      # bảng tổng hợp có thêm cột "Chấm tay"
 ```
 
 Trong `cham_ABC.csv`, tên phương pháp được thay bằng A/B/C và thứ tự xáo riêng cho từng câu hỏi, để người chấm không
@@ -314,13 +313,19 @@ Ví dụ E3 có sẵn trên kho mẫu: câu m02 trong `sample_questions.json`.
 ## 8. Demo
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-- Tab **Hỏi đáp**: chọn 1–3 phương pháp, xem câu trả lời cạnh nhau, nguồn, đường quan hệ, đồ thị con
-  (thực thể xuất phát viền đậm).
-- Tab **Đồ thị tri thức**: các cụm Leiden, tóm tắt, vẽ đồ thị từng cụm.
-- Tab **Kết quả đánh giá**: bảng và biểu đồ từ `results/summary.json`.
+Gọi Streamlit qua `python -m` (trong môi trường `.venv`): Windows có thể chặn file `streamlit.exe`.
+Màu, kiểu chữ và việc tắt tự tải lại khi sửa code nằm ở `.streamlit/config.toml`; sửa code xong thì Ctrl+C rồi chạy lại.
+
+- Tab **Hỏi đáp**: gõ câu hỏi hoặc bấm câu hỏi mẫu, chọn 1–3 phương pháp, xem câu trả lời cạnh nhau. Mỗi khung có
+  thời gian, nguồn, quan hệ lấy từ đồ thị, hình đồ thị con (thực thể xuất phát viền đậm) và đoạn văn đưa cho LLM.
+- Tab **Đồ thị tri thức**: tìm một thực thể để xem các quan hệ quanh nó (1 hoặc 2 bước), hoặc chọn một cụm Leiden
+  để đọc tóm tắt và xem hình.
+- Tab **Kết quả đánh giá**: bảng chỉ số, biểu đồ theo loại câu hỏi (từ `results/summary.json`) và xem lại từng câu
+  hỏi cùng điểm chấm tay (từ `results/answers.jsonl` và `results/manual_grading.csv`). Không gọi API.
+- Tab **Hướng dẫn**: giải thích cách dùng và trạng thái hệ thống, kể cả khi Windows chặn PyTorch.
 
 Quay sẵn video demo phòng khi mạng / API lỗi lúc trình bày.
 
@@ -331,7 +336,8 @@ Quay sẵn video demo phòng khi mạng / API lỗi lúc trình bày.
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
 | `CHUNK_SIZE` / `CHUNK_OVERLAP` | 512 / 50 | kích thước chunk (ký tự) |
-| `TOP_K_FINAL` | 5 | số chunk đưa cho LLM ở cả 3 pipeline |
+| `TOP_K_NAIVE` | 30 | số đoạn của riêng Naive RAG (đặt 5 để tái lập cấu hình cũ) |
+| `TOP_K_FINAL` | 5 | số đoạn sau Re-ranking và số đoạn vector của GraphRAG Local |
 | `TOP_K_RETRIEVE` | 50 | số ứng viên cho re-ranking |
 | `EXTRACT_UNIT_CHARS` | 1500 | độ dài đoạn mỗi lượt trích xuất |
 | `GRAPH_HOPS` | 2 | số bước mở rộng trên đồ thị |

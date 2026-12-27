@@ -11,11 +11,20 @@ from pathlib import Path
 from src import config
 from src.evaluation.metrics import evidence_hit, source_hit, summarize, to_markdown
 
-KEEP_FIELDS = ("answer", "contexts", "sources", "chunks", "latency", "timings", "search_type", "seed_entities",
-               "graph_paths", "communities", "initial_ranks", "map_filtered")
+KEEP_FIELDS = ("answer", "naive_top_k", "contexts", "sources", "chunks", "latency", "timings", "search_type", "seed_entities",
+               "graph_paths", "communities", "initial_ranks", "map_filtered",
+               "rerank_scores",
+               "candidates", "vector_candidates", "graph_candidates", "path_candidates",
+               "reranker_model", "reranker_backend")
 
 
-def run_questions(pipelines: dict, questions: list[dict], generate: bool = True, progress: bool = True) -> list[dict]:
+def run_questions(
+    pipelines: dict,
+    questions: list[dict],
+    generate: bool = True,
+    progress: bool = True,
+    run_meta: dict | None = None,
+) -> list[dict]:
     """Mỗi câu hỏi chạy qua mọi pipeline. Một câu lỗi không làm dừng cả lượt — lỗi được ghi vào dòng đó."""
     jobs = [(q, key, p) for q in questions for key, p in pipelines.items()]
     if progress:
@@ -26,6 +35,8 @@ def run_questions(pipelines: dict, questions: list[dict], generate: bool = True,
     for question, key, pipeline in jobs:
         row = {"question_id": question["id"], "question": question["question"], "type": question["type"],
                "ground_truth": question["ground_truth"], "method": pipeline.method, "method_key": key}
+        if run_meta:
+            row.update(run_meta)
         try:
             result = pipeline.query(question["question"], generate=generate)
             row.update({field: result[field] for field in KEEP_FIELDS if field in result})

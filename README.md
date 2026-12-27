@@ -3,12 +3,11 @@
 Đề tài Nhóm 7 — nghiên cứu và so sánh các kỹ thuật RAG nâng cao (GraphRAG) cho hệ thống hỏi–đáp tài liệu học
 thuật tiếng Việt, lĩnh vực **xử lý ngôn ngữ tự nhiên tiếng Việt**.
 
-Ba pipeline dùng **chung** chunk, embedding, LLM và số đoạn ngữ cảnh cuối — chỉ khâu truy hồi khác nhau, để so
-sánh công bằng:
+Ba pipeline dùng chung kho đoạn văn, embedding và LLM. Ngân sách ngữ cảnh khác nhau nên không thể so sánh công bằng. Xem [kết quả Naive và giới hạn đánh giá](docs/MUC17_TOKEN_F1.md).
 
 | Pipeline | Truy hồi |
 |---|---|
-| Naive RAG | câu hỏi → embedding → top-5 chunk gần nhất |
+| Naive RAG | câu hỏi → embedding → top-30 chunk gần nhất (`TOP_K_NAIVE=30`) |
 | RAG + Re-ranking | top-50 chunk → cross-encoder chấm lại → giữ top-5 |
 | GraphRAG | Local: thực thể trong câu hỏi → đường quan hệ trên đồ thị tri thức → chunk bằng chứng (+ top-5 vector). Global: tóm tắt các cụm (Leiden) → map-reduce |
 
@@ -26,7 +25,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python -m src.cli demo --offline
 python -m src.cli --data-dir data/demo ask "Tổ chức nào phát triển mô hình mà PhoBERT dựa trên?" --retrieval-only
-streamlit run app.py -- --data-dir data/demo
+python -m streamlit run app.py -- --data-dir data/demo
 ```
 
 `demo --offline` chạy toàn bộ quy trình trên kho mẫu 7 tài liệu (`data/sample_corpus/`) với embedding giả lập —
@@ -46,12 +45,13 @@ python -m src.cli build-graph --limit 20   # chạy thử, đọc kết quả r�
 python -m src.cli build-graph              # có cache: dừng giữa chừng thì chạy lại để làm tiếp
 python -m src.cli communities
 python -m src.cli ask "câu hỏi" --method all
-python -m src.cli evaluate --ragas         # cần data/eval/questions.json (xem mẫu data/eval/sample_questions.json)
-python -m src.cli summarize                # sau khi chấm tay results/manual_grading.csv
-streamlit run app.py
+python -m src.cli --results-dir results/lan_moi evaluate --ragas         # cần data/eval/questions.json (xem mẫu data/eval/sample_questions.json)
+python -m src.cli --results-dir results/lan_moi summarize                # sau khi chấm tay results/lan_moi/manual_grading.csv
+python -m streamlit run app.py
 ```
 
 Chi tiết từng bước, cách viết bộ câu hỏi và giải thích từng thành phần (để bảo vệ): [docs/HUONG_DAN.md](docs/HUONG_DAN.md).
+Hướng dẫn tái lập môi trường, tạo lại data/index an toàn, kèm results và bảo vệ secrets: [docs/TAI_LAP.md](docs/TAI_LAP.md).
 Khung báo cáo: [docs/BAO_CAO.md](docs/BAO_CAO.md).
 
 ## Cấu trúc

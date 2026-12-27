@@ -379,7 +379,7 @@
   {
     "id": "s029",
     "question": "Nghiên cứu phân tích cảm xúc phụ đề YouTube tiếng Việt của Trường ĐH Kỹ thuật Lê Quý Đôn xây dựng bộ dữ liệu như thế nào?",
-    "ground_truth": "Nhóm dùng Python và YouTube API để tải phụ đề tự động; vì tài khoản miễn phí chỉ cho tải tối đa 1000 video trong 24 giờ nên dùng 10 tài khoản Gmail. Sau khi loại video không có phụ đề còn 7.180 phụ đề, được 21 thành viên gán nhãn trong khoảng 3 tuần: 3.048 tích cực, 2.952 tiêu cực và 1.180 trung tính. Lớp trung tính sau đó bị loại bỏ (còn 50,8% tiêu cực, 49,2% tích cực) và dữ liệu chia 80/20 để huấn luyện và kiểm tra.",
+    "ground_truth": "Nhóm dùng Python và YouTube API để tải phụ đề tự động; vì tài khoản miễn phí chỉ cho tải tối đa 1000 video trong 24 giờ nên dùng 10 tài khoản Gmail. Sau khi loại video không có phụ đề còn 7.180 phụ đề, được 21 thành viên gán nhãn trong khoảng 3 tuần: 3.048 tích cực, 2.952 tiêu cực và 1.180 trung tính. Sau khi loại lớp trung tính, số đếm tương ứng là 3.048 tích cực (50,8%) và 2.952 tiêu cực (49,2%); Hình 3 cũng thể hiện 50,8% tích cực và 49,2% tiêu cực. Tuy nhiên, câu văn ngay dưới Hình 3 ghi ngược nhãn, 50,8% tiêu cực và 49,2% tích cực. Dữ liệu chia 80/20 để huấn luyện và kiểm tra.",
     "type": "single-hop",
     "sources": [
       "cx02_cam_xuc_youtube.pdf#4",
@@ -448,7 +448,7 @@
   {
     "id": "s034",
     "question": "Mô hình BiLSTM-CNN cho phân tích ý kiến theo khía cạnh trên phản hồi sinh viên đạt kết quả thế nào so với các mô hình khác?",
-    "ground_truth": "BiLSTM-CNN đạt F1 78,93% cho phát hiện khía cạnh và 73,78% cho phát hiện khía cạnh kèm cảm xúc, cao hơn CNN (76,11% và 72,52%), LSTM (75,50% và 71,25%), SVM (75,21% và 69,04%), NN và NB (59,69% và 53,49%). Mô hình làm tốt các khía cạnh nhiều dữ liệu như Hành vi (84,10%) nhưng kém ở khía cạnh ít dữ liệu như Chương trình học (42,86%).",
+    "ground_truth": "BiLSTM-CNN đạt F1 78,93% cho phát hiện khía cạnh và 73,78% cho phát hiện khía cạnh kèm cảm xúc, cao hơn CNN (76,11% và 72,52%), LSTM (75,50% và 71,25%) và SVM (75,21% và 69,04%). Với NB, F1 lần lượt là 59,69% và 53,49%; với NN, F1 lần lượt là 71,88% và 64,01%. Mô hình làm tốt các khía cạnh nhiều dữ liệu như Hành vi (84,10%) nhưng kém ở khía cạnh ít dữ liệu như Chương trình học (42,86%).",
     "type": "single-hop",
     "sources": [
       "cx09_tnu_5101.pdf#7"

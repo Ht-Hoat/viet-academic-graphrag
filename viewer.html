@@ -1,0 +1,54 @@
+﻿<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tra cứu đồ thị học thuật</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#162f42;font:15px/1.5 "Segoe UI",sans-serif}main{max-width:1530px;margin:auto;padding:22px}header,.bar,#legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1,h2,p{margin:0 0 8px}h1{font-size:26px;letter-spacing:-.7px}h2{font-size:19px}small,.muted{color:#50667a}button,input,select{font:inherit;border:1px solid #c6d5df;background:white;color:inherit;border-radius:8px;padding:8px 12px;cursor:pointer}input{cursor:text;width:100%}button:hover,button.active{background:#e0f2f1;border-color:#13847c}#warn{padding:10px 15px;background:#fff2cf;color:#77480a;border-radius:8px;margin:14px 0}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr);gap:14px}section,aside{background:white;border:1px solid #d9e3e9;padding:16px;border-radius:14px;min-width:0}aside{overflow-wrap:anywhere}#search{position:relative;width:min(430px,100%)}#hits{position:absolute;top:100%;width:100%;z-index:3;max-height:350px;overflow:auto;background:white;box-shadow:0 10px 30px #10203022}#hits button,#relations button{display:block;text-align:left;width:100%;margin:2px 0;overflow-wrap:anywhere}#legend{font-size:12px;gap:8px}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}svg{width:100%;display:block}svg text{font-size:14px;font-weight:600;fill:#163349;paint-order:stroke;stroke:white;stroke-width:4;pointer-events:none}g{cursor:pointer}.edge:hover .line,.chosen .line{stroke:#e17625;stroke-width:4}.node:hover circle{stroke:#153d59;stroke-width:3}#relations{max-height:180px;overflow:auto}#proof{max-height:430px;overflow:auto;white-space:pre-wrap;background:#f5f8fa;padding:14px;border-radius:9px;margin-top:10px}#pages{width:100%;margin-top:8px}#detail{border-top:1px solid #d7e1e7;margin-top:15px;padding-top:13px}#title{overflow-wrap:anywhere}.bar{margin-bottom:12px}@media(max-width:940px){.grid{grid-template-columns:1fr}main{padding:10px}section,aside{padding:10px}svg text{font-size:16px}}
+</style>
+<main><header><div><h1>Đồ thị học thuật tiếng Việt</h1><div class="muted">Sau hợp nhất · 6.519 thực thể · 8.425 quan hệ</div></div>
+<div id="search"><input id="query" aria-label="Tìm thực thể" placeholder="Tìm tên hoặc bí danh, ví dụ SVM" autocomplete="off"><div id="hits"></div></div></header>
+<div id="warn"><b>Quan hệ chưa được kiểm chứng.</b> Đoạn nguồn thuộc cùng đơn vị trích xuất, có thể không chứa đủ bằng chứng cho quan hệ.</div>
+<div class="grid"><section><div class="bar"><button id="back">← Quay lại</button><select id="depth" aria-label="Số bước"><option value="1">1 bước</option><option value="2">2 bước</option></select><button id="reset">Về PhoBERT</button></div>
+<h2 id="title"></h2><div id="status" class="muted"></div>
+<svg viewBox="0 0 800 610" id="map" aria-label="Lân cận thực thể"></svg><div id="legend"></div>
+<p class="muted">Bấm nút để đổi tâm, bấm cạnh để xem nguồn. Đường nối biểu diễn lân cận hai chiều. Mũi tên trong danh sách cho biết chiều gốc.</p></section>
+<aside><h2>Quan hệ trên hình</h2><div id="relations"></div><div id="detail"><h2 id="triple"></h2><div id="weight"></div><select id="pages" aria-label="Đoạn nguồn"></select><div id="proof"></div></div></aside></div></main>
+<script>
+const [N,E,C]=/*DATA*/;
+const $=id=>document.getElementById(id), set=(id,s)=>$(id).textContent=s;
+const colors={METHOD:'#1976aa',CONCEPT:'#8b55c4',TASK:'#007a63',PAPER:'#be5924',PERSON:'#b03c75',ORG:'#626a20',DATASET:'#00899b',TOOL:'#4759bd',METRIC:'#975012'};
+const adj=N.map(()=>new Map()), norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').trim();
+const names=N.map(([key,name,t,aliases])=>[key,name,...aliases].map(norm));
+E.forEach(([a,b],i)=>{for(const [x,y] of [[a,b],[b,a]]){if(!adj[x].has(y))adj[x].set(y,[]);adj[x].get(y).push(i)}});
+const weight=ids=>ids.reduce((s,i)=>s+E[i][3],0);
+const neighbors=x=>[...adj[x]].sort((a,b)=>weight(b[1])-weight(a[1])||a[0]-b[0]);
+const home=N.findIndex(n=>n[0]==='phobert'), trail=[];
+let center=home,selected=[],visible=[];
+function btn(parent,text,fn){let b=document.createElement('button');b.textContent=text;b.onclick=fn;$(parent).append(b);return b}
+function go(x){if(x!==center)trail.push(center);center=x;$('query').value='';$('hits').replaceChildren();draw()}
+$('query').oninput=()=>{let s=norm($('query').value);$('hits').replaceChildren();if(!s)return;
+let found=names.map((a,i)=>[i,Math.min(...a.map(v=>v===s?0:v.startsWith(s)?1:v.includes(s)?2:3))]).filter(x=>x[1]<3).sort((a,b)=>a[1]-b[1]||adj[b[0]].size-adj[a[0]].size);
+for(let [i] of found.slice(0,30))btn('hits',N[i][1]+' · '+N[i][2]+' · '+adj[i].size,()=>go(i));
+if(!found.length)set('hits','Không tìm thấy thực thể')};
+$('query').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click();if(e.key==='Escape')$('hits').replaceChildren()};
+$('back').onclick=()=>{center=trail.pop()??home;draw()};$('reset').onclick=()=>go(home);$('depth').onchange=draw;
+function svg(tag,attrs,parent=$('map'),text=''){let el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(let [k,v] of Object.entries(attrs))el.setAttribute(k,v);el.textContent=text;parent.append(el);return el}
+const triple=i=>N[E[i][0]][1]+' → '+E[i][2].replaceAll('_',' ')+' → '+N[E[i][1]][1];
+function show(i){selected=E[i][4];set('triple',triple(i));set('weight','Trọng số '+E[i][3]+' · '+selected.length+' đoạn nguồn');
+$('pages').replaceChildren(...selected.map((id,j)=>new Option((j+1)+'. '+C[id][0]+' · trang '+C[id][1],id)));$('pages').onchange();
+for(let b of $('relations').children)b.classList.toggle('active',+b.dataset.id===i);
+for(let g of document.querySelectorAll('.edge'))g.classList.toggle('chosen',g.dataset.id==i)}
+$('pages').onchange=()=>{const id=$('pages').value,[doc,page,text]=C[id];set('proof',doc+' · trang '+page+'\n'+id+'\n\n'+text);$('proof').scrollTop=0};
+function draw(){
+for(let id of ['map','relations','legend'])$(id).replaceChildren();$('back').disabled=!trail.length;
+const two=$('depth').value==='2',near=neighbors(center),first=near.slice(0,two?6:12),pos=new Map([[center,[400,295]]]),links=[];
+function point(a,rx,ry){return [400+rx*Math.cos(a),295+ry*Math.sin(a)]}
+first.forEach(([n,ids],j)=>{pos.set(n,point(j*2*Math.PI/first.length,two?154:296,two?127:244));links.push([center,n,ids])});
+if(two)first.forEach(([n],j)=>{const kids=neighbors(n).filter(([x])=>!pos.has(x)&&!adj[center].has(x)).slice(0,2);kids.forEach(([x,ids],k)=>{pos.set(x,point(j*2*Math.PI/first.length+(k-(kids.length-1)/2)*.52,296,254));links.push([n,x,ids])})});
+set('title',N[center][1]+' · '+N[center][2]);set('status',first.length+'/'+near.length+' láng giềng trực tiếp · '+pos.size+' nút · ưu tiên tổng trọng số cao');
+visible=[];for(let [a,b,ids] of links){let [x1,y1]=pos.get(a),[x2,y2]=pos.get(b);
+ids.forEach((id,j)=>{visible.push(id);let g=svg('g',{class:'edge','data-id':id}),off=(j-(ids.length-1)/2)*23,d='M'+x1+' '+y1+' Q'+((x1+x2)/2-off*(y2-y1)/150)+' '+((y1+y2)/2+off*(x2-x1)/150)+' '+x2+' '+y2;
+svg('title',{},g,triple(id));svg('path',{d,fill:'none',stroke:'transparent','stroke-width':14},g);svg('path',{d,fill:'none',stroke:'#94aebf','stroke-width':2,class:'line'},g);g.onclick=()=>show(id);btn('relations',triple(id),()=>show(id)).dataset.id=id})}
+for(let [i,[x,y]] of pos){const g=svg('g',{class:'node'}),name=N[i][1];svg('title',{},g,name+' · '+N[i][2]);svg('circle',{cx:x,cy:y,r:i===center?17:10,fill:colors[N[i][2]],stroke:'white','stroke-width':2},g);svg('text',{x,y:y+32,'text-anchor':'middle'},g,name.length>18?name.slice(0,16)+'…':name);g.onclick=()=>go(i)}
+for(let type of new Set([...pos.keys()].map(i=>N[i][2]))){let el=document.createElement('span'),dot=document.createElement('i');dot.style.background=colors[type];el.append(dot,type);$('legend').append(el)}
+$('detail').hidden=!visible.length;$('relations').scrollTop=0;if(visible.length)show(visible[0]);else set('relations','Nút cô lập, không có cạnh.')}
+draw();
+</script></html>
