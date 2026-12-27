@@ -98,7 +98,8 @@ HEADER_FOOTER_RATIO = _float("HEADER_FOOTER_RATIO", 0.5)  # dòng đầu/cuối 
 CUT_REFERENCES = _bool("CUT_REFERENCES", True)    # bỏ phần "Tài liệu tham khảo" ở cuối bài
 
 # ===== Truy hồi =====
-TOP_K_FINAL = _int("TOP_K_FINAL", 5)              # số chunk cuối cùng đưa cho LLM (giống nhau ở cả 3 pipeline)
+TOP_K_NAIVE = _int("TOP_K_NAIVE", 30)            # chỉ Naive RAG
+TOP_K_FINAL = _int("TOP_K_FINAL", 5)              # Re-ranking và phần vector của GraphRAG Local
 TOP_K_RETRIEVE = _int("TOP_K_RETRIEVE", 50)       # số ứng viên lấy từ vector search cho bước re-ranking
 
 # ===== Re-ranking =====

@@ -53,7 +53,8 @@ class PoolRerankRAG(Pipeline):
             return {"chunks": hits, "graph_ids": [], "paths": [], "seeds": []}
         kept = hits[:size - extra]
         ids, texts = {c.id for c in kept}, {c.text for c in kept}
-        seeds, paths = self.graph.find_paths(question, self.graph.analyze(question)["entities"])
+        analysis = self.graph.analyze(question)
+        seeds, paths = self.graph.find_paths(question, analysis["entities"])
         added = []
         # Lấy dư vì nhiều đoạn từ đồ thị đã có sẵn trong phần vector
         for chunk in self.graph._graph_chunks(paths, [s["key"] for s in seeds], limit=size) if seeds else []:
@@ -64,7 +65,8 @@ class PoolRerankRAG(Pipeline):
                 texts.add(chunk.text)
                 added.append(chunk)
         fill = [c for c in hits[len(kept):] if c.id not in ids and c.text not in texts][:size - len(kept) - len(added)]
-        return {"chunks": kept + added + fill, "graph_ids": [c.id for c in added], "paths": paths, "seeds": seeds}
+        return {"chunks": kept + added + fill, "analysis_fallback": analysis["analysis_fallback"],
+                 "graph_ids": [c.id for c in added], "paths": paths, "seeds": seeds}
 
     def _best(self, question: str, items: list, texts: list[str]) -> list:
         scores = self.reranker.score(question, texts)
@@ -89,7 +91,8 @@ class PoolRerankRAG(Pipeline):
             if facts:
                 chunks = chunks[:-1]
         used = {c.id for c in chunks}
-        return {"chunks": chunks, "facts": facts, "facts_last": True, "candidates": len(candidates),
+        extra = {"analysis_fallback": pool["analysis_fallback"]} if self.graph is not None else {}
+        return {**extra, "chunks": chunks, "facts": facts, "facts_last": True, "candidates": len(candidates),
                 "graph_candidates": len(pool["graph_ids"]),
                 "graph_chunks_used": sum(cid in used for cid in pool["graph_ids"]),
                 "seed_entities": [s["name"] for s in pool["seeds"]], "graph_paths": facts,

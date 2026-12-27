@@ -8,6 +8,8 @@
 Ngoài khởi tạo model, file này lo: thử lại khi lỗi (VD 429), giãn nhịp theo giới hạn request/phút,
 và đọc JSON từ output của LLM.
 """
+from contextlib import contextmanager
+from contextvars import ContextVar
 import json
 import os
 import re
@@ -94,7 +96,7 @@ def _create(provider: str, model: str, temperature: float, key: str):
         raise LLMNotConfigured(f"Chưa cài thư viện cho provider '{provider}': pip install {package}") from exc
     if provider == "openai" and fixed_temperature(model):
         temperature = 1  # không có chế độ temperature=0 → trích xuất/chấm điểm kém ổn định hơn giữa các lần chạy
-    kwargs = {"model": model, "temperature": temperature, key_param: key}
+    kwargs = {"model": model, "temperature": temperature, key_param: key, "timeout": 60}
     if provider == "openai" and config.LLM_BASE_URL:
         kwargs["base_url"] = config.LLM_BASE_URL
     return getattr(module, class_name)(**kwargs)
@@ -126,6 +128,45 @@ def _content_text(response) -> str:
     return content if isinstance(content, str) else str(content)
 
 
+_usage = ContextVar("llm_usage", default=None)
+
+
+@contextmanager
+def capture_usage():
+    """Collect only calls made in this row, including parallel map calls."""
+    calls = []
+    token = _usage.set(calls)
+    try:
+        yield calls
+    finally:
+        _usage.reset(token)
+
+
+def _record_usage(response):
+    calls = _usage.get()
+    if calls is None:
+        return
+    metadata = getattr(response, "response_metadata", None) or {}
+    usage = (getattr(response, "usage_metadata", None) or metadata.get("token_usage")
+             or metadata.get("usage") or metadata.get("usage_metadata"))
+    if not isinstance(usage, dict):
+        return
+    counts = {}
+    for field, aliases in {
+        "input_tokens": ("input_tokens", "prompt_tokens", "prompt_token_count"),
+        "output_tokens": ("output_tokens", "completion_tokens", "candidates_token_count"),
+        "total_tokens": ("total_tokens", "total_token_count"),
+    }.items():
+        for alias in aliases:
+            if isinstance(usage.get(alias), int):
+                counts[field] = usage[alias]
+                break
+    if counts:
+        if "input_tokens" in counts and "output_tokens" in counts:
+            counts.setdefault("total_tokens", counts["input_tokens"] + counts["output_tokens"])
+        calls.append(counts)
+
+
 def call_llm(llm, prompt: str, retries: int | None = None, backoff: float = 2.0, throttle: bool = False) -> str:
     """Gọi LLM và trả về text. Lỗi (VD 429 vượt giới hạn) thì chờ backoff × 2^lần_thử rồi thử lại.
 
@@ -137,7 +178,9 @@ def call_llm(llm, prompt: str, retries: int | None = None, backoff: float = 2.0,
         if throttle:
             _wait_for_rate_limit(config.LLM_REQUESTS_PER_MINUTE)
         try:
-            return _content_text(llm.invoke(prompt))
+            response = llm.invoke(prompt)
+            _record_usage(response)
+            return _content_text(response)
         except Exception:
             if attempt == retries:
                 raise

@@ -1,6 +1,6 @@
 """Phần dùng chung của 3 pipeline: prompt sinh câu trả lời, ghép ngữ cảnh và định dạng kết quả.
 
-Cả 3 pipeline dùng CÙNG prompt, CÙNG LLM, CÙNG số chunk cuối (TOP_K_FINAL) — chỉ khâu truy hồi khác nhau.
+Cả 3 pipeline dùng CÙNG prompt, CÙNG LLM. Số đoạn tùy phương pháp truy hồi.
 Mọi pipeline trả về cùng một dạng dict để phần đánh giá (RAGAS) và giao diện dùng chung được:
 
     {"method", "question", "answer", "contexts", "sources", "chunks", "latency", "timings", ...}

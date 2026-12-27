@@ -47,3 +47,22 @@ def test_tong_hop_co_trong_so_va_bo_cau_thieu_diem():
     assert result["table"]["M1"]["all"] == 0.625 and result["table"]["M2"]["all"] == 0.375
     c = compare(grades, result, "M1", "M2", rounds=200)
     assert c["diff"] == 0.25 and (c["win"], c["lose"]) == (1, 0)
+
+
+def test_blind_cluster_labels(tmp_path):
+    rows = _rows()
+    rows[0]["answer"] += " [C123]"
+    report = make_files(rows, tmp_path, graders=2, overlap=1)
+    for path, n, lines in report:
+        assert lines == 2 * n
+        assert "[C123]" not in str(list(load_workbook(path)["Chấm điểm"].values))
+    assert rows[0]["answer"].endswith("[C123]")
+
+
+def test_linear_kappa():
+    from src.evaluation.team_grading import weighted_kappa
+
+    assert weighted_kappa([]) is None
+    assert weighted_kappa([(1, 1)]) is None
+    assert weighted_kappa([(0, 0), (1, 1)]) == 1
+    assert weighted_kappa([(0, 0), (1, 0.5)]) == 0.5

@@ -12,6 +12,7 @@ import hashlib
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from itertools import chain, combinations, zip_longest
 from pathlib import Path
 
@@ -305,7 +306,7 @@ class GraphRAG(Pipeline):
 
     def _analyze(self, question: str) -> dict:
         """Gộp phân loại LOCAL/GLOBAL và trích thực thể vào 1 lượt gọi LLM; lỗi thì quay về luật từ khoá."""
-        fallback = {"type": heuristic_type(question), "entities": []}
+        fallback = {"type": heuristic_type(question), "entities": [], "analysis_fallback": True}
         if self.llm is None:
             return fallback
         try:
@@ -316,7 +317,8 @@ class GraphRAG(Pipeline):
             return fallback
         kind = str(parsed.get("type", "")).upper()
         raw_entities = parsed.get("entities") if isinstance(parsed.get("entities"), list) else []
-        return {"type": kind if kind in ("LOCAL", "GLOBAL") else fallback["type"],
+        return {"analysis_fallback": kind not in ("LOCAL", "GLOBAL"),
+                "type": kind if kind in ("LOCAL", "GLOBAL") else fallback["type"],
                 "entities": [e for e in raw_entities if isinstance(e, str) and e.strip()]}
 
     # ===== Local search =====
@@ -412,7 +414,9 @@ class GraphRAG(Pipeline):
             return {"answer": answer, "score": score} if answer and score >= config.GLOBAL_MIN_SCORE else None
 
         with ThreadPoolExecutor(max_workers=max(1, len(communities))) as pool:
-            results = list(pool.map(ask, communities))
+            # Each thread needs its own context sharing the row's usage collector.
+            futures = [pool.submit(copy_context().run, ask, c) for c in communities]
+            results = [future.result() for future in futures]
         if len(failures) == len(communities):
             raise RuntimeError("Global search: mọi lượt gọi LLM ở bước map đều lỗi") from failures[-1]
         return sorted([(c, r) for c, r in zip(communities, results) if r], key=lambda item: -item[1]["score"])
@@ -457,6 +461,7 @@ class GraphRAG(Pipeline):
         if analysis["type"] == "GLOBAL":
             result = self._global_search(question, generate, timings, start)
             if result is not None:
+                result["analysis_fallback"] = analysis["analysis_fallback"]
                 return result
 
         retrieved = self.retrieve(question, analysis["entities"])
@@ -467,7 +472,8 @@ class GraphRAG(Pipeline):
             t = time.perf_counter()
             answer = self.complete(answer_prompt(question, chunks, facts))
             timings["generate"] = time.perf_counter() - t
-        result = self.make_result(question, answer, chunks, facts, timings, start, **retrieved)
+        result = self.make_result(question, answer, chunks, facts, timings, start,
+                                  analysis_fallback=analysis["analysis_fallback"], **retrieved)
         if facts:
             result["sources"].append(f"Đồ thị tri thức: {len(facts)} đường quan hệ")
         return result

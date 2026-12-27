@@ -24,7 +24,7 @@ LLM_API_KEY=<key>
 Kiểm tra: `python -m src.cli stats` in ra dòng `LLM: <provider> / <model>`.
 
 **Khi thầy hỏi "dùng LLM gì, vì sao?"** — LLM chỉ dùng ở 3 chỗ: trích xuất đồ thị, sinh câu trả lời, RAGAS chấm
-điểm. Ba pipeline dùng cùng một LLM để sinh câu trả lời nên so sánh công bằng. Embedding, vector search,
+điểm. Ba pipeline dùng cùng một LLM để sinh câu trả lời nhưng khác ngân sách ngữ cảnh. Embedding, vector search,
 re-ranking, đồ thị đều chạy trên máy.
 
 ---
@@ -157,7 +157,7 @@ nhãn (trừ khi thêm `--force`).
 
 ---
 
-## 4. GraphRAG trả lời thế nào (`src/pipelines/graph_rag.py`)
+## 4. GraphRAG rút gọn trả lời thế nào (`src/pipelines/graph_rag.py`)
 
 1. **Phân tích câu hỏi** (1 lượt LLM): LOCAL hay GLOBAL + các thực thể được nhắc tới. LLM lỗi → luật từ khoá
    ("tổng quan", "xu hướng", "chủ đề chính" → GLOBAL).
@@ -168,8 +168,7 @@ nhãn (trừ khi thêm `--force`).
 4. **Xếp hạng đường đi** — cộng điểm cho: đường nối ≥ 2 thực thể của câu hỏi; đường chạm loại thực thể được hỏi
    ("tổ chức **nào**" → ORG); đường đi qua loại quan hệ mà động từ trong câu hỏi gợi ý ("phát triển" → đề_xuất,
    "dựa trên" → sử_dụng); đường ngắn; cạnh xuất hiện nhiều lần.
-5. **Ngữ cảnh** = 15 đường quan hệ viết thành câu + chunk bằng chứng của các cạnh + top-5 chunk vector (như Naive
-   RAG), bỏ trùng.
+5. **Ngữ cảnh** = 15 đường quan hệ viết thành câu + chunk bằng chứng của các cạnh + top-5 chunk vector, bỏ trùng.
 6. **Global**: chọn 5 cụm gần câu hỏi nhất → mỗi cụm cho một ý trả lời kèm điểm 0–100 (map, chạy song song) → bỏ ý
    dưới 20 điểm → gộp (reduce). Không cụm nào đạt thì quay về Local.
 
@@ -199,43 +198,44 @@ Sao chép định dạng từ `data/eval/sample_questions.json`:
 
 - `type`: `single-hop` (đáp án nằm ở 1 đoạn), `multi-hop` (phải nối ≥ 2 mẩu thông tin, thường ở 2 tài liệu khác
   nhau), `global` (tổng quan cả kho).
-- `sources`: file và trang chứa đáp án (`#trang`, bỏ trống trang nếu không chắc) — để đo "Đúng nguồn".
+- `sources`: file và trang chứa đáp án (`#trang`, bỏ trống trang nếu không chắc) — để đo "Có ít nhất một nguồn đúng".
 - `evidence`: cụm từ phải có trong ngữ cảnh truy hồi — để đo "Có bằng chứng".
 - Gợi ý tỉ lệ cho 60 câu: ~25 single-hop, ~25 multi-hop, ~10 global.
 - Quy tắc viết: đáp án phải tra được trong tài liệu (ghi trang), câu multi-hop phải thật sự cần 2 bước, các thành
   viên kiểm tra chéo câu của nhau. Lệnh `evaluate` báo lỗi rõ ràng nếu file sai định dạng.
 
-**Bộ hiện có (bản nháp do AI soạn, cần người rà soát trước khi dùng cho báo cáo)**: 100 câu từ 28 tài liệu —
-58 single-hop (`s001`–`s058`, mỗi tài liệu 2–3 câu), 29 multi-hop (`m001`–`m029`, nối qua tác giả, công cụ, bộ dữ
-liệu chung) và 13 global (`g001`–`g013`). Số trang trong `sources` là thứ tự trang trong file PDF (đúng như
+**Bộ chính gồm 130 câu từ 28 tài liệu**, gồm 58 single-hop, 59 multi-hop và 13 global.
+Số trang trong `sources` là thứ tự trang trong file PDF (đúng như
 `data/processed/pages.jsonl`), không phải số in trên trang. Mọi chuỗi `evidence` đã được đối chiếu là có trong
 trang được dẫn. `data/eval/questions_reserve.json` chứa 24 câu single-hop dự phòng (`r001`–`r024`) để thay thế
 khi loại câu.
 
 ---
+## 6. Đánh giá
 
+Kết quả chính ở `results/bo_130/`. Bốn thành viên chấm tay theo hình thức chấm mù trên mẫu 74 câu, có 73 câu đủ điểm. Chủ dự án xác nhận chấm tay, không dùng AI. Xem mục 5.4 của báo cáo. Tác tử AI chấm thử bộ 100 câu cũ để đối chiếu. Các lệnh sau minh họa một lượt chạy riêng, hãy dùng thư mục mới để tránh ghi đè.
 ## 6. Đánh giá — `evaluate`, chấm tay, `summarize`
 
 ```bash
-python -m src.cli evaluate --retrieval-only --limit 10   # thử nhanh, không tốn quota
-python -m src.cli evaluate                               # sinh câu trả lời cho cả bộ câu hỏi
-python -m src.cli summarize --ragas                      # chấm RAGAS cho answers.jsonl đã có (tốn quota)
+python -m src.cli --results-dir results/thu_nhanh evaluate --retrieval-only --limit 10   # thử nhanh, không tốn quota
+python -m src.cli --results-dir results/lan_moi evaluate                               # sinh câu trả lời cho cả bộ câu hỏi
+python -m src.cli --results-dir results/lan_moi summarize --ragas                      # chấm RAGAS cho answers.jsonl đã có (tốn quota)
 ```
 
-Kết quả ở `results/`: `answers.jsonl` (từng câu × từng phương pháp), `summary.md` (bảng dán vào báo cáo),
+Kết quả ở `results/lan_moi/`: `answers.jsonl` (từng câu × từng phương pháp), `summary.md` (bảng dán vào báo cáo),
 `manual_grading.csv` (để chấm tay). Có thể chạy `evaluate --ragas` để làm cả hai bước một lần.
 
 Chạy lại một phần mà không ghi đè kết quả chính: `--ids g001,g002` chỉ chạy các câu đó, `--methods graph` chỉ
 chạy một phương pháp, đặt `--results-dir` (đứng trước tên lệnh) sang thư mục khác, VD
 `python -m src.cli --results-dir results/thu_nghiem evaluate --ids g001,g002 --methods graph --ragas`.
 
-### Chấm tay
+### Chấm tay cho một lượt chạy riêng
 
 ```bash
-python -m src.cli grade-blind    # tạo results/cham_tay/cham_ABC.csv (để chấm) + khoa_ABC.csv (khoá, đừng mở)
-python -m src.cli grade-blind --grader lan --sample 30   # file trống cham_ABC_lan.csv cho người chấm thứ hai
-python -m src.cli grade-merge    # chấm xong: đổi A/B/C về tên phương pháp, ghi vào results/manual_grading.csv
-python -m src.cli summarize      # bảng tổng hợp có thêm cột "Chấm tay"
+python -m src.cli --results-dir results/lan_moi grade-blind    # tạo results/lan_moi/cham_tay/cham_ABC.csv (để chấm) + khoa_ABC.csv (khoá, đừng mở)
+python -m src.cli --results-dir results/lan_moi grade-blind --grader lan --sample 30   # file trống cham_ABC_lan.csv cho người chấm thứ hai
+python -m src.cli --results-dir results/lan_moi grade-merge    # chấm xong: đổi A/B/C về tên phương pháp, ghi vào results/lan_moi/manual_grading.csv
+python -m src.cli --results-dir results/lan_moi summarize      # bảng tổng hợp có thêm cột "Chấm tay"
 ```
 
 Trong `cham_ABC.csv`, tên phương pháp được thay bằng A/B/C và thứ tự xáo riêng cho từng câu hỏi, để người chấm không
@@ -279,7 +279,7 @@ trước khi ghi đè. Thí nghiệm mới nên chạy vào thư mục riêng: `
 
 | Chỉ số | Ý nghĩa | Ai chấm |
 |---|---|---|
-| Đúng nguồn | chunk truy hồi có đến từ đúng tài liệu/trang chứa đáp án | tự động |
+| Có ít nhất một nguồn đúng | ít nhất một tài liệu/trang truy hồi khớp nguồn tham chiếu | tự động |
 | Có bằng chứng | tỉ lệ cụm từ `evidence` có trong ngữ cảnh | tự động |
 | Faithfulness | các ý trong câu trả lời có được ngữ cảnh ủng hộ (chống bịa) | RAGAS (LLM) |
 | Answer relevancy | câu trả lời có đúng trọng tâm câu hỏi | RAGAS (LLM) |
@@ -325,7 +325,7 @@ Màu, kiểu chữ và việc tắt tự tải lại khi sửa code nằm ở `.
 - Tab **Đồ thị tri thức**: tìm một thực thể để xem các quan hệ quanh nó (1 hoặc 2 bước), hoặc chọn một cụm Leiden
   để đọc tóm tắt và xem hình.
 - Tab **Kết quả đánh giá**: bảng chỉ số, biểu đồ theo loại câu hỏi (từ `results/summary.json`) và xem lại từng câu
-  hỏi cùng điểm chấm tay (từ `results/answers.jsonl` và `results/manual_grading.csv`). Không gọi API.
+  hỏi trong `results/answers.jsonl`. Điểm của bộ 100 câu cũ trong `results/manual_grading.csv` là điểm tác tử AI chấm thử. Không gọi API.
 - Tab **Hướng dẫn**: giải thích cách dùng và trạng thái hệ thống, kể cả khi Windows chặn PyTorch.
 
 Quay sẵn video demo phòng khi mạng / API lỗi lúc trình bày.
@@ -337,7 +337,8 @@ Quay sẵn video demo phòng khi mạng / API lỗi lúc trình bày.
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
 | `CHUNK_SIZE` / `CHUNK_OVERLAP` | 512 / 50 | kích thước chunk (ký tự) |
-| `TOP_K_FINAL` | 5 | số chunk đưa cho LLM ở cả 3 pipeline |
+| `TOP_K_NAIVE` | 30 | số đoạn của riêng Naive RAG (đặt 5 để tái lập cấu hình cũ) |
+| `TOP_K_FINAL` | 5 | số đoạn sau Re-ranking và số đoạn vector của GraphRAG Local |
 | `TOP_K_RETRIEVE` | 50 | số ứng viên cho re-ranking |
 | `EXTRACT_UNIT_CHARS` | 1500 | độ dài đoạn mỗi lượt trích xuất |
 | `GRAPH_HOPS` | 2 | số bước mở rộng trên đồ thị |

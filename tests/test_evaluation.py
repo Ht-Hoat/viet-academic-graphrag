@@ -160,3 +160,18 @@ def test_import_duoc_ragas_sau_khi_va():
     from src.evaluation.ragas_eval import _metrics
 
     assert set(_metrics()) == {"faithfulness", "answer_relevancy", "context_precision", "context_recall"}
+
+
+def test_two_sources():
+    from src.evaluation.metrics import source_metrics
+
+    refs = [("a", 2), ("b", None)]
+    chunks = [{"source": "a", "page": 1}, {"source": "b", "page": 4}]
+    partial = source_metrics({"chunks": chunks}, refs)
+    assert partial == dict(source_hit=1, source_recall=0.5, all_sources_hit=0)
+    chunks.append({"source": "a", "page": 2})
+    full = source_metrics({"chunks": chunks}, refs)
+    assert full == dict(source_hit=1, source_recall=1, all_sources_hit=1)
+    summary = summarize([dict(method="M", question_id=i, **s) for i, s in enumerate([partial, full])])
+    assert summary[0]["source_recall"] == 0.75 and summary[0]["all_sources_hit"] == 0.5
+    assert "Có ít nhất một nguồn" in to_markdown(summary)

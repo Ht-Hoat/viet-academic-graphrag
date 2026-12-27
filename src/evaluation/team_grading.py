@@ -7,6 +7,7 @@ Khoá đổi nhãn về tên phương pháp nằm ở khoa/khoa.json — ngườ
 """
 import json
 import random
+import re
 import string
 from collections import Counter
 from itertools import combinations
@@ -51,6 +52,8 @@ def make_files(rows: list[dict], directory, graders: int = 4, overlap: int = 4, 
         raise FileExistsError(f"{folder} đã có file chấm — không ghi đè để khỏi mất điểm đang chấm")
     by_question = {}
     for row in rows:
+        answer = re.sub(r"\[C\d+\]", "", row.get("answer") or "")
+        row = {**row, "answer": re.sub(r" +([.,!?])", r"\1", answer).strip()}
         by_question.setdefault(row["question_id"], []).append(row)
     key, shown = {}, {}
     for qid, items in by_question.items():
@@ -100,6 +103,15 @@ def make_files(rows: list[dict], directory, graders: int = 4, overlap: int = 4, 
     return report
 
 
+def weighted_kappa(pairs: list[tuple]) -> float | None:
+    """Cohen κ tuyến tính trên thang 0, 0.5, 1, gộp các cặp như κ thường."""
+    left = Counter(a for a, _ in pairs)
+    right = Counter(b for _, b in pairs)
+    expected = sum(abs(a - b) * n * m for a, n in left.items() for b, m in right.items())
+    observed = sum(abs(a - b) for a, b in pairs)
+    return round(1 - observed * len(pairs) / expected, 3) if expected else None
+
+
 def merge_files(directory) -> dict:
     """Đọc các file đã chấm → điểm theo (câu, phương pháp). Chỗ hai người chấm lệch thì lấy trung bình và liệt kê ở "conflicts"."""
     from openpyxl import load_workbook
@@ -128,7 +140,7 @@ def merge_files(directory) -> dict:
             grades[(qid, method)] = sum(by_person.values()) / len(by_person)
     return {"grades": grades, "missing": {k: v for k, v in missing.items() if v}, "bad": bad, "conflicts": conflicts,
             "pairs": len(pairs), "agreement": sum(a == b for a, b in pairs) / len(pairs) if pairs else None,
-            "kappa": _kappa(pairs) if pairs else None}
+            "kappa": _kappa(pairs), "weighted_kappa": weighted_kappa(pairs)}
 
 
 def summarize(grades: dict, groups: dict, types: dict) -> dict:
@@ -192,7 +204,8 @@ def main(directory="results/thi_nghiem/cham_4_nguoi") -> str:
     lines = ["# Kết quả chấm tay của nhóm", "", f"Dòng chưa có điểm: {merged['missing'] or 'không'}"]
     lines += [f"Điểm không hợp lệ: {name} dòng {line}: {value!r}" for name, line, value in merged["bad"]]
     if merged["pairs"]:
-        lines.append(f"Chấm chéo: {merged['pairs']} dòng, trùng nhau {merged['agreement']:.1%}, kappa {merged['kappa']}")
+        lines.append(f"Chấm chéo: {merged['pairs']} dòng, trùng nhau {merged['agreement']:.1%}, kappa {merged['kappa']}, "
+                     f"kappa trọng số tuyến tính {merged['weighted_kappa']}")
     lines += ["", f"Dòng hai người chấm lệch (lấy trung bình): {len(merged['conflicts'])}"]
     lines += [f"- {qid} {label}: " + ", ".join(f"{k}={v:g}" for k, v in people.items())
               for qid, label, people in merged["conflicts"]]

@@ -14,21 +14,26 @@ from src import config
 from src.text import nfc, words
 
 
-def source_hit(result: dict, references: list[tuple[str, int | None]]) -> float | None:
-    if not references:
-        return None
+def source_metrics(result: dict, references: list[tuple[str, int | None]]) -> dict:
+    """Mỗi nguồn (tệp, trang tùy chọn) tính một lần. Global chỉ có nhãn tệp."""
+    refs = set(references)
+    if not refs:
+        return dict(source_hit=None, source_recall=None, all_sources_hit=None)
     chunks = result.get("chunks") or []
-    if not chunks:
-        # Global search trả cụm tri thức thay vì chunk: so với danh sách nguồn của các cụm đã dùng
+    if chunks:
+        retrieved = {(c["source"], c.get("page")) for c in chunks}
+        files = {name for name, _ in retrieved}
+        count = sum((name, page) in retrieved if page is not None else name in files
+                    for name, page in refs)
+    else:
         labels = " ".join(result.get("sources") or [])
-        return 1.0 if any(source in labels for source, _ in references) else 0.0
-    retrieved = {(chunk["source"], chunk.get("page")) for chunk in chunks}
-    retrieved_files = {source for source, _ in retrieved}
-    for source, page in references:
-        matched = (source, page) in retrieved if page is not None else source in retrieved_files
-        if matched:
-            return 1.0
-    return 0.0
+        count = sum(name in labels for name, _ in refs)
+    return dict(source_hit=float(count > 0), source_recall=count / len(refs),
+                all_sources_hit=float(count == len(refs)))
+
+
+def source_hit(result: dict, references: list[tuple[str, int | None]]) -> float | None:
+    return source_metrics(result, references)["source_hit"]
 
 
 def evidence_hit(result: dict, evidence: list[str]) -> float | None:
@@ -78,6 +83,8 @@ def summarize(rows: list[dict], grades: dict | None = None) -> list[dict]:
             "n": len(items),
             "errors": len(items) - len(ok),
             "source_hit": _avg(r.get("source_hit") for r in ok),
+            "source_recall": _avg(r.get("source_recall") for r in ok),
+            "all_sources_hit": _avg(r.get("all_sources_hit") for r in ok),
             "evidence_hit": _avg(r.get("evidence_hit") for r in ok),
             "latency_mean": round(mean(latencies), 3) if latencies else None,
             "latency_median": round(median(latencies), 3) if latencies else None,
@@ -95,7 +102,8 @@ def summarize(rows: list[dict], grades: dict | None = None) -> list[dict]:
 
 
 COLUMNS = [("method", "Phương pháp"), ("type", "Loại câu"), ("n", "Số câu"), ("errors", "Lỗi"),
-           ("source_hit", "Đúng nguồn"), ("evidence_hit", "Có bằng chứng"),
+           ("source_hit", "Có ít nhất một nguồn"), ("source_recall", "Tỷ lệ nguồn tìm được"),
+           ("all_sources_hit", "Đủ mọi nguồn"), ("evidence_hit", "Có bằng chứng"),
            ("answer_f1", "Token-F1"), ("answer_recall", "Recall đáp án"),
            ("faithfulness", "Faithfulness"), ("answer_relevancy", "Answer Rel."),
            ("context_precision", "Ctx Precision"), ("context_recall", "Ctx Recall"),

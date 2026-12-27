@@ -189,6 +189,11 @@ def cmd_evaluate(args):
     from src.evaluation.metrics import to_markdown
     from src.pipelines.factory import build_pipelines
 
+    if config.RESULTS_DIR.resolve() == config.PROJECT_ROOT / "results" and any(
+        (config.RESULTS_DIR / name).exists() for name in ("answers.jsonl", "summary.json", "summary.md")
+    ):
+        raise SystemExit("Đã có kết quả trong results/. Dùng --results-dir <thư_mục_mới> trước evaluate.")
+
     questions = load_questions(args.questions)
     if getattr(args, "ids", None):
         wanted = [i.strip() for i in args.ids.split(",") if i.strip()]

@@ -20,8 +20,9 @@ số nằm ở bài khác.
 chữ thường, ví dụ "bài báo", "mô hình". Chỉ tính từ kho tài liệu, không nhìn bộ câu hỏi.
 
 ## Kết quả
-**6. Vì sao GraphRAG không tốt hơn?** Ba lý do: đồ thị nhiều nhiễu (chỉ 11% quan hệ là đúng); top-50 của vector đã chứa 0,816
-bằng chứng nên đồ thị ít chỗ bổ sung; ngữ cảnh dài làm mô hình khó thấy đoạn đúng.
+**6. Vì sao GraphRAG rút gọn chưa hơn Naive?** Đồ thị có nhiễu và top-50 vector đã chứa phần lớn bằng chứng (0,816). Trong số quan hệ do LLM trích xuất, 11% quan hệ khớp đúng tuyệt đối với bộ nhãn (AI gán, nhóm duyệt). Tỉ lệ này không cho biết bao nhiêu quan hệ đúng về nghĩa. So sánh chính không cùng ngân sách ngữ cảnh. Naive RAG 12 đoạn chưa được chấm câu trả lời. Chỉ có thể so sánh khả năng truy hồi bằng chứng.
+
+Trên các câu multi-hop, theo thứ tự Naive RAG, Re-ranking và GraphRAG rút gọn, tỉ lệ đủ mọi nguồn (khớp đến trang khi có nhãn trang) là 0,017 / 0,220 / 0,052, còn tỉ lệ đủ mọi tệp (bỏ qua trang) là 0,390 / 0,492 / 0,500. Trên toàn bộ câu có nguồn chuẩn, hai chỉ số này của GraphRAG dùng 122/125 câu vì thiếu chi tiết nguồn ở m028, g003 và g009. Riêng multi-hop, GraphRAG dùng 58/59 câu, hai phương pháp còn lại dùng đủ 59 câu.
 
 **7. Vậy GraphRAG vô ích?** Không nói vậy được. Kết luận chỉ đúng với 28 tài liệu và cách dựng đồ thị này. Đồ thị vẫn mang về
 bằng chứng mới ở 5 câu. Kho lớn hơn có thể cho kết quả khác.
@@ -29,7 +30,7 @@ bằng chứng mới ở 5 câu. Kho lớn hơn có thể cho kết quả khác.
 **8. p < 0,001 nghĩa là gì?** Nếu hai hệ thống thật ra ngang nhau thì rất khó gặp chênh lệch lớn cỡ này do may rủi. Còn
 p = 0,41 của GraphRAG so với Naive nghĩa là chưa đủ bằng chứng để nói hai bên khác nhau.
 
-**9. Lọc từ chung có p = 0,088, sao vẫn nói tốt hơn?** Nhóm chỉ nói là "có xu hướng". Muốn chắc cần thêm câu hỏi.
+**9. Có thể quy chênh lệch điểm cho lọc từ chung không?** Không. GraphRAG rút gọn không dùng một cấu hình prompt định tuyến duy nhất. Kết quả chính dùng lại câu trả lời từ đợt 100 câu cũ, còn các câu mới và biến thể lọc từ chung dùng prompt mới. Chênh lệch giữa hai cấu hình không tách được tác động của bộ lọc. Chênh lệch quan sát là +0,055 (p = 0,088).
 
 ## Đánh giá
 **10. Kappa 0,355 thấp, điểm có tin được không?** Đồng thuận chỉ ở mức thấp đến trung bình, nhóm ghi rõ trong hạn chế. Nhưng
@@ -43,7 +44,7 @@ cả 130 câu. Một câu (m040) thiếu điểm nên tính trên 73 câu.
 
 ## Sử dụng AI
 **13. Nhóm dùng AI làm gì?** Trả lời đúng như mục 8 của báo cáo: AI viết code thí nghiệm, soạn 30 câu hỏi, rà lượt đầu, gán
-nháp nhãn đồ thị, soạn nháp báo cáo. Nhóm đề xuất hướng thí nghiệm, kiểm tra câu hỏi, duyệt nhãn và chấm câu trả lời.
+nháp nhãn đồ thị, soạn nháp báo cáo. Tác tử AI chấm thử bộ 100 câu cũ để đối chiếu. Bốn thành viên chấm tay theo hình thức chấm mù cho kết quả chính. Chủ dự án xác nhận chấm tay, không dùng AI.
 
 **14. Thầy yêu cầu chạy thử thì làm gì?** `python -m streamlit run app.py`, hoặc tính lại bảng điểm bằng
 `python -m src.evaluation.team_grading`. Mỗi bạn nên tự chạy thử ít nhất một lần.

@@ -57,7 +57,8 @@ def test_llm_trich_thuc_the_va_sinh_cau_tra_loi(rag):
 
 def test_llm_tra_rac_thi_dung_luat_tu_khoa(rag):
     rag.llm = FakeLLM(default="không phải json")
-    assert rag.analyze("Xu hướng nghiên cứu chính là gì?") == {"type": "GLOBAL", "entities": []}
+    assert rag.analyze("Xu hướng nghiên cứu chính là gì?") == {
+        "type": "GLOBAL", "entities": [], "analysis_fallback": True}
 
 
 def test_global_search_map_reduce(rag):

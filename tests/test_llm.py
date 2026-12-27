@@ -55,7 +55,7 @@ def test_get_llm_cache_theo_model_va_temperature(fake_groq):
     assert get_llm() is get_llm()
     extract = get_llm("model-b", temperature=0)
     assert extract is not get_llm()
-    assert extract.kwargs == {"model": "model-b", "temperature": 0, "api_key": "key-123"}
+    assert extract.kwargs == {"model": "model-b", "temperature": 0, "api_key": "key-123", "timeout": 60}
     assert len(fake_groq) == 2
 
 

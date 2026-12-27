@@ -6,8 +6,8 @@ services:
     image: neo4j:5.26-community  # cần >= 5.23 cho cú pháp CALL (x) { ... }
     container_name: graphrag-neo4j
     ports:
-      - "7474:7474"
-      - "7687:7687"
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
     environment:
       NEO4J_AUTH: ${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-graphrag123}
       NEO4J_server_memory_heap_max__size: 1G

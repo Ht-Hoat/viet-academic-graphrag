@@ -1,5 +1,5 @@
 """Pipeline 2 — RAG + Re-ranking: lấy rộng TOP_K_RETRIEVE ứng viên bằng vector search, cross-encoder chấm lại,
-giữ TOP_K_FINAL chunk tốt nhất rồi mới đưa cho LLM (cùng số chunk với Naive RAG để so sánh công bằng)."""
+giữ TOP_K_FINAL chunk tốt nhất rồi mới đưa cho LLM."""
 import time
 
 from src import config

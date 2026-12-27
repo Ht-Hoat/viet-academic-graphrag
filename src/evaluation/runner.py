@@ -5,15 +5,26 @@ Thư mục kết quả (mặc định results/):
     summary.json / .md   — bảng tổng hợp theo phương pháp × loại câu hỏi (dán .md vào báo cáo)
     manual_grading.csv   — file chấm tay (đúng / một phần / sai) — xem src/evaluation/grading.py
 """
+import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 
 from src import config
-from src.evaluation.metrics import evidence_hit, source_hit, summarize, to_markdown
+from src.llm import capture_usage
+from src.pipelines import base, graph_rag
+from src.evaluation.metrics import evidence_hit, source_metrics, summarize, to_markdown
 
-KEEP_FIELDS = ("answer", "contexts", "sources", "chunks", "latency", "timings", "search_type", "seed_entities",
+KEEP_FIELDS = ("answer", "naive_top_k", "contexts", "sources", "chunks", "latency", "timings", "search_type", "seed_entities",
                "graph_paths", "communities", "initial_ranks", "map_filtered", "candidates", "graph_candidates",
-               "graph_chunks_used")
+               "graph_chunks_used", "analysis_fallback")
+
+
+def prompt_hash() -> str:
+    """Fingerprint templates across methods independently of question and retrieved text."""
+    templates = [graph_rag.ANALYZE_PROMPT, base.ANSWER_PROMPT, base.NOT_FOUND,
+                 graph_rag.MAP_PROMPT, graph_rag.REDUCE_PROMPT]
+    return hashlib.sha256(json.dumps(templates, ensure_ascii=False).encode()).hexdigest()
 
 
 def run_questions(pipelines: dict, questions: list[dict], generate: bool = True, progress: bool = True) -> list[dict]:
@@ -23,17 +34,25 @@ def run_questions(pipelines: dict, questions: list[dict], generate: bool = True,
         from tqdm import tqdm
 
         jobs = tqdm(jobs, desc="Đánh giá", unit="lượt")
+    digest = prompt_hash()
     rows = []
     for question, key, pipeline in jobs:
         row = {"question_id": question["id"], "question": question["question"], "type": question["type"],
-               "ground_truth": question["ground_truth"], "method": pipeline.method, "method_key": key}
+               "ground_truth": question["ground_truth"], "method": pipeline.method, "method_key": key,
+               "prompt_hash": digest}
         try:
-            result = pipeline.query(question["question"], generate=generate)
+            with capture_usage() as calls:
+                result = pipeline.query(question["question"], generate=generate)
             row.update({field: result[field] for field in KEEP_FIELDS if field in result})
-            row["source_hit"] = source_hit(result, question["sources"])
+            row.update(source_metrics(result, question["sources"]))
             row["evidence_hit"] = evidence_hit(result, question["evidence"])
         except Exception as exc:
             row["error"] = f"{type(exc).__name__}: {exc}"
+        if calls:
+            totals = Counter()
+            for usage in calls:
+                totals.update(usage)
+            row["token_usage"] = dict(totals)
         rows.append(row)
     return rows
 

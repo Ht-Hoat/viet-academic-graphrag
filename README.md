@@ -1,14 +1,15 @@
-# Hỏi–đáp tài liệu học thuật tiếng Việt: Naive RAG vs RAG + Re-ranking vs GraphRAG
+# Hỏi–đáp tài liệu học thuật tiếng Việt: Naive RAG vs RAG + Re-ranking vs GraphRAG rút gọn
 
 Đề tài Nhóm 7 — nghiên cứu và so sánh các kỹ thuật RAG nâng cao (GraphRAG) cho hệ thống hỏi–đáp tài liệu học
 thuật tiếng Việt, lĩnh vực **xử lý ngôn ngữ tự nhiên tiếng Việt**.
 
-Ba pipeline dùng **chung** chunk, embedding, LLM và số đoạn ngữ cảnh cuối — chỉ khâu truy hồi khác nhau, để so
-sánh công bằng:
+**Bộ đánh giá chính gồm 130 câu** trong `data/eval/questions.json`. Bốn thành viên chấm tay theo hình thức chấm mù trên mẫu 74 câu, trong đó 73 câu đủ điểm. Chủ dự án xác nhận chấm tay, không dùng AI. Xem [báo cáo, mục 5.4](docs/BAO_CAO.md) để biết cách tính trọng số. Điểm do tác tử AI chấm thử trên 100 câu cũ chỉ dùng để đối chiếu.
+
+Ba phương pháp dùng chung cách chia đoạn, embedding và LLM. Ngân sách ngữ cảnh khác nhau. Naive mặc định lấy 30 đoạn (kết quả lịch sử dùng 5), Re-ranking giữ 5 đoạn, còn GraphRAG rút gọn có thể bổ sung đoạn và quan hệ.
 
 | Pipeline | Truy hồi |
 |---|---|
-| Naive RAG | câu hỏi → embedding → top-5 chunk gần nhất |
+| Naive RAG | câu hỏi → embedding → top-30 chunk gần nhất (`TOP_K_NAIVE=30`) |
 | RAG + Re-ranking | top-50 chunk → cross-encoder chấm lại → giữ top-5 |
 | GraphRAG | Local: thực thể trong câu hỏi → đường quan hệ trên đồ thị tri thức → chunk bằng chứng (+ top-5 vector). Global: tóm tắt các cụm (Leiden) → map-reduce |
 
@@ -46,13 +47,12 @@ python -m src.cli build-graph --limit 20   # chạy thử, đọc kết quả r�
 python -m src.cli build-graph              # có cache: dừng giữa chừng thì chạy lại để làm tiếp
 python -m src.cli communities
 python -m src.cli ask "câu hỏi" --method all
-python -m src.cli evaluate --ragas         # cần data/eval/questions.json (xem mẫu data/eval/sample_questions.json)
-python -m src.cli summarize                # sau khi chấm tay results/manual_grading.csv
+python -m src.cli --results-dir results/lan_moi evaluate --ragas  # chọn thư mục mới cho mỗi lần chạy
 python -m streamlit run app.py
 ```
 
 Chi tiết từng bước, cách viết bộ câu hỏi và giải thích từng thành phần (để bảo vệ): [docs/HUONG_DAN.md](docs/HUONG_DAN.md).
-Khung báo cáo: [docs/BAO_CAO.md](docs/BAO_CAO.md).
+Báo cáo: [docs/BAO_CAO.md](docs/BAO_CAO.md).
 
 ## Cấu trúc
 

@@ -21,9 +21,10 @@ if _args.data_dir:
 
 from src.data.chunker import source_label  # noqa: E402  (import sau khi đặt thư mục dữ liệu)
 from src.pipelines.graph_rag import communities_to_subgraph, paths_to_subgraph  # noqa: E402
-from src.ui import (GRADE_BADGES, METHOD_COLORS, METRICS, QUESTION_TYPE_LABELS, RAGAS_SHORT, TYPE_COLORS,  # noqa: E402
-                    TYPE_LABELS, escape_md, fmt_number, friendly_error, grades_differ, load_answers, load_summary,
-                    metric_rows, question_cases, relation_lines, status, subgraph_to_dot, timing_text, trim_subgraph)
+from src.ui import (EXPERIMENT_ANSWERS_FILE, EXPERIMENT_DIR_NAME, GRADE_BADGES, METHOD_COLORS, METRICS,  # noqa: E402
+                    OFFLINE_REPORT_REL, QUESTION_TYPE_LABELS, RAGAS_SHORT, TYPE_COLORS, TYPE_LABELS, escape_answer,
+                    escape_md, fmt_number, friendly_error, grades_differ, load_experiment_data, metric_rows,
+                    question_cases, relation_lines, status, subgraph_to_dot, timing_text, trim_subgraph)
 
 st.set_page_config(page_title="Hỏi đáp tài liệu học thuật tiếng Việt", page_icon="📚", layout="wide")
 
@@ -34,8 +35,8 @@ EXAMPLES = {  # câu hỏi mẫu → loại câu hỏi
     "Tổng quan các chủ đề chính trong kho tài liệu là gì?": "tổng quan",
 }
 METHOD_NOTES = {
-    "naive": "Tìm 5 đoạn văn gần nghĩa nhất với câu hỏi (mô hình nhúng bge-m3), đưa cho LLM viết câu trả lời.",
-    "rerank": "Lấy 50 đoạn như Naive RAG, dùng bge-reranker chấm lại từng đoạn và giữ 5 đoạn tốt nhất. "
+    "naive": f"Tìm {config.TOP_K_NAIVE} đoạn văn gần nghĩa nhất với câu hỏi (mô hình nhúng bge-m3), đưa cho LLM viết câu trả lời.",
+    "rerank": "Lấy 50 đoạn gần nhất, dùng bge-reranker chấm lại từng đoạn và giữ 5 đoạn tốt nhất. "
               "Chính xác hơn nhưng chậm (khoảng 40–60 giây trên CPU).",
     "graph": "Tìm thực thể trong câu hỏi, đi theo các quan hệ trên đồ thị tri thức, lấy thêm đoạn văn liên quan "
              "(Local). Câu hỏi tổng quan thì đọc tóm tắt các cụm chủ đề (Global).",
@@ -44,7 +45,7 @@ METHOD_NOTES = {
 
 # ===== Nạp dữ liệu (chỉ nạp một lần) =====
 @st.cache_resource(show_spinner="Đang nạp mô hình, vector index và đồ thị — lần đầu mất khoảng 1–2 phút...")
-def get_pipelines(with_llm: bool):
+def get_pipelines(with_llm: bool, naive_top_k: int):
     from src.pipelines.factory import build_pipelines
 
     return build_pipelines("all", llm="auto" if with_llm else None)
@@ -77,12 +78,9 @@ def get_overview() -> dict:
     return overview
 
 
-@st.cache_data(show_spinner="Đang đọc kết quả đánh giá...")
-def get_cases() -> list[dict]:
-    from src.evaluation.grading import load_grades
-
-    path = config.RESULTS_DIR / "manual_grading.csv"
-    return question_cases(load_answers(), load_grades(path) if path.exists() else {})
+@st.cache_data(show_spinner="Đang đọc kết quả đánh giá 130 câu...")
+def get_experiment_data(exp_dir_str: str, questions_path_str: str, offline_report_str: str) -> dict:
+    return load_experiment_data(Path(exp_dir_str), Path(questions_path_str), Path(offline_report_str))
 
 
 @st.cache_resource(show_spinner="Đang kiểm tra thư viện mô hình...")
@@ -123,7 +121,7 @@ def show_result(result: dict):
                 st.badge(f"Tìm kiếm {result['search_type']}", icon=":material/hub:", color="violet")
             st.badge(f"{len(result['sources'])} nguồn", icon=":material/description:", color="blue")
         if result["answer"]:
-            st.markdown(result["answer"])
+            st.markdown(escape_answer(result["answer"]))
         else:
             st.info("Chế độ chỉ truy hồi: chưa sinh câu trả lời. Xem các đoạn văn tìm được ở bên dưới.")
         st.caption("Thời gian: " + timing_text(result["timings"]))
@@ -192,7 +190,7 @@ def ask_tab(state: dict):
         results = {}
         with st.status("Đang chuẩn bị...") as box:
             try:
-                pipelines = get_pipelines(state["llm"])
+                pipelines = get_pipelines(state["llm"], config.TOP_K_NAIVE)
             except Exception as exc:  # noqa: BLE001
                 pipelines, setup_error = {}, friendly_error(exc)
             for key in chosen:
@@ -207,10 +205,10 @@ def ask_tab(state: dict):
             failed = sum("error" in result for result in results.values())
             box.update(label=f"Có lỗi ở {failed}/{len(results)} phương pháp" if failed else "Đã trả lời xong",
                        state="error" if failed else "complete")
-        st.session_state.last = {"question": question, "results": results}
+        st.session_state.last = {"naive_top_k": config.TOP_K_NAIVE, "question": question, "results": results}
 
     last = st.session_state.get("last")
-    if last:
+    if last and last.get("naive_top_k") == config.TOP_K_NAIVE:
         st.markdown(f"#### Kết quả: {escape_md(last['question'])}")
         results = list(last["results"].values())
         errors = {result.get("error") for result in results}
@@ -282,7 +280,7 @@ def community_view():
     with info_col:
         with st.container(border=True):
             st.markdown(f"#### C{cid} · {escape_md(community['title'])}")
-            st.markdown(community["summary"])
+            st.markdown(escape_answer(community["summary"]))
             if community.get("sources"):
                 with st.expander(f"Nguồn ({len(community['sources'])})"):
                     st.markdown("\n".join(f"- {escape_md(s)}" for s in community["sources"]))
@@ -320,7 +318,7 @@ def show_case(case: dict, methods: list[str]):
                 st.badge(f"Chấm tay: {label}", color=color)
                 if answer["search_type"]:
                     st.badge(f"Tìm kiếm {answer['search_type']}", color="violet")
-            st.markdown(escape_md(answer["answer"]))
+            st.markdown(escape_answer(answer["answer"]))
             if answer["ragas"]:
                 st.caption("RAGAS: " + " · ".join(f"{RAGAS_SHORT.get(k, k)} {v:.2f}" for k, v in answer["ragas"].items()
                                                   if isinstance(v, (int, float))))
@@ -329,64 +327,121 @@ def show_case(case: dict, methods: list[str]):
 
 
 def eval_tab():
-    summary = load_summary()
-    if not summary:
-        st.info("Chưa có kết quả — chạy `python -m src.cli evaluate`.")
+    exp_dir = config.RESULTS_DIR / EXPERIMENT_DIR_NAME
+    offline_path = config.RESULTS_DIR / OFFLINE_REPORT_REL
+    data = get_experiment_data(str(exp_dir), str(config.EVAL_QUESTIONS), str(offline_path))
+    summary = data["summary"]
+    answers = data["answers"]
+    grades = data["grades"]
+    grading_meta = data["grading_meta"]
+    comparisons = data["comparisons"]
+
+    for message in data["errors"]:
+        st.error(message)
+    if data["missing_files"]:
+        missing_list = ", ".join(f"`results/{item}`" for item in data["missing_files"])
+        note = f"Thiếu tệp kết quả bộ 130 câu: {missing_list}."
+        if not summary and not answers:
+            st.info(note + " Tab này chỉ đọc dữ liệu từ `results/thi_nghiem/` (không dùng bộ 100 câu cũ).")
+            return
+        st.warning(note)
+    if not summary and not answers:
+        st.info("Chưa có dữ liệu kết quả đánh giá 130 câu trong `results/thi_nghiem/`.")
         return
+
     import pandas as pd
 
     overall = [row for row in summary if row["type"] == "all"]
-    methods = [row["method"] for row in overall]
-    n = overall[0].get("n", 0) if overall else 0
-    st.caption(f"Kết quả chạy sẵn trên {n} câu hỏi × {len(methods)} phương pháp. Chấm tay: người chấm không biết "
-               "câu trả lời của phương pháp nào (đúng 1, một phần 0,5, sai 0). RAGAS: điểm do LLM chấm.")
+    methods = [row["method"] for row in overall] or [
+        name for name in config.METHODS.values() if any(r.get("method") == name for r in answers)
+    ]
+    n = overall[0].get("n", 0) if overall else len({r["question_id"] for r in answers})
+    caption = (f"Kết quả bộ {n} câu hỏi cho {len(methods)} phương pháp chính (`results/{EXPERIMENT_DIR_NAME}/`). "
+               "Chấm tay: 4 người chấm mù (chủ dự án xác nhận chấm tay, không dùng AI; đúng 1, một phần 0,5, sai 0; "
+               "trung bình có trọng số theo tầng đại diện cả bộ câu hỏi). RAGAS: điểm do LLM chấm.")
+    if grading_meta:
+        caption += f" Đã đủ điểm chấm tay: {grading_meta['graded_questions']}/{grading_meta['total_questions']} câu."
+        if grading_meta.get("pairs"):
+            agree_pct = f"{grading_meta['agreement']:.1%}".replace(".", ",")
+            kappa_str = "—" if grading_meta["kappa"] is None else f"{grading_meta['kappa']:.3f}".replace(".", ",")
+            caption += f" Chấm chéo: {grading_meta['pairs']} dòng, trùng {agree_pct}, κ = {kappa_str}"
+            if grading_meta.get("conflicts"):
+                caption += f"; {grading_meta['conflicts']} dòng lệch chấm (lấy trung bình)"
+            caption += "."
+    st.caption(caption)
+    st.caption("Lưu ý: câu trả lời GraphRAG của 100 câu cũ trong bộ 130 câu dùng prompt định tuyến cũ.")
 
-    if all(row.get("manual_accuracy") is not None for row in overall):
+    if overall and all(row.get("manual_accuracy") is not None for row in overall):
         base = overall[0]
+        p_lookup = {(c["a"], c["b"]): c["p"] for c in comparisons.get("all", [])}
         for column, row in zip(st.columns(len(overall)), overall):
             diff = row["manual_accuracy"] - base["manual_accuracy"]
+            if row is base:
+                delta = None
+            else:
+                p_val = p_lookup.get((row["method"], base["method"]))
+                delta = f"{diff:+.3f} so với {base['method']}" + (f" (p = {p_val:.4f})" if p_val is not None else "")
             column.metric(f"{row['method']} — điểm chấm tay", f"{row['manual_accuracy']:.3f}", border=True,
-                          delta=None if row is base else f"{diff:+.3f} so với {base['method']}")
+                          delta=delta)
 
     qtype = st.segmented_control("Loại câu hỏi", list(QUESTION_TYPE_LABELS), default="all", required=True,
                                  format_func=QUESTION_TYPE_LABELS.get, key="eval_type")
-    table = pd.DataFrame(metric_rows(summary, qtype)).set_index("Chỉ số")
-    lower_better = {label for label, _, higher in METRICS.values() if not higher}
+    if summary:
+        table_rows = metric_rows(summary, qtype)
+        if table_rows:
+            table = pd.DataFrame(table_rows).set_index("Chỉ số")
+            lower_better = {label for label, _, higher in METRICS.values() if not higher}
 
-    def best(row):
-        target = row.min() if row.name in lower_better else row.max()
-        return ["font-weight:700;color:#1E6B3A" if value == target else "" for value in row]
+            def best(row):
+                target = row.min() if row.name in lower_better else row.max()
+                return ["font-weight:700;color:#1E6B3A" if value == target else "" for value in row]
 
-    st.dataframe(table.style.format("{:.3f}", na_rep="–").apply(best, axis=1), width="stretch")
-    st.caption("Chữ xanh đậm: phương pháp tốt nhất ở chỉ số đó (thời gian: thấp nhất).")
-    with st.expander("Ý nghĩa các chỉ số", icon=":material/help:"):
-        st.markdown("\n".join(f"- **{label}**: {note}" for label, note, _ in METRICS.values()))
+            st.dataframe(table.style.format("{:.3f}", na_rep="–").apply(best, axis=1), width="stretch")
+            st.caption("Chữ xanh đậm: phương pháp tốt nhất ở chỉ số đó (thời gian: thấp nhất).")
+        with st.expander("Ý nghĩa các chỉ số", icon=":material/help:"):
+            st.markdown("\n".join(f"- **{label}**: {note}" for label, note, _ in METRICS.values()))
 
-    st.markdown("#### Biểu đồ theo loại câu hỏi")
-    keys = [key for key in METRICS if any(row.get(key) is not None for row in summary)]
-    metric = st.selectbox("Chỉ số", keys, format_func=lambda k: METRICS[k][0], key="chart_metric")
-    import altair as alt
+    comp_rows = comparisons.get(qtype) or []
+    if comp_rows:
+        st.markdown("#### Chênh lệch ghép cặp (chấm tay)")
+        comp_df = pd.DataFrame([{
+            "So sánh": row["so_sanh"],
+            "Chênh lệch": f"{row['diff']:+.3f}",
+            "KTC 95%": f"[{row['low']:+.3f}; {row['high']:+.3f}]",
+            "p": f"{row['p']:.4f}",
+            "Hơn / thua (câu)": f"{row['win']} / {row['lose']}",
+        } for row in comp_rows])
+        st.dataframe(comp_df, hide_index=True, width="stretch")
+        st.caption(f"Loại câu: {QUESTION_TYPE_LABELS[qtype]}. Chênh lệch có trọng số; KTC 95% bootstrap theo tầng; "
+                   "p kiểm định hoán vị đổi dấu (tính bằng `src.evaluation.team_grading.compare`).")
 
-    frame = pd.DataFrame(summary)
-    data = frame[(frame["type"] != "all") & frame[metric].notna()][["type", "method", metric]].copy()
-    data["Loại câu hỏi"] = data["type"].map(QUESTION_TYPE_LABELS)
-    data = data.rename(columns={"method": "Phương pháp", metric: "Giá trị"})
-    order = [QUESTION_TYPE_LABELS[t] for t in config.QUESTION_TYPES]
-    colors = alt.Scale(domain=methods, range=METHOD_COLORS[:len(methods)])
-    chart = alt.Chart(data).mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3).encode(
-        x=alt.X("Loại câu hỏi:N", sort=order, axis=alt.Axis(labelAngle=0, title=None)),
-        xOffset=alt.XOffset("Phương pháp:N", sort=methods),
-        y=alt.Y("Giá trị:Q", title=METRICS[metric][0]),
-        color=alt.Color("Phương pháp:N", sort=methods, scale=colors, legend=alt.Legend(title=None, orient="top")),
-        tooltip=["Loại câu hỏi", "Phương pháp", alt.Tooltip("Giá trị:Q", format=".3f")],
-    ).properties(height=320)
-    st.altair_chart(chart, width="stretch")
+    if summary:
+        keys = [key for key in METRICS if any(row.get("type") != "all" and row.get(key) is not None for row in summary)]
+        if keys:
+            st.markdown("#### Biểu đồ theo loại câu hỏi")
+            metric = st.selectbox("Chỉ số", keys, format_func=lambda k: METRICS[k][0], key="chart_metric")
+            import altair as alt
+
+            frame = pd.DataFrame(summary)
+            data_chart = frame[(frame["type"] != "all") & frame[metric].notna()][["type", "method", metric]].copy()
+            data_chart["Loại câu hỏi"] = data_chart["type"].map(QUESTION_TYPE_LABELS)
+            data_chart = data_chart.rename(columns={"method": "Phương pháp", metric: "Giá trị"})
+            order = [QUESTION_TYPE_LABELS[t] for t in config.QUESTION_TYPES]
+            colors = alt.Scale(domain=methods, range=METHOD_COLORS[:len(methods)])
+            chart = alt.Chart(data_chart).mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3).encode(
+                x=alt.X("Loại câu hỏi:N", sort=order, axis=alt.Axis(labelAngle=0, title=None)),
+                xOffset=alt.XOffset("Phương pháp:N", sort=methods),
+                y=alt.Y("Giá trị:Q", title=METRICS[metric][0]),
+                color=alt.Color("Phương pháp:N", sort=methods, scale=colors, legend=alt.Legend(title=None, orient="top")),
+                tooltip=["Loại câu hỏi", "Phương pháp", alt.Tooltip("Giá trị:Q", format=".3f")],
+            ).properties(height=320)
+            st.altair_chart(chart, width="stretch")
 
     st.markdown("#### Xem từng câu hỏi")
-    cases = get_cases()
-    if not cases:
-        st.info("Chưa có file answers.jsonl.")
+    if not answers:
+        st.info(f"Chưa có file `results/{EXPERIMENT_DIR_NAME}/{EXPERIMENT_ANSWERS_FILE}`.")
         return
+    cases = question_cases(answers, grades)
     only_diff = st.toggle("Chỉ hiện câu mà các phương pháp được chấm khác nhau", key="only_diff")
     shown = [c for c in cases if (qtype == "all" or c["type"] == qtype) and (not only_diff or grades_differ(c))]
     if not shown:
